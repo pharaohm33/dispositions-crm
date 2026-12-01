@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-17 (SFH) — Sun Lakes, AZ Investment Property | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e8;
+    --paper-2:#efe8db;
+    --ink:#241f1a;
+    --ink-soft:#5b5348;
+    --rule:#d8cdba;
+    --accent:#7a4a2b;
+    --accent-soft:#a9714a;
+    --band:#2b241d;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:var(--accent);}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--accent-soft);
+    margin:0 0 10px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    border-bottom:1px solid var(--rule);
+    padding-top:22px;
+    padding-bottom:22px;
+  }
+  .masthead-inner{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 24px;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:0.02em;
+  }
+  .brand span{color:var(--accent-soft);}
+  .masthead-meta{
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:52px;
+    padding-bottom:8px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.4rem);
+    max-width:16ch;
+  }
+  .hero-loc{
+    margin-top:18px;
+    font-size:15px;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+  .hero-loc strong{color:var(--ink);font-weight:600;}
+  .addr-note{
+    margin-top:10px;
+    display:inline-block;
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--accent);
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:999px;
+    padding:5px 14px;
+  }
+  .hero-lede{
+    margin-top:26px;
+    max-width:62ch;
+    font-size:17.5px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Price block ---------- */
+  .price-block{
+    margin-top:34px;
+    margin-bottom:0;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .price-cell{
+    padding:22px 24px;
+    border-right:1px solid var(--rule);
+  }
+  .price-cell:last-child{border-right:none;}
+  .price-label{
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .price-value{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(1.35rem,2.6vw,1.85rem);
+    font-weight:600;
+    line-height:1.1;
+    margin:0;
+  }
+  .price-value.primary{color:var(--accent);}
+  .price-sub{
+    margin:6px 0 0;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-section{
+    padding-top:44px;
+    padding-bottom:0;
+  }
+  .gallery-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:6px 20px;
+    margin-bottom:16px;
+  }
+  .gallery-head h2{font-size:1.35rem;}
+  .gallery-link{
+    font-size:13.5px;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid var(--accent-soft);
+    padding-bottom:1px;
+  }
+  .gallery-link:hover{color:var(--accent-soft);}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+
+  /* ---------- Sections ---------- */
+  .section{
+    padding-top:52px;
+    padding-bottom:0;
+  }
+  .section h2{
+    font-size:clamp(1.5rem,3vw,2rem);
+    margin-bottom:18px;
+  }
+  .section p{
+    max-width:70ch;
+    margin:0 0 16px;
+    color:var(--ink-soft);
+  }
+  .section p:last-child{margin-bottom:0;}
+
+  /* ---------- Terms table ---------- */
+  .terms{
+    width:100%;
+    border-collapse:collapse;
+    border-top:2px solid var(--ink);
+    font-size:15px;
+  }
+  .terms th,
+  .terms td{
+    text-align:left;
+    padding:14px 16px 14px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  .terms th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink);
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding-top:16px;
+  }
+  .terms td{color:var(--ink-soft);}
+  .terms td strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- Disclosure ---------- */
+  .disclosure{
+    padding-top:44px;
+    padding-bottom:0;
+  }
+  .disclosure-box{
+    border-left:3px solid var(--accent-soft);
+    background:var(--paper-2);
+    padding:20px 24px;
+    border-radius:0 3px 3px 0;
+  }
+  .disclosure-box h3{
+    font-size:1.05rem;
+    margin-bottom:8px;
+  }
+  .disclosure-box p{
+    font-size:14px;
+    margin:0 0 10px;
+    color:var(--ink-soft);
+    max-width:78ch;
+  }
+  .disclosure-box p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    margin-top:56px;
+    background:var(--band);
+    color:#f3ece1;
+    padding-top:56px;
+    padding-bottom:56px;
+  }
+  .cta h2{
+    color:#f8f3ea;
+    font-size:clamp(1.7rem,3.6vw,2.4rem);
+    max-width:22ch;
+  }
+  .cta p{
+    color:#cfc4b4;
+    max-width:60ch;
+    margin:16px 0 0;
+  }
+  .cta-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:36px;
+    align-items:start;
+  }
+  .cta-contact{
+    border-left:1px solid rgba(243,236,225,0.22);
+    padding-left:32px;
+  }
+  .cta-label{
+    font-size:11.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#b9a992;
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .cta-contact a{
+    display:block;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(1.15rem,2.4vw,1.5rem);
+    color:#f8f3ea;
+    text-decoration:none;
+    margin-bottom:18px;
+    word-break:break-word;
+  }
+  .cta-contact a:hover{color:#e2b98f;}
+  .cta-company{
+    font-size:13.5px;
+    color:#b9a992;
+    margin-top:6px;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer{
+    padding-top:28px;
+    padding-bottom:40px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+  }
+  .footer p{margin:0 0 6px;max-width:80ch;}
+
+  @media (max-width:760px){
+    .price-block{grid-template-columns:repeat(2,1fr);}
+    .price-cell:nth-child(2){border-right:none;}
+    .price-cell:nth-child(1),
+    .price-cell:nth-child(2){border-bottom:1px solid var(--rule);}
+    .cta-grid{grid-template-columns:1fr;}
+    .cta-contact{border-left:none;padding-left:0;border-top:1px solid rgba(243,236,225,0.22);padding-top:28px;}
+    .terms th{width:44%;}
+    .gallery img{height:220px;}
+  }
+</style>
+</head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd.html">Request the Address</a></div></noscript>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="brand">Suede Buffalo <span>LLC</span></div>
+    <div class="masthead-meta">Wholesale Assignment &middot; Deal AZ-17 (SFH)</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <p class="eyebrow">Assignment of Contract &middot; Sun Lakes, Arizona</p>
+    <h1>A 3-Bedroom Value-Add Home in Sun Lakes</h1>
+    <p class="hero-loc">
+      <strong>Sun Lakes, AZ</strong> &middot; Maricopa County &middot; Single Family
+    </p>
+    <span class="addr-note">Address available upon request</span>
+    <p class="hero-lede">
+      Here&rsquo;s your opportunity to acquire an investment property in the desirable Sun Lakes,
+      Arizona market. This 3-bedroom, 2.5-bathroom home offers approximately 2,396 SF of living
+      space on a 7,671 SF lot. Originally built in 1982, this property offers investors an
+      opportunity to pursue a value-add investment strategy in an established Arizona community.
+    </p>
+
+    <div class="price-block">
+      <div class="price-cell">
+        <p class="price-label">Wholesale Price</p>
+        <p class="price-value primary">$415,000</p>
+      </div>
+      <div class="price-cell">
+        <p class="price-label">Estimated ARV</p>
+        <p class="price-value">$600,000</p>
+      </div>
+      <div class="price-cell">
+        <p class="price-label">Rehab Estimate</p>
+        <p class="price-value">$45,000</p>
+      </div>
+      <div class="price-cell">
+        <p class="price-label">Deal Type</p>
+        <p class="price-value" style="font-size:1.15rem;">Fix &amp; Flip<br>Buy &amp; Hold</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section wrap">
+    <div class="gallery-head">
+      <h2>Photo Gallery</h2>
+      <a class="gallery-link" href="https://drive.google.com/drive/folders/1X-XRatoTkAD2Kbravy72nVx9egWjiQmX" target="_blank" rel="noopener">View full photo set</a>
+    </div>
+    <div class="gallery">
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/1.webp" alt="Sun Lakes investment property photo 1" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/2.webp" alt="Sun Lakes investment property photo 2" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/3.webp" alt="Sun Lakes investment property photo 3" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/4.webp" alt="Sun Lakes investment property photo 4" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/5.webp" alt="Sun Lakes investment property photo 5" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/6.webp" alt="Sun Lakes investment property photo 6" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/7.webp" alt="Sun Lakes investment property photo 7" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/8.webp" alt="Sun Lakes investment property photo 8" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/9.webp" alt="Sun Lakes investment property photo 9" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/10.webp" alt="Sun Lakes investment property photo 10" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/11.webp" alt="Sun Lakes investment property photo 11" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/12.webp" alt="Sun Lakes investment property photo 12" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/13.webp" alt="Sun Lakes investment property photo 13" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/14.webp" alt="Sun Lakes investment property photo 14" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/15.webp" alt="Sun Lakes investment property photo 15" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/16.webp" alt="Sun Lakes investment property photo 16" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/17.webp" alt="Sun Lakes investment property photo 17" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/18.webp" alt="Sun Lakes investment property photo 18" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/19.webp" alt="Sun Lakes investment property photo 19" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/20.webp" alt="Sun Lakes investment property photo 20" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/21.webp" alt="Sun Lakes investment property photo 21" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/22.webp" alt="Sun Lakes investment property photo 22" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/23.webp" alt="Sun Lakes investment property photo 23" loading="lazy"></figure>
+      <figure><img src="/deals/0a6722c4-ea6a-461d-ab1d-f1e1c11bc0cd/photos/24.webp" alt="Sun Lakes investment property photo 24" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>The Opportunity</h2>
+    <p>
+      The property features a roof and HVAC system both updated within the last 5 years, providing
+      added value for potential buyers. With an estimated ARV of $600,000 and a wholesale price of
+      $415,000, this property presents an opportunity for investors seeking their next real estate
+      investment.
+    </p>
+    <p>
+      This property offers investors the opportunity to acquire a spacious home with recently
+      updated major systems and an estimated after-repair value of $600,000. Whether you&rsquo;re
+      considering a fix-and-flip or another investment strategy, this Sun Lakes opportunity
+      deserves a closer look.
+    </p>
+    <p>
+      Submit your highest and best offer before this opportunity is gone!
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <h2>Deal Terms</h2>
+    <table class="terms">
+      <tbody>
+        <tr>
+          <th scope="row">Deal Code</th>
+          <td><strong>AZ-17 (SFH)</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Location</th>
+          <td>Sun Lakes, AZ &middot; Maricopa County</td>
+        </tr>
+        <tr>
+          <th scope="row">Address</th>
+          <td>Available upon request</td>
+        </tr>
+        <tr>
+          <th scope="row">Asset Type</th>
+          <td>Single Family</td>
+        </tr>
+        <tr>
+          <th scope="row">Deal Types</th>
+          <td>Fix and Flip, Buy and Hold</td>
+        </tr>
+        <tr>
+          <th scope="row">Wholesale Price</th>
+          <td><strong>$415,000</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Estimated ARV</th>
+          <td><strong>$600,000</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Rehab Estimate</th>
+          <td>$45,000</td>
+        </tr>
+        <tr>
+          <th scope="row">Bedrooms</th>
+          <td>3</td>
+        </tr>
+        <tr>
+          <th scope="row">Bathrooms</th>
+          <td>2.5</td>
+        </tr>
+        <tr>
+          <th scope="row">Living Space</th>
+          <td>Approximately 2,396 SF</td>
+        </tr>
+        <tr>
+          <th scope="row">Lot Size</th>
+          <td>7,671 SF</td>
+        </tr>
+        <tr>
+          <th scope="row">Year Built</th>
+          <td>1982</td>
+        </tr>
+        <tr>
+          <th scope="row">Recent Updates</th>
+          <td>Roof and HVAC system both updated within the last 5 years</td>
+        </tr>
+        <tr>
+          <th scope="row">Financing</th>
+          <td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td>
+        </tr>
+        <tr>
+          <th scope="row">Transaction</th>
+          <td>Assignment of contract</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="disclosure wrap">
+    <div class="disclosure-box">
+      <h3>Assignment of Contract</h3>
+      <p>
+        This is an assignment of contract, not a direct sale. Suede Buffalo LLC is marketing its
+        contractual interest in the property described above; the buyer will be contracting with
+        Suede Buffalo LLC for the assignment of that contract, and the underlying property owner&rsquo;s
+        contract is credited accordingly. Please do not contact the underlying seller or owner
+        directly.
+      </p>
+      <p>
+        All figures, estimates, and descriptions on this page are provided by Suede Buffalo LLC and
+        have not been independently verified by Suede Buffalo LLC. Buyers are responsible for their
+        own due diligence, inspection, and verification of all facts, numbers, and values before
+        submitting an offer.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<section class="cta">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>Submit Your Highest and Best Offer</h2>
+      <p>
+        This Sun Lakes opportunity deserves a closer look. Reach out for the full address, the
+        complete photo set, and any additional details you need to move forward.
+      </p>
+    </div>
+    <div class="cta-contact">
+      <p class="cta-label">Call or Text</p>
+      <a href="tel:520-633-6437">520-633-6437</a>
+      <p class="cta-label">Email</p>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      <p class="cta-company">Suede Buffalo LLC</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Suede Buffalo LLC &middot; Deal AZ-17 (SFH) &middot; Sun Lakes, AZ &middot; Maricopa County</p>
+    <p>Assignment of contract. Figures are estimates and have not been independently verified by Suede Buffalo LLC.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
