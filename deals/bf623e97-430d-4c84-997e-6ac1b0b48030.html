@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-12 (SFH) — Tucson, AZ | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e8;
+    --paper-2:#efe8db;
+    --ink:#241f1a;
+    --ink-soft:#5a5147;
+    --line:#d8cdbb;
+    --accent:#7a4a2b;
+    --accent-soft:#a9764f;
+    --band:#241f1a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:28px;
+    padding-right:28px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  a{color:var(--accent);}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    border-bottom:1px solid var(--line);
+    padding-top:22px;
+    padding-bottom:18px;
+  }
+  .masthead-inner{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .deal-code{
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:52px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:0.74rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.4rem);
+    margin:0 0 10px;
+  }
+  .hero .location{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .address-note{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin:0 0 30px;
+  }
+
+  /* ---------- price block ---------- */
+  .price-block{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 28px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:22px 30px;
+    margin-bottom:14px;
+  }
+  .price-cell .label{
+    display:block;
+    font-size:0.7rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .price-cell .value{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.75rem;
+    font-weight:600;
+    line-height:1.1;
+  }
+  .price-cell.primary .value{color:var(--accent);}
+  .price-cell .sub{
+    display:block;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .assignment-note{
+    font-size:0.86rem;
+    color:var(--ink-soft);
+    margin:0 0 0;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-section{
+    padding-top:40px;
+    padding-bottom:10px;
+  }
+  .section-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .section-head h2{
+    font-size:1.5rem;
+    margin:0;
+  }
+  .more-photos{
+    font-size:0.86rem;
+    font-weight:500;
+    text-decoration:none;
+    border-bottom:1px solid var(--accent-soft);
+    padding-bottom:1px;
+  }
+  .more-photos:hover{border-bottom-color:var(--accent);}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    flex:0 0 auto;
+    margin:0;
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:78vw;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--line);
+    background:var(--paper-2);
+  }
+
+  /* ---------- prose / notes ---------- */
+  .notes-section{
+    padding-top:34px;
+    padding-bottom:10px;
+  }
+  .notes-section h2{
+    font-size:1.5rem;
+    margin:0 0 16px;
+  }
+  .notes-section p{
+    margin:0 0 14px;
+    max-width:70ch;
+  }
+  .notes-section ul{
+    margin:0 0 14px;
+    padding-left:20px;
+    max-width:70ch;
+  }
+  .notes-section li{margin-bottom:8px;}
+  .notes-section li strong{font-weight:600;}
+
+  /* ---------- terms table ---------- */
+  .terms-section{
+    padding-top:34px;
+    padding-bottom:10px;
+  }
+  .terms-section h2{
+    font-size:1.5rem;
+    margin:0 0 16px;
+  }
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.95rem;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:13px 14px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:38%;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  table.terms tr:first-child th,
+  table.terms tr:first-child td{border-top:1px solid var(--line);}
+  table.terms td{font-weight:500;}
+
+  /* ---------- comps ---------- */
+  .comps-section{
+    padding-top:34px;
+    padding-bottom:10px;
+  }
+  .comps-section h2{
+    font-size:1.5rem;
+    margin:0 0 16px;
+  }
+  .comp{
+    border-left:2px solid var(--accent-soft);
+    padding:2px 0 2px 18px;
+    margin-bottom:20px;
+    max-width:70ch;
+  }
+  .comp .comp-price{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.2rem;
+    font-weight:600;
+  }
+  .comp .comp-detail{
+    color:var(--ink-soft);
+    font-size:0.94rem;
+  }
+
+  /* ---------- process / buyer notes ---------- */
+  .process-section{
+    padding-top:34px;
+    padding-bottom:10px;
+  }
+  .process-section h2{
+    font-size:1.5rem;
+    margin:0 0 16px;
+  }
+  .process-section ul{
+    margin:0 0 14px;
+    padding-left:20px;
+    max-width:70ch;
+  }
+  .process-section li{margin-bottom:10px;}
+
+  /* ---------- disclaimer ---------- */
+  .disclaimer-section{
+    padding-top:30px;
+    padding-bottom:26px;
+  }
+  .disclaimer{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    padding-top:18px;
+    max-width:80ch;
+  }
+  .disclaimer p{margin:0 0 10px;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:var(--band);
+    color:#f3ece0;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta-band h2{
+    color:#f8f3ea;
+    font-size:clamp(1.7rem,3.6vw,2.4rem);
+    margin:0 0 12px;
+  }
+  .cta-band p{
+    color:#cfc4b4;
+    margin:0 0 26px;
+    max-width:60ch;
+  }
+  .cta-contacts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px 40px;
+    align-items:baseline;
+  }
+  .cta-contacts a{
+    color:#f8f3ea;
+    text-decoration:none;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.35rem;
+    font-weight:500;
+    border-bottom:1px solid rgba(248,243,234,0.35);
+    padding-bottom:2px;
+  }
+  .cta-contacts a:hover{border-bottom-color:#f8f3ea;}
+  .cta-company{
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#a99c89;
+    margin-top:28px;
+  }
+
+  @media (max-width:560px){
+    .gallery img{height:230px;}
+    .price-block{padding:20px;}
+    table.terms th{width:44%;}
+  }
+</style>
+</head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=bf623e97-430d-4c84-997e-6ac1b0b48030&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fbf623e97-430d-4c84-997e-6ac1b0b48030.html">Request the Address</a></div></noscript>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <span class="brand">Suede Buffalo LLC</span>
+    <span class="deal-code">Deal AZ-12 (SFH)</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <p class="eyebrow">Assignment of Contract &middot; Fix &amp; Flip / Buy &amp; Hold</p>
+    <h1>Single-Family Home with Pool in Tucson</h1>
+    <p class="location">Tucson, Pima County, Arizona 85705</p>
+    <p class="address-note">Address available upon request.</p>
+
+    <div class="price-block">
+      <div class="price-cell primary">
+        <span class="label">Wholesale Price</span>
+        <span class="value">$169,990</span>
+      </div>
+      <div class="price-cell">
+        <span class="label">After Repair Value</span>
+        <span class="value">$290,000</span>
+      </div>
+      <div class="price-cell">
+        <span class="label">Rehab Estimate</span>
+        <span class="value">$36,000</span>
+      </div>
+      <div class="price-cell">
+        <span class="label">Asset Type</span>
+        <span class="value" style="font-size:1.25rem;">Single Family</span>
+        <span class="sub">3 beds &middot; 2 baths &middot; 1,000 sq ft</span>
+      </div>
+    </div>
+    <p class="assignment-note">This is an assignment of contract. Suede Buffalo LLC is assigning its purchase contract — the underlying seller is not to be contacted directly.</p>
+  </section>
+
+  <section class="gallery-section wrap">
+    <div class="section-head">
+      <h2>Photo Gallery</h2>
+      <a class="more-photos" href="https://drive.google.com/drive/folders/1nPIf9TGD7xKpicJ_UcEKGnRXdpVJ7ymg" target="_blank" rel="noopener">View full photo set</a>
+    </div>
+    <div class="gallery">
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/1.webp" alt="Tucson single-family home — photo 1"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/2.webp" alt="Tucson single-family home — photo 2"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/3.webp" alt="Tucson single-family home — photo 3"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/4.webp" alt="Tucson single-family home — photo 4"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/5.webp" alt="Tucson single-family home — photo 5"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/6.webp" alt="Tucson single-family home — photo 6"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/7.webp" alt="Tucson single-family home — photo 7"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/8.webp" alt="Tucson single-family home — photo 8"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/9.webp" alt="Tucson single-family home — photo 9"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/10.webp" alt="Tucson single-family home — photo 10"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/11.webp" alt="Tucson single-family home — photo 11"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/12.webp" alt="Tucson single-family home — photo 12"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/13.webp" alt="Tucson single-family home — photo 13"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/14.webp" alt="Tucson single-family home — photo 14"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/15.webp" alt="Tucson single-family home — photo 15"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/16.webp" alt="Tucson single-family home — photo 16"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/17.webp" alt="Tucson single-family home — photo 17"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/18.webp" alt="Tucson single-family home — photo 18"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/19.webp" alt="Tucson single-family home — photo 19"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/20.webp" alt="Tucson single-family home — photo 20"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/21.webp" alt="Tucson single-family home — photo 21"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/22.webp" alt="Tucson single-family home — photo 22"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/23.webp" alt="Tucson single-family home — photo 23"></figure>
+      <figure><img src="/deals/bf623e97-430d-4c84-997e-6ac1b0b48030/photos/24.webp" alt="Tucson single-family home — photo 24"></figure>
+    </div>
+  </section>
+
+  <section class="notes-section wrap">
+    <h2>Property Notes</h2>
+    <p>A 1959-built single-family home in Tucson, Arizona 85705, offered as a fix-and-flip or buy-and-hold opportunity. The property includes a pool and a single-car garage.</p>
+    <ul>
+      <li><strong>Pool:</strong> Yes — the home has a pool.</li>
+      <li><strong>Occupancy status:</strong> Vacant at close of escrow (COE).</li>
+    </ul>
+  </section>
+
+  <section class="terms-section wrap">
+    <h2>Deal Terms</h2>
+    <table class="terms">
+      <tbody>
+        <tr><th>Deal Code</th><td>AZ-12 (SFH)</td></tr>
+        <tr><th>Asset Type</th><td>Single Family</td></tr>
+        <tr><th>Deal Types</th><td>Fix and Flip, Buy and Hold</td></tr>
+        <tr><th>Wholesale Price</th><td>$169,990</td></tr>
+        <tr><th>After Repair Value (ARV)</th><td>$290,000</td></tr>
+        <tr><th>Rehab Estimate</th><td>$36,000</td></tr>
+        <tr><th>Beds</th><td>3</td></tr>
+        <tr><th>Baths</th><td>2</td></tr>
+        <tr><th>Square Footage</th><td>1,000 sq ft</td></tr>
+        <tr><th>Lot Size</th><td>6,914</td></tr>
+        <tr><th>Year Built</th><td>1959</td></tr>
+        <tr><th>Parking</th><td>Single Car Garage</td></tr>
+        <tr><th>Pool</th><td>Yes</td></tr>
+        <tr><th>Occupancy Status</th><td>Vacant at COE</td></tr>
+        <tr><th>Financing Type</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+        <tr><th>Location</th><td>Tucson, Pima County, AZ 85705</td></tr>
+        <tr><th>Address</th><td>Available upon request</td></tr>
+        <tr><th>Transaction</th><td>Assignment of contract</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="comps-section wrap">
+    <h2>Comparable Sales</h2>
+    <div class="comp">
+      <div class="comp-price">$270,000</div>
+      <div class="comp-detail">Near W King St, Tucson, AZ 85705 — model match with no pool and no garage.</div>
+    </div>
+    <div class="comp">
+      <div class="comp-price">$295,000</div>
+      <div class="comp-detail">Near W Knox Pl, Tucson, AZ 85705 — bigger, with a pool and no garage.</div>
+    </div>
+  </section>
+
+  <section class="process-section wrap">
+    <h2>How to Secure This Deal</h2>
+    <ul>
+      <li>Lock it down now and avoid the bidding that will happen on this deal.</li>
+      <li>We work with Realtors and Wholesalers — please add your fee on top.</li>
+      <li>Joint venture? Need help moving a deal? Leverage our 5 million cash buyers nationwide on cartel mode.</li>
+      <li>Call or text <a href="tel:5206336437">520-633-6437</a> for more information.</li>
+      <li>Do not contact the seller. Escrow is opened and earnest money is in. Legal action will be taken against anyone contacting the seller; sellers are trained to communicate this to us, and violators will be banned/blacklisted. Principals only.</li>
+      <li>Do not blast our deals without consent.</li>
+    </ul>
+  </section>
+
+  <section class="disclaimer-section wrap">
+    <div class="disclaimer">
+      <p>This is an assignment of contract. Suede Buffalo LLC is marketing its contractual interest in the property and is not the owner of record. The underlying seller is not to be contacted directly.</p>
+      <p>Figures, values, and estimates shown on this page have not been independently verified by Suede Buffalo LLC and are provided for informational purposes only. Buyers should perform their own due diligence.</p>
+    </div>
+  </section>
+
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Ready to Lock This Deal Down?</h2>
+    <p>Reach out to Suede Buffalo LLC to secure the assignment, request the full address, and get the complete photo set.</p>
+    <div class="cta-contacts">
+      <a href="tel:5206336437">520-633-6437</a>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+    <p class="cta-company">Suede Buffalo LLC</p>
+  </div>
+</section>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
