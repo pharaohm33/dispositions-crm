@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-15 (SFH) — 4-Bed Single-Family Home in Gilbert, AZ | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e8;
+    --paper-2:#efe8db;
+    --ink:#241f1a;
+    --ink-soft:#5a5148;
+    --rule:#d8cdbb;
+    --accent:#7a4a2b;
+    --accent-soft:#a8703f;
+    --band:#2b241d;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    margin:0;
+  }
+  a{color:var(--accent);}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .masthead .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 24px;
+    padding-top:20px;
+    padding-bottom:20px;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .brand small{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.22em;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .deal-code{
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    border:1px solid var(--rule);
+    padding:6px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero .wrap{
+    padding-top:52px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    font-weight:600;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.4rem);
+    max-width:20ch;
+  }
+  .hero .location{
+    margin:18px 0 0;
+    font-size:1.02rem;
+    color:var(--ink-soft);
+  }
+  .hero .location strong{color:var(--ink);font-weight:600;}
+  .address-note{
+    margin:10px 0 0;
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .lede{
+    margin:26px 0 0;
+    max-width:62ch;
+    font-size:1.06rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Price block ---------- */
+  .price-block{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:28px 30px;
+    margin-top:34px;
+    margin-bottom:0;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:24px 28px;
+  }
+  .price-block .cell .label{
+    display:block;
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .price-block .cell .value{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.55rem;
+    line-height:1.1;
+    color:var(--ink);
+  }
+  .price-block .cell.primary .value{
+    font-size:2.1rem;
+    color:var(--accent);
+  }
+  .price-block .cell .sub{
+    display:block;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  @media (max-width:760px){
+    .price-block{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:420px){
+    .price-block{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-section .wrap{
+    padding-top:44px;
+    padding-bottom:0;
+  }
+  .section-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 20px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:12px;
+    margin-bottom:22px;
+  }
+  .section-head h2{
+    font-size:1.5rem;
+  }
+  .section-head .more-link{
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid var(--accent-soft);
+    padding-bottom:2px;
+    white-space:nowrap;
+  }
+  .section-head .more-link:hover{border-bottom-color:var(--accent);}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    flex:0 0 auto;
+    margin:0;
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:82vw;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  @media (max-width:640px){
+    .gallery img{height:220px;}
+  }
+
+  /* ---------- Generic section ---------- */
+  .section .wrap{
+    padding-top:52px;
+    padding-bottom:0;
+  }
+  .section h2{
+    font-size:1.5rem;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:12px;
+    margin-bottom:22px;
+  }
+  .prose p{
+    margin:0 0 16px;
+    max-width:68ch;
+  }
+  .prose p:last-child{margin-bottom:0;}
+
+  /* ---------- Feature list ---------- */
+  .feature-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px 32px;
+  }
+  .feature-list li{
+    position:relative;
+    padding-left:22px;
+    color:var(--ink);
+  }
+  .feature-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:8px;
+    height:8px;
+    background:var(--accent-soft);
+    border-radius:50%;
+  }
+  @media (max-width:640px){
+    .feature-list{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Tables ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.97rem;
+  }
+  table.terms caption{
+    text-align:left;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-bottom:10px;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:13px 16px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:42%;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-family:"Inter",sans-serif;
+  }
+  table.terms td{
+    font-weight:500;
+    color:var(--ink);
+  }
+  table.terms tr:first-child th,
+  table.terms tr:first-child td{
+    border-top:1px solid var(--rule);
+  }
+  .table-block + .table-block{margin-top:40px;}
+
+  /* ---------- Terms list ---------- */
+  .terms-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    counter-reset:term;
+  }
+  .terms-list li{
+    counter-increment:term;
+    position:relative;
+    padding:14px 0 14px 46px;
+    border-bottom:1px solid var(--rule);
+  }
+  .terms-list li:first-child{border-top:1px solid var(--rule);}
+  .terms-list li::before{
+    content:counter(term,decimal-leading-zero);
+    position:absolute;
+    left:0;
+    top:14px;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:0.95rem;
+    color:var(--accent-soft);
+  }
+
+  /* ---------- Disclosure ---------- */
+  .disclosure{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:24px 28px;
+    font-size:0.9rem;
+    color:var(--ink-soft);
+  }
+  .disclosure p{margin:0 0 12px;}
+  .disclosure p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    background:var(--band);
+    color:var(--paper);
+    margin-top:64px;
+  }
+  .cta .wrap{
+    padding-top:56px;
+    padding-bottom:56px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:32px 48px;
+    align-items:center;
+  }
+  .cta h2{
+    color:var(--paper);
+    font-size:clamp(1.7rem,3.4vw,2.4rem);
+    max-width:22ch;
+  }
+  .cta .cta-sub{
+    margin:14px 0 0;
+    color:#cfc4b4;
+    max-width:46ch;
+    font-size:0.98rem;
+  }
+  .cta .contact{
+    font-size:1rem;
+  }
+  .cta .contact .label{
+    display:block;
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:#a99c88;
+    margin-bottom:6px;
+  }
+  .cta .contact a{
+    color:var(--paper);
+    text-decoration:none;
+    border-bottom:1px solid #6b5d4b;
+    font-weight:500;
+  }
+  .cta .contact a:hover{border-bottom-color:var(--paper);}
+  .cta .contact .row + .row{margin-top:18px;}
+  .cta .company{
+    margin-top:22px;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.04em;
+    color:#e6dccb;
+  }
+  @media (max-width:760px){
+    .cta .wrap{grid-template-columns:1fr;}
+  }
+
+  footer .wrap{
+    padding-top:28px;
+    padding-bottom:40px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px 24px;
+  }
+</style>
+</head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c.html">Request the Address</a></div></noscript>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      Suede Buffalo LLC
+      <small>Real Estate Acquisitions</small>
+    </div>
+    <div class="deal-code">Deal AZ-15 (SFH)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Assignment of Contract &middot; Single Family</p>
+    <h1>A 4-Bed, 3-Bath Single-Family Home in Gilbert, Arizona</h1>
+    <p class="location"><strong>Gilbert, AZ</strong> &middot; Maricopa County</p>
+    <p class="address-note">Address available upon request.</p>
+    <p class="lede">
+      Built in 2014 and offering 2,236 sq ft of living area on a 5,750 sq ft lot, this
+      owner-occupied Gilbert home is presented as a fix-and-flip or buy-and-hold
+      opportunity with strong potential for value-add. Offered as an assignment of
+      contract through Suede Buffalo LLC.
+    </p>
+
+    <div class="price-block">
+      <div class="cell primary">
+        <span class="label">Assignment Price</span>
+        <span class="value">$419,900</span>
+      </div>
+      <div class="cell">
+        <span class="label">After Repair Value</span>
+        <span class="value">$610,000</span>
+      </div>
+      <div class="cell">
+        <span class="label">Rehab Estimate</span>
+        <span class="value">$42,000</span>
+      </div>
+      <div class="cell">
+        <span class="label">Deal Types</span>
+        <span class="value" style="font-size:1.15rem;">Fix &amp; Flip<br>Buy &amp; Hold</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Photo Gallery</h2>
+      <a class="more-link" href="https://drive.google.com/drive/folders/1-DqH2WLtYTUznXZQ1TlJjmhnwBApZeAM" target="_blank" rel="noopener">View full photo set</a>
+    </div>
+    <div class="gallery">
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/1.webp" alt="Gilbert single-family home — photo 1"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/2.webp" alt="Gilbert single-family home — photo 2"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/3.webp" alt="Gilbert single-family home — photo 3"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/4.webp" alt="Gilbert single-family home — photo 4"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/5.webp" alt="Gilbert single-family home — photo 5"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/6.webp" alt="Gilbert single-family home — photo 6"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/7.webp" alt="Gilbert single-family home — photo 7"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/8.webp" alt="Gilbert single-family home — photo 8"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/9.webp" alt="Gilbert single-family home — photo 9"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/10.webp" alt="Gilbert single-family home — photo 10"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/11.webp" alt="Gilbert single-family home — photo 11"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/12.webp" alt="Gilbert single-family home — photo 12"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/13.webp" alt="Gilbert single-family home — photo 13"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/14.webp" alt="Gilbert single-family home — photo 14"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/15.webp" alt="Gilbert single-family home — photo 15"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/16.webp" alt="Gilbert single-family home — photo 16"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/17.webp" alt="Gilbert single-family home — photo 17"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/18.webp" alt="Gilbert single-family home — photo 18"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/19.webp" alt="Gilbert single-family home — photo 19"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/20.webp" alt="Gilbert single-family home — photo 20"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/21.webp" alt="Gilbert single-family home — photo 21"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/22.webp" alt="Gilbert single-family home — photo 22"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/23.webp" alt="Gilbert single-family home — photo 23"></figure>
+      <figure><img src="/deals/853c52bb-7d4c-4eb4-8e02-9d8d6d753e5c/photos/24.webp" alt="Gilbert single-family home — photo 24"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Property Details</h2>
+    <div class="table-block">
+      <table class="terms">
+        <caption>At a glance</caption>
+        <tbody>
+          <tr><th scope="row">Property Type</th><td>Single-Family Home</td></tr>
+          <tr><th scope="row">Bedrooms</th><td>4</td></tr>
+          <tr><th scope="row">Bathrooms</th><td>3</td></tr>
+          <tr><th scope="row">Living Area</th><td>2,236 Sq Ft (per tax records)</td></tr>
+          <tr><th scope="row">Lot Size</th><td>5,750 Sq Ft (per tax records)</td></tr>
+          <tr><th scope="row">Year Built</th><td>2014</td></tr>
+          <tr><th scope="row">Garage</th><td>Attached 2-Car Garage</td></tr>
+          <tr><th scope="row">Occupancy</th><td>Owner-Occupied</td></tr>
+          <tr><th scope="row">Location</th><td>Gilbert, Arizona &middot; Maricopa County</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Property Features</h2>
+    <ul class="feature-list">
+      <li>Spacious 4-bedroom, 3-bathroom layout</li>
+      <li>Attached 2-car garage</li>
+      <li>Built in 2014</li>
+      <li>Located in Gilbert, Arizona</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>HOA &amp; Additional Fees</h2>
+    <div class="table-block">
+      <table class="terms">
+        <caption>Recurring and one-time fees</caption>
+        <tbody>
+          <tr><th scope="row">Monthly HOA</th><td>$116</td></tr>
+          <tr><th scope="row">HOA Capital Improvement Fee</th><td>$1,392</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Investment Highlights</h2>
+    <ul class="feature-list">
+      <li>Desirable Gilbert location</li>
+      <li>Modern construction (2014)</li>
+      <li>Spacious 2,236 Sq Ft floor plan</li>
+      <li>Strong potential value-add opportunity</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Deal Terms</h2>
+    <div class="table-block">
+      <table class="terms">
+        <caption>Numbers</caption>
+        <tbody>
+          <tr><th scope="row">Assignment Price</th><td>$419,900</td></tr>
+          <tr><th scope="row">After Repair Value (ARV)</th><td>$610,000</td></tr>
+          <tr><th scope="row">Rehab Estimate</th><td>$42,000</td></tr>
+          <tr><th scope="row">Deal Types</th><td>Fix and Flip, Buy and Hold</td></tr>
+          <tr><th scope="row">Financing Type</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-block">
+      <table class="terms">
+        <caption>Purchase terms</caption>
+        <tbody>
+          <tr><th scope="row">Sale Condition</th><td>Sold As-Is</td></tr>
+          <tr><th scope="row">Accepted Financing</th><td>Cash or Hard Money Only</td></tr>
+          <tr><th scope="row">Escrow &amp; Title</th><td>Seller selects the escrow and title agent</td></tr>
+          <tr><th scope="row">Closing Costs</th><td>Buyer covers all closing costs</td></tr>
+          <tr><th scope="row">Commission</th><td>Realtors or wholesalers may add commission</td></tr>
+          <tr><th scope="row">Due Diligence</th><td>Buyer to complete inspections and due diligence before contract execution</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>How This Deal Works</h2>
+    <div class="disclosure">
+      <p>
+        This is an <strong>assignment of contract</strong>, not a direct sale. Suede Buffalo LLC
+        is assigning its contractual right to purchase this property; the buyer contracts with
+        Suede Buffalo LLC, not with the current owner. Please do not attempt to contact the
+        underlying seller or occupant directly.
+      </p>
+      <p>
+        Figures, values, and property details presented on this page have not been independently
+        verified by Suede Buffalo LLC and are provided for informational purposes only. Buyers are
+        responsible for their own inspections and due diligence prior to contract execution.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Interested in this Gilbert assignment?</h2>
+      <p class="cta-sub">
+        Reach out for the full address, additional photos, and to discuss terms. Address available
+        upon request.
+      </p>
+    </div>
+    <div class="contact">
+      <div class="row">
+        <span class="label">Phone</span>
+        <a href="tel:5206336437">520-633-6437</a>
+      </div>
+      <div class="row">
+        <span class="label">Email</span>
+        <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      </div>
+      <div class="company">Suede Buffalo LLC</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Suede Buffalo LLC &middot; Assignment of Contract &middot; Deal AZ-15 (SFH)</span>
+    <span>Gilbert, AZ &middot; Maricopa County</span>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
