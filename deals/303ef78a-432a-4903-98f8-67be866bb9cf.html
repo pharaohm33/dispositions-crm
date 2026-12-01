@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-14 (SFH) — Marana, AZ | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-2:#efe7d8;
+    --ink:#2a2620;
+    --ink-soft:#5c5548;
+    --rule:#d8cdb8;
+    --accent:#7a5c3a;
+    --accent-deep:#4a3a26;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  a{color:var(--accent-deep);}
+
+  /* Header */
+  .site-head{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .site-head .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding-top:18px;
+    padding-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+  }
+  .brand small{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.62rem;
+    letter-spacing:0.22em;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .head-tag{
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* Hero */
+  .hero .wrap{
+    padding-top:56px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.4rem);
+    line-height:1.08;
+    margin:0 0 18px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--accent-deep);
+  }
+  .loc-line{
+    font-size:1rem;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .addr-note{
+    font-size:0.9rem;
+    color:var(--accent-deep);
+    font-weight:500;
+    margin:0 0 4px;
+  }
+  .hero-sub{
+    max-width:640px;
+    color:var(--ink-soft);
+    margin:14px 0 0;
+  }
+
+  /* Price block */
+  .price-band{
+    background:var(--paper-2);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .price-band .wrap{
+    padding-top:34px;
+    padding-bottom:34px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:26px 40px;
+    align-items:end;
+  }
+  .price-main .label{
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:6px;
+  }
+  .price-main .amount{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(2.2rem,5vw,3rem);
+    line-height:1;
+    color:var(--accent-deep);
+  }
+  .price-cell .label{
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:6px;
+  }
+  .price-cell .val{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.5rem;
+    line-height:1.1;
+    color:var(--ink);
+  }
+  .price-cell .val small{
+    font-family:"Inter",sans-serif;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    display:block;
+    margin-top:4px;
+    letter-spacing:0.02em;
+  }
+
+  /* Section scaffolding */
+  section{padding:0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-top:64px;
+    margin-bottom:22px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:12px;
+  }
+  .section-head h2{
+    font-size:1.55rem;
+    margin:0;
+  }
+  .section-head .num{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:0.85rem;
+    color:var(--accent);
+    letter-spacing:0.1em;
+  }
+
+  /* Gallery */
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding:4px 0 18px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    flex:0 0 auto;
+    margin:0;
+    scroll-snap-align:start;
+    width:min(78vw,420px);
+  }
+  .gallery img{
+    display:block;
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:3px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+  }
+  .gallery figcaption{
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .more-photos{
+    display:inline-block;
+    font-size:0.82rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    text-decoration:none;
+    border-bottom:1px solid var(--accent);
+    padding-bottom:2px;
+    margin-bottom:8px;
+  }
+  .more-photos:hover{color:var(--accent);}
+
+  /* Overview prose */
+  .overview p{
+    max-width:720px;
+    color:var(--ink-soft);
+    margin:0 0 16px;
+  }
+  .overview p strong{color:var(--ink);font-weight:600;}
+
+  /* Terms table */
+  .terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.95rem;
+  }
+  .terms caption{
+    text-align:left;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-bottom:10px;
+  }
+  .terms th,.terms td{
+    text-align:left;
+    padding:14px 16px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  .terms th{
+    width:38%;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    background:var(--paper-2);
+  }
+  .terms td{color:var(--ink);}
+  .terms tr:first-child th,.terms tr:first-child td{border-top:1px solid var(--rule);}
+
+  /* Disclosure blocks */
+  .disclosure{
+    margin-top:22px;
+    padding:22px 24px;
+    background:var(--paper-2);
+    border-left:3px solid var(--accent);
+    border-radius:2px;
+  }
+  .disclosure h3{
+    font-size:1.05rem;
+    margin:0 0 10px;
+  }
+  .disclosure p{
+    margin:0 0 12px;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+  }
+  .disclosure p:last-child{margin-bottom:0;}
+  .disclosure ul{
+    margin:0 0 12px;
+    padding-left:20px;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+  }
+  .disclosure li{margin-bottom:8px;}
+
+  /* CTA band */
+  .cta{
+    margin-top:72px;
+    background:var(--accent-deep);
+    color:#f6f1e7;
+  }
+  .cta .wrap{
+    padding-top:56px;
+    padding-bottom:56px;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:36px;
+    align-items:center;
+  }
+  .cta h2{
+    color:#f6f1e7;
+    font-size:clamp(1.7rem,3.5vw,2.4rem);
+    margin:0 0 12px;
+    line-height:1.15;
+  }
+  .cta p{
+    color:#d9cdb8;
+    margin:0;
+    max-width:520px;
+    font-size:0.95rem;
+  }
+  .cta .contact{
+    text-align:right;
+  }
+  .cta .contact .label{
+    display:block;
+    font-size:0.68rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:#b9a888;
+    margin-bottom:6px;
+  }
+  .cta .contact a{
+    display:block;
+    color:#f6f1e7;
+    text-decoration:none;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.35rem;
+    margin-bottom:14px;
+    border-bottom:1px solid rgba(246,241,231,0.3);
+    padding-bottom:4px;
+  }
+  .cta .contact a:hover{border-bottom-color:#f6f1e7;}
+  .cta .contact .company{
+    font-size:0.8rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#d9cdb8;
+    margin-top:8px;
+  }
+
+  /* Footer */
+  .site-foot{
+    background:var(--paper);
+    border-top:1px solid var(--rule);
+  }
+  .site-foot .wrap{
+    padding-top:26px;
+    padding-bottom:34px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  .site-foot .wrap p{margin:0 0 8px;}
+
+  @media (max-width:720px){
+    .cta .wrap{grid-template-columns:1fr;}
+    .cta .contact{text-align:left;}
+    .terms th{width:44%;}
+    .gallery img{height:220px;}
+  }
+</style>
+</head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=303ef78a-432a-4903-98f8-67be866bb9cf&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F303ef78a-432a-4903-98f8-67be866bb9cf.html">Request the Address</a></div></noscript>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo LLC<small>Off-Market Investment Deals</small></div>
+    <div class="head-tag">Deal AZ-14 (SFH) &middot; Assignment of Contract</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Buy &amp; Hold &middot; Single Family &middot; Manufactured Home</p>
+    <h1>3-Bed Manufactured Home on <em>4.29 Acres</em> in Marana, Arizona</h1>
+    <p class="loc-line">Marana, AZ &middot; Pima County</p>
+    <p class="addr-note">Address available upon request.</p>
+    <p class="hero-sub">A 1,568 sq. ft. manufactured home built in 1995, offered as a wholesale assignment of contract. Owner-occupied and vacant within 7 days after COE with a $5,000 holdback; personal property may remain.</p>
+  </div>
+</section>
+
+<section class="price-band">
+  <div class="wrap">
+    <div class="price-main">
+      <span class="label">Wholesale Price</span>
+      <span class="amount">$140,000</span>
+    </div>
+    <div class="price-cell">
+      <span class="label">ARV</span>
+      <span class="val">$140,000</span>
+    </div>
+    <div class="price-cell">
+      <span class="label">Rehab Estimate</span>
+      <span class="val">$26,000</span>
+    </div>
+    <div class="price-cell">
+      <span class="label">Financing</span>
+      <span class="val" style="font-size:1.05rem;line-height:1.3;">Investment Loan<small>Hard Money, Bridge, DSCR, or New Construction Loan</small></span>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>Photo Gallery</h2>
+    </div>
+    <div class="gallery">
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/1.webp" alt="Marana manufactured home — photo 1"><figcaption>Photo 01</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/2.webp" alt="Marana manufactured home — photo 2"><figcaption>Photo 02</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/3.webp" alt="Marana manufactured home — photo 3"><figcaption>Photo 03</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/4.webp" alt="Marana manufactured home — photo 4"><figcaption>Photo 04</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/5.webp" alt="Marana manufactured home — photo 5"><figcaption>Photo 05</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/6.webp" alt="Marana manufactured home — photo 6"><figcaption>Photo 06</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/7.webp" alt="Marana manufactured home — photo 7"><figcaption>Photo 07</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/8.webp" alt="Marana manufactured home — photo 8"><figcaption>Photo 08</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/9.webp" alt="Marana manufactured home — photo 9"><figcaption>Photo 09</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/10.webp" alt="Marana manufactured home — photo 10"><figcaption>Photo 10</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/11.webp" alt="Marana manufactured home — photo 11"><figcaption>Photo 11</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/12.webp" alt="Marana manufactured home — photo 12"><figcaption>Photo 12</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/13.webp" alt="Marana manufactured home — photo 13"><figcaption>Photo 13</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/14.webp" alt="Marana manufactured home — photo 14"><figcaption>Photo 14</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/15.webp" alt="Marana manufactured home — photo 15"><figcaption>Photo 15</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/16.webp" alt="Marana manufactured home — photo 16"><figcaption>Photo 16</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/17.webp" alt="Marana manufactured home — photo 17"><figcaption>Photo 17</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/18.webp" alt="Marana manufactured home — photo 18"><figcaption>Photo 18</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/19.webp" alt="Marana manufactured home — photo 19"><figcaption>Photo 19</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/20.webp" alt="Marana manufactured home — photo 20"><figcaption>Photo 20</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/21.webp" alt="Marana manufactured home — photo 21"><figcaption>Photo 21</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/22.webp" alt="Marana manufactured home — photo 22"><figcaption>Photo 22</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/23.webp" alt="Marana manufactured home — photo 23"><figcaption>Photo 23</figcaption></figure>
+      <figure><img src="/deals/303ef78a-432a-4903-98f8-67be866bb9cf/photos/24.webp" alt="Marana manufactured home — photo 24"><figcaption>Photo 24</figcaption></figure>
+    </div>
+    <a class="more-photos" href="https://drive.google.com/drive/folders/1zH88J8TTzN5Kakqw1gE0mP94Jy3w3BE2" target="_blank" rel="noopener">View full photo set</a>
+  </div>
+</section>
+
+<section class="overview">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Property Overview</h2>
+    </div>
+    <p><strong>Manufactured home</strong> in Marana, Pima County, Arizona, offered as a buy-and-hold single-family deal. The home offers <strong>3 bedrooms</strong> and <strong>2 bathrooms</strong> across <strong>1,568 sq. ft.</strong>, built in <strong>1995</strong>, and sits on a <strong>4.29-acre lot</strong>.</p>
+    <p><strong>Occupancy:</strong> Owner-occupied — vacant within 7 days after COE with a <strong>$5,000 holdback</strong>. Personal property may remain.</p>
+    <p><strong>Closing Date:</strong> 12/11/2026.</p>
+    <p>This is an <strong>assignment of contract</strong>. Suede Buffalo LLC is assigning its contractual interest in the property; the buyer is not contracting directly with the underlying owner.</p>
+  </div>
+</section>
+
+<section class="terms-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Deal Terms</h2>
+    </div>
+    <table class="terms">
+      <caption>Assignment of Contract — Key Figures</caption>
+      <tbody>
+        <tr><th>Deal Code</th><td>AZ-14 (SFH)</td></tr>
+        <tr><th>Asset Type</th><td>Single Family — Manufactured Home</td></tr>
+        <tr><th>Deal Type</th><td>Buy and Hold</td></tr>
+        <tr><th>Location</th><td>Marana, AZ &middot; Pima County</td></tr>
+        <tr><th>Address</th><td>Available upon request</td></tr>
+        <tr><th>Bedrooms</th><td>3</td></tr>
+        <tr><th>Bathrooms</th><td>2</td></tr>
+        <tr><th>Square Footage</th><td>1,568 Sqft.</td></tr>
+        <tr><th>Lot Size</th><td>4.29 Acres</td></tr>
+        <tr><th>Year Built</th><td>1995</td></tr>
+        <tr><th>Occupancy</th><td>Owner Occupied – Vacant within 7 days after COE with $5,000 Holdback | Personal property may remain</td></tr>
+        <tr><th>Closing Date</th><td>12/11/2026</td></tr>
+        <tr><th>Wholesale Price</th><td>$140,000</td></tr>
+        <tr><th>ARV</th><td>$140,000</td></tr>
+        <tr><th>Rehab Estimate</th><td>$26,000</td></tr>
+        <tr><th>Financing Type</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+        <tr><th>Earnest Money Deposit</th><td>$10,000 EMD — non-refundable, to be deposited within the same business day the contract is executed or the contract will be canceled</td></tr>
+        <tr><th>Closing Costs</th><td>Buyer to pay all closing costs</td></tr>
+        <tr><th>Condition</th><td>Sold as-is</td></tr>
+        <tr><th>Buyer Financing</th><td>Buyer must close with cash or a hard money loan</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="disclosures">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2>Disclosures &amp; Buyer Terms</h2>
+    </div>
+
+    <div class="disclosure">
+      <h3>Sale Terms</h3>
+      <p>House is being sold as-is, and the buyer is to pay all closing costs. <strong>$10,000 EMD</strong>. Non-refundable earnest money to be deposited within the same business day the contract is executed or the contract will be canceled. Buyer must close with cash or a hard money loan.</p>
+    </div>
+
+    <div class="disclosure">
+      <h3>Due Diligence &amp; Representations</h3>
+      <p>The buyer is not relying on any representations, whether written or oral, regarding the property. Price is based on a cash or hard money offer and is net to seller. Buyers are to do their own independent due diligence.</p>
+      <p>Buyer must do your own due diligence, evaluation and inspection prior to making an offer. Determining value is the buyer's responsibility. Seller strongly recommends buyers employ an Investment Realtor to help determine value. Any reference to the value of a property by the Seller or any representative of the Seller is an opinion of value. Everyone has a differing opinion on value, cost of construction, materials, quality of workmanship and market speculation. Value is ultimately the buyer's responsibility and they should be diligent in determining market value.</p>
+    </div>
+
+    <div class="disclosure">
+      <h3>For Realtors</h3>
+      <p>If you are currently working with a client, and wish to receive a commission, please note that the wholesale price does not include your commission. You may want to negotiate a commission with your client separate from the wholesale price, or you may adjust the wholesale price upwards to include your commission.</p>
+    </div>
+
+    <div class="disclosure">
+      <h3>For Wholesalers</h3>
+      <p>If you'd like to JV on this deal, send us a text message, email, or call to let us know you are going to be sharing our deal with your investors.</p>
+    </div>
+
+    <div class="disclosure">
+      <h3>Assignment of Contract</h3>
+      <p>This offering is an assignment of contract. Suede Buffalo LLC is assigning its contractual interest in the property to the buyer. The buyer will not be contracting directly with the underlying property owner, and all communications regarding this deal should be directed to Suede Buffalo LLC.</p>
+    </div>
+
+    <div class="disclosure">
+      <h3>Verification</h3>
+      <p>All figures presented on this page have not been independently verified by Suede Buffalo LLC. Buyers are responsible for verifying all numbers, terms, and property details through their own independent due diligence.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Make an Offer on AZ-14 (SFH)</h2>
+      <p>All feedback is welcome. All reasonable offers will be considered. Need to sell a deal? Let's JV. Off-market inventory — join our buyers list today.</p>
+    </div>
+    <div class="contact">
+      <span class="label">Call or Text</span>
+      <a href="tel:5206336437">520-633-6437</a>
+      <span class="label">Email</span>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      <div class="company">Suede Buffalo LLC</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Suede Buffalo LLC &middot; Deal AZ-14 (SFH) &middot; Marana, AZ &middot; Pima County</p>
+    <p>This is an assignment of contract. Figures have not been independently verified by Suede Buffalo LLC. Buyers are responsible for their own due diligence, evaluation, and inspection prior to making an offer.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
