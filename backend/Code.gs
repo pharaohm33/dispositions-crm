@@ -1161,6 +1161,17 @@ function withComputedFields(deal) {
 // the marketplace is never a company name, phone or email: it is dropped (and the site default
 // is used) instead of reaching a page or the deal's fields. Happened when the agent's panel
 // fields were auto-filled by the browser with the company link and the Drive folder.
+// A deal's description is shown to buyers and reps, so it must never carry the marketplace it was
+// found on: web addresses are removed, and so is any sentence that names the marketplace or its
+// buttons ("banned from InvestorLift", "click the Win It Now button").
+function scrubSource(text) {
+  return String(text == null ? '' : text).split('\n').map(function (line) {
+    return line.replace(/https?:\/\/\S+|www\.\S+/gi, '').split(/(?<=[.!?])\s+(?=[A-Z])/).filter(function (sentence) {
+      return !/investor\s*-?\s*lift|marketplace|win it now|propwire|redfin|loopnet|crexi/i.test(sentence);
+    }).join(' ').trim();
+  }).filter(function (l, i, a) { return l || (i > 0 && a[i - 1]); }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function cleanContactField(value, kind) {
   const v = String(value == null ? '' : value).trim();
   if (!v) return '';
@@ -1345,7 +1356,7 @@ function adminAddDeal(body) {
     'County': d.county || '', 'MatchCities': d.matchCities || '', 'AssetType': d.assetType || '', 'AssetCategory': d.assetCategory || '',
     'Price': d.price || '', 'ARV': d.arv || '', 'RehabEstimate': d.rehabEstimate || '', 'AsIsValue': d.asIsValue || '',
     'Status': d.status || DEFAULT_STATUSES[0],
-    'Description': d.description || '', 'GeneralDriveLink': d.generalDriveLink || '', 'SensitiveDriveLink': d.sensitiveDriveLink || '',
+    'Description': scrubSource(d.description || ''), 'GeneralDriveLink': d.generalDriveLink || '', 'SensitiveDriveLink': d.sensitiveDriveLink || '',
     'AdminPrivateNotes': d.adminPrivateNotes || '', 'SourceLink': d.sourceLink || '',
     'CreatedAt': now, 'UpdatedAt': now, 'DealTypes': dealTypes.join(', '), 'FinancingType': financingType,
     'ContactPhone': contactInfo.phone, 'ContactEmail': contactInfo.email, 'CompanyName': contactInfo.company
@@ -1638,7 +1649,8 @@ function adminUpdateDeal(body) {
   editable.forEach(function (field) {
     if (d[field] === undefined) return;
     const col = getColumnIndex(sheet, field);
-    const value = field === 'CompanyName' ? cleanContactField(d[field], 'name')
+    const value = field === 'Description' ? scrubSource(d[field])
+      : field === 'CompanyName' ? cleanContactField(d[field], 'name')
       : field === 'ContactPhone' ? cleanContactField(d[field], 'phone')
       : field === 'ContactEmail' ? cleanContactField(d[field], 'email') : d[field];
     sheet.getRange(match._row, col).setValue(value);
