@@ -6,18 +6,18 @@
 <title>AZ-7 (Land) — Two Adjoining Parcels on S 6th Ave, Tucson, AZ | Suede Buffalo LLC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#f6f1e8;
-    --paper-2:#efe8db;
-    --ink:#23201b;
-    --ink-soft:#5a5348;
-    --rule:#d9cfbe;
-    --accent:#7a4b2a;
-    --accent-deep:#4a2c17;
-    --band:#2b2620;
-    --band-ink:#f3ecdf;
+    --paper-2:#efe7d9;
+    --ink:#241f1a;
+    --ink-soft:#5a5148;
+    --rule:#d8cdba;
+    --accent:#7a4a2b;
+    --accent-soft:#a9764f;
+    --band:#241f1a;
+    --band-ink:#f6f1e8;
   }
   *{box-sizing:border-box;}
   html{-webkit-text-size-adjust:100%;}
@@ -28,153 +28,140 @@
     font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
     font-size:16px;
     line-height:1.65;
+    -webkit-font-smoothing:antialiased;
   }
   .wrap{
     max-width:1080px;
     margin:0 auto;
-    padding-left:24px;
-    padding-right:24px;
+    padding:0 24px;
   }
-  h1,h2,h3,.display{
+  h1,h2,h3{
     font-family:"Fraunces",Georgia,"Times New Roman",serif;
-    font-weight:600;
+    font-weight:500;
     letter-spacing:-0.01em;
     line-height:1.15;
-    color:var(--ink);
+    margin:0;
   }
-  a{color:var(--accent-deep);}
-  a:hover{color:var(--accent);}
+  p{margin:0 0 1em;}
+  p:last-child{margin-bottom:0;}
+  a{color:var(--accent);}
 
-  /* ---------- Top bar ---------- */
+  /* ---------- top bar ---------- */
   .topbar{
     border-bottom:1px solid var(--rule);
-    background:var(--paper-2);
+    background:var(--paper);
   }
   .topbar .wrap{
     display:flex;
     flex-wrap:wrap;
-    align-items:center;
+    align-items:baseline;
     justify-content:space-between;
-    gap:8px;
-    padding-top:14px;
-    padding-bottom:14px;
+    gap:8px 24px;
+    padding-top:18px;
+    padding-bottom:18px;
   }
   .brand{
     font-family:"Fraunces",Georgia,serif;
     font-size:1.05rem;
-    font-weight:700;
     letter-spacing:0.02em;
-    text-transform:uppercase;
-  }
-  .brand span{color:var(--accent);}
-  .topbar .tag{
-    font-size:0.78rem;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
     font-weight:600;
   }
+  .dealcode{
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
 
-  /* ---------- Hero ---------- */
-  .hero{
-    padding-top:52px;
-    padding-bottom:36px;
+  /* ---------- hero ---------- */
+  .hero .wrap{
+    padding-top:56px;
+    padding-bottom:8px;
   }
   .eyebrow{
     font-size:0.76rem;
     letter-spacing:0.18em;
     text-transform:uppercase;
-    font-weight:600;
     color:var(--accent);
-    margin:0 0 14px;
+    font-weight:600;
+    margin-bottom:18px;
   }
   .hero h1{
     font-size:clamp(2rem,4.6vw,3.35rem);
-    margin:0 0 18px;
-    max-width:22ch;
+    max-width:20ch;
   }
   .hero .lede{
-    font-size:1.08rem;
-    color:var(--ink-soft);
+    margin-top:22px;
     max-width:62ch;
-    margin:0 0 22px;
+    color:var(--ink-soft);
+    font-size:1.06rem;
   }
   .locline{
+    margin-top:26px;
     display:flex;
     flex-wrap:wrap;
-    gap:10px 22px;
-    align-items:baseline;
-    font-size:0.95rem;
-    color:var(--ink-soft);
-    border-top:1px solid var(--rule);
-    padding-top:16px;
-  }
-  .locline strong{color:var(--ink);font-weight:600;}
-  .addr-note{
-    display:inline-block;
-    font-size:0.82rem;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    font-weight:600;
-    color:var(--accent-deep);
-    background:#efe2cf;
-    border:1px solid var(--rule);
-    padding:5px 12px;
-    border-radius:2px;
-  }
-
-  /* ---------- Price block ---------- */
-  .priceblock{
-    margin-top:34px;
-    margin-bottom:0;
-    background:var(--paper-2);
-    border:1px solid var(--rule);
-    border-left:6px solid var(--accent);
-    padding:26px 28px;
-    display:flex;
-    flex-wrap:wrap;
+    gap:6px 18px;
     align-items:center;
-    justify-content:space-between;
-    gap:18px 32px;
-  }
-  .priceblock .plabel{
-    font-size:0.76rem;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    font-weight:600;
-    color:var(--ink-soft);
-    margin:0 0 4px;
-  }
-  .priceblock .pamount{
-    font-family:"Fraunces",Georgia,serif;
-    font-size:clamp(2rem,4vw,2.9rem);
-    font-weight:700;
-    line-height:1;
-    margin:0;
-  }
-  .priceblock .psub{
-    margin:6px 0 0;
     font-size:0.92rem;
     color:var(--ink-soft);
   }
-  .priceblock .pmeta{
+  .locline .dot{color:var(--rule);}
+  .addr-note{
+    margin-top:14px;
+    font-size:0.92rem;
+    color:var(--ink);
+    border-left:3px solid var(--accent-soft);
+    padding-left:14px;
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:40px;
+    margin-bottom:8px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:30px 32px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:24px 48px;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  .price-main .label{
+    font-size:0.74rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    display:block;
+    margin-bottom:6px;
+  }
+  .price-main .amount{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(2.1rem,5vw,2.9rem);
+    font-weight:600;
+    line-height:1;
+    letter-spacing:-0.02em;
+  }
+  .price-main .sub{
+    margin-top:10px;
     font-size:0.9rem;
     color:var(--ink-soft);
-    text-align:left;
+  }
+  .price-side{
+    font-size:0.9rem;
+    color:var(--ink-soft);
     max-width:34ch;
   }
-  .priceblock .pmeta strong{color:var(--ink);}
+  .price-side strong{color:var(--ink);}
 
-  /* ---------- Gallery ---------- */
+  /* ---------- gallery ---------- */
   .gallery{
-    padding-top:40px;
-    padding-bottom:8px;
+    margin-top:44px;
+    margin-bottom:8px;
   }
-  .gallery h2{
-    font-size:1.35rem;
-    margin:0 0 16px;
-  }
-  .scroller{
+  .gallery .scroller{
     display:flex;
     gap:14px;
     overflow-x:auto;
@@ -182,185 +169,171 @@
     scroll-snap-type:x mandatory;
     -webkit-overflow-scrolling:touch;
   }
-  .scroller figure{
+  .gallery figure{
     margin:0;
     flex:0 0 auto;
     scroll-snap-align:start;
-    border:1px solid var(--rule);
-    background:#fff;
+    width:min(78vw,640px);
   }
-  .scroller img{
+  .gallery img{
     display:block;
-    height:340px;
-    width:auto;
-    max-width:88vw;
-    object-fit:cover;
-  }
-
-  /* ---------- Sections ---------- */
-  section.block{
-    padding-top:44px;
-    padding-bottom:8px;
-  }
-  section.block h2{
-    font-size:clamp(1.5rem,2.6vw,2rem);
-    margin:0 0 8px;
-  }
-  .rule{
-    width:64px;
-    height:3px;
-    background:var(--accent);
-    margin:0 0 22px;
-  }
-  .block p{margin:0 0 16px;max-width:74ch;}
-  .block ul{
-    margin:0 0 18px;
-    padding-left:20px;
-    max-width:74ch;
-  }
-  .block li{margin-bottom:10px;}
-
-  /* ---------- Facts grid ---------- */
-  .facts{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:1px;
-    background:var(--rule);
-    border:1px solid var(--rule);
-    margin-top:6px;
-  }
-  .fact{
-    background:var(--paper);
-    padding:18px 20px;
-  }
-  .fact .k{
-    font-size:0.72rem;
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    font-weight:600;
-    color:var(--accent);
-    margin:0 0 6px;
-  }
-  .fact .v{
-    margin:0;
-    font-size:0.98rem;
-    color:var(--ink);
-  }
-
-  /* ---------- Terms table ---------- */
-  .terms{
     width:100%;
-    border-collapse:collapse;
-    margin-top:6px;
-    border-top:2px solid var(--ink);
+    height:auto;
+    border-radius:4px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
   }
-  .terms th,.terms td{
-    text-align:left;
-    padding:14px 16px;
-    border-bottom:1px solid var(--rule);
-    vertical-align:top;
-    font-size:0.97rem;
-  }
-  .terms th{
-    width:34%;
-    font-family:"Inter",sans-serif;
-    font-weight:600;
+  .gallery figcaption{
+    margin-top:8px;
     font-size:0.78rem;
-    letter-spacing:0.12em;
+    letter-spacing:0.1em;
     text-transform:uppercase;
     color:var(--ink-soft);
-    background:var(--paper-2);
   }
 
-  /* ---------- Callout ---------- */
-  .callout{
-    margin-top:26px;
-    margin-bottom:0;
-    border:1px solid var(--rule);
-    border-left:6px solid var(--accent);
-    background:var(--paper-2);
-    padding:22px 26px;
+  /* ---------- generic section ---------- */
+  section.block .wrap{
+    padding-top:52px;
+    padding-bottom:52px;
   }
-  .callout p{margin:0 0 12px;max-width:74ch;}
-  .callout p:last-child{margin-bottom:0;}
+  .block + .block .wrap{
+    border-top:1px solid var(--rule);
+  }
+  section.block h2{
+    font-size:clamp(1.5rem,2.8vw,2rem);
+    margin-bottom:22px;
+  }
+  section.block h3{
+    font-size:1.12rem;
+    margin-top:28px;
+    margin-bottom:10px;
+  }
+  .prose{
+    max-width:72ch;
+  }
+  .prose p{color:var(--ink);}
+  .prose .muted{color:var(--ink-soft);}
+
+  /* ---------- facts table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.95rem;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    vertical-align:top;
+    padding:14px 16px;
+    border-bottom:1px solid var(--rule);
+  }
+  table.terms th{
+    width:34%;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-family:"Inter",sans-serif;
+  }
+  table.terms tr:first-child th,
+  table.terms tr:first-child td{
+    border-top:1px solid var(--rule);
+  }
+  table.terms td{color:var(--ink);}
+  .table-scroll{overflow-x:auto;}
+
+  /* ---------- bullets ---------- */
+  ul.clean{
+    list-style:none;
+    padding:0;
+    margin:0 0 1em;
+    max-width:72ch;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:22px;
+    margin-bottom:12px;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:8px;
+    height:1px;
+    background:var(--accent-soft);
+  }
+
+  /* ---------- callout ---------- */
+  .callout{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:24px 26px;
+    margin-top:26px;
+    max-width:72ch;
+    font-size:0.95rem;
+  }
+  .callout strong{color:var(--ink);}
 
   /* ---------- CTA band ---------- */
   .cta{
-    margin-top:56px;
-    margin-bottom:0;
     background:var(--band);
     color:var(--band-ink);
   }
   .cta .wrap{
-    padding-top:52px;
-    padding-bottom:52px;
+    padding-top:64px;
+    padding-bottom:64px;
   }
   .cta h2{
     color:var(--band-ink);
-    font-size:clamp(1.7rem,3.2vw,2.4rem);
-    margin:0 0 14px;
+    font-size:clamp(1.7rem,3.4vw,2.4rem);
+    max-width:24ch;
   }
   .cta p{
-    color:#d8cfc0;
-    max-width:66ch;
-    margin:0 0 26px;
+    color:#d9cfc0;
+    max-width:60ch;
+    margin-top:16px;
   }
-  .cta .contactgrid{
+  .cta .contact{
+    margin-top:30px;
     display:flex;
     flex-wrap:wrap;
-    gap:16px 40px;
-    align-items:flex-start;
+    gap:14px 40px;
+    align-items:baseline;
   }
-  .cta .citem .k{
-    font-size:0.72rem;
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    font-weight:600;
-    color:#c2a37f;
-    margin:0 0 4px;
-  }
-  .cta .citem a,
-  .cta .citem .v{
-    font-family:"Fraunces",Georgia,serif;
-    font-size:1.35rem;
-    font-weight:600;
+  .cta .contact a{
     color:var(--band-ink);
     text-decoration:none;
-    border-bottom:1px solid rgba(243,236,223,0.35);
+    border-bottom:1px solid var(--accent-soft);
     padding-bottom:2px;
+    font-size:1.12rem;
+    font-weight:500;
   }
-  .cta .citem a:hover{color:#f0d9b8;border-bottom-color:#f0d9b8;}
+  .cta .contact a:hover{border-bottom-color:var(--band-ink);}
   .cta .company{
-    margin-top:30px;
-    padding-top:20px;
-    border-top:1px solid rgba(243,236,223,0.18);
-    font-size:0.85rem;
-    letter-spacing:0.14em;
+    margin-top:26px;
+    font-size:0.8rem;
+    letter-spacing:0.16em;
     text-transform:uppercase;
-    color:#bdb2a1;
+    color:#b7a894;
   }
 
-  /* ---------- Footer ---------- */
-  footer{
-    background:var(--paper-2);
-    border-top:1px solid var(--rule);
-  }
+  /* ---------- footer ---------- */
   footer .wrap{
-    padding-top:30px;
-    padding-bottom:38px;
-  }
-  footer p{
+    padding-top:34px;
+    padding-bottom:44px;
     font-size:0.82rem;
     color:var(--ink-soft);
-    margin:0 0 10px;
-    max-width:88ch;
+    max-width:72ch;
   }
-  footer p:last-child{margin-bottom:0;}
+  footer p{margin-bottom:0.9em;}
 
   @media (max-width:640px){
-    .scroller img{height:240px;}
-    .priceblock{padding:20px;}
-    .terms th{width:42%;}
+    .priceblock{padding:24px 22px;}
+    table.terms th{width:40%;}
+    .hero .wrap{padding-top:40px;}
   }
 </style>
 </head>
@@ -368,193 +341,230 @@
 
 <div class="topbar">
   <div class="wrap">
-    <div class="brand">Suede Buffalo <span>LLC</span></div>
-    <div class="tag">Wholesale Assignment &middot; AZ-7 (Land)</div>
+    <span class="brand">Suede Buffalo LLC</span>
+    <span class="dealcode">Deal AZ-7 &middot; Land</span>
   </div>
 </div>
 
-<header class="hero wrap">
-  <p class="eyebrow">Tucson, Arizona &middot; Pima County &middot; S 6th Ave Corridor</p>
-  <h1>Two adjoining parcels, approximately 1.90 gross acres on S 6th Ave</h1>
-  <p class="lede">An infill development opportunity combining a 0.643-acre upper parcel with an adjoining 1.255-acre lower parcel, with paved S 6th Ave frontage, nearby transit, sidewalk infrastructure and established development surrounding the site.</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Wholesale Assignment &middot; Tucson, Arizona</div>
+    <h1>Two adjoining parcels on S 6th Ave &mdash; approximately 1.90 gross acres</h1>
+    <p class="lede">An infill development footprint assembled from a 0.643-acre upper parcel and an adjoining 1.255-acre lower parcel, with paved S 6th Ave frontage, nearby transit, sidewalk infrastructure and established development surrounding the site.</p>
 
-  <div class="locline">
-    <span><strong>Tucson, AZ</strong> &middot; Pima County</span>
-    <span><strong>Asset type:</strong> Land &mdash; two adjoining vacant tax parcels</span>
-    <span class="addr-note">Address available upon request</span>
-  </div>
-
-  <div class="priceblock">
-    <div>
-      <p class="plabel">Asking Price</p>
-      <p class="pamount">$235,000</p>
-      <p class="psub">Total for both parcels</p>
+    <div class="locline">
+      <span>Tucson, AZ</span>
+      <span class="dot">&bull;</span>
+      <span>Pima County</span>
+      <span class="dot">&bull;</span>
+      <span>S 6th Ave Corridor</span>
     </div>
-    <div class="pmeta">
-      <strong>Assignment of contract.</strong> Cash or hard money. Property sold as-is. Proof of funds required.
+    <p class="addr-note">Address available upon request &mdash; reach out and we&rsquo;ll send the full property address.</p>
+
+    <div class="priceblock">
+      <div class="price-main">
+        <span class="label">Asking Price</span>
+        <span class="amount">$230,000</span>
+        <div class="sub">Total for both parcels</div>
+      </div>
+      <div class="price-side">
+        <strong>Assignment of contract.</strong> Cash or hard money. Buyer pays closing costs, including a $425 Transaction Coordinator fee. Property sold as-is. Proof of funds required.
+      </div>
     </div>
   </div>
 </header>
 
-<section class="gallery wrap">
-  <h2>Photo Gallery</h2>
-  <div class="scroller">
-    <figure>
-      <img src="/deals/6b339f36-4d01-4e03-a09b-fb100af097b5/photos/1.webp" alt="Vacant land parcel along S 6th Ave in Tucson, Arizona">
-    </figure>
+<div class="gallery">
+  <div class="wrap">
+    <div class="scroller">
+      <figure>
+        <img src="/deals/6b339f36-4d01-4e03-a09b-fb100af097b5/photos/1.webp" alt="Vacant land parcels along S 6th Ave in Tucson, Arizona">
+        <figcaption>S 6th Ave corridor &middot; Tucson, AZ</figcaption>
+      </figure>
+    </div>
   </div>
-</section>
+</div>
 
-<section class="block wrap">
-  <h2>Here Is What We Have</h2>
-  <div class="rule"></div>
-  <p>Opportunity to acquire approximately 1.90 gross acres across two adjoining tax parcels along S 6th Ave in Tucson.</p>
-  <p>The package combines a 0.643-acre upper parcel with an adjoining 1.255-acre lower parcel, creating a larger infill development footprint with paved S 6th Ave frontage, nearby transit, sidewalk infrastructure and established development surrounding the site.</p>
-</section>
-
-<section class="block wrap">
-  <h2>Property Facts</h2>
-  <div class="rule"></div>
-  <div class="facts">
-    <div class="fact">
-      <p class="k">1st Parcel</p>
-      <p class="v">Approximately 0.643 acre &mdash; upper parcel with triangular configuration</p>
-    </div>
-    <div class="fact">
-      <p class="k">2nd Parcel</p>
-      <p class="v">Approximately 1.255 acres &mdash; lower parcel with broader overall footprint</p>
-    </div>
-    <div class="fact">
-      <p class="k">Combined Size</p>
-      <p class="v">Approximately 1.90 gross acres</p>
-    </div>
-    <div class="fact">
-      <p class="k">Property Type</p>
-      <p class="v">Two adjoining vacant tax parcels</p>
-    </div>
-    <div class="fact">
-      <p class="k">Frontage</p>
-      <p class="v">Paved S 6th Ave frontage</p>
-    </div>
-    <div class="fact">
-      <p class="k">Site Character</p>
-      <p class="v">Largely open site with sidewalk infrastructure and nearby overhead utilities visible from the street</p>
-    </div>
-    <div class="fact">
-      <p class="k">Zoning</p>
-      <p class="v">City records identify R-2 for the 6035 S 6th Ave parcel and R-2 / C-2 for the 6075 S 6th Ave parcel. The exact extent of the zoning split on 6075 remains subject to confirmation.</p>
+<section class="block">
+  <div class="wrap">
+    <h2>Here is what we have</h2>
+    <div class="prose">
+      <p>Opportunity to acquire approximately 1.90 gross acres across two adjoining tax parcels along S 6th Ave in Tucson.</p>
+      <p>The package combines a 0.643-acre upper parcel with an adjoining 1.255-acre lower parcel, creating a larger infill development footprint with paved S 6th Ave frontage, nearby transit, sidewalk infrastructure and established development surrounding the site.</p>
     </div>
   </div>
 </section>
 
-<section class="block wrap">
-  <h2>Why Buyers Should Look at This</h2>
-  <div class="rule"></div>
-  <ul>
-    <li>The primary opportunity is the ability to evaluate approximately 1.90 gross acres across two adjoining parcels as one infill development site.</li>
-    <li>The 6075 S 6th Ave parcel provides the larger and broader portion of the site, while the adjoining 6035 S 6th Ave parcel adds additional acreage and frontage that may improve overall site-planning flexibility.</li>
-    <li>The R-2 component creates a residential development angle for local infill builders and small developers. Tucson permits middle-housing uses within R-2, making duplex or small middle-housing concepts worth investigating.</li>
-    <li>A potential 3&ndash;4 dwelling concept may be worth evaluating with the City, but no specific unit count, subdivision layout or development approval is being represented.</li>
-  </ul>
+<section class="block">
+  <div class="wrap">
+    <h2>Property facts</h2>
+    <div class="table-scroll">
+      <table class="terms">
+        <tbody>
+          <tr>
+            <th scope="row">1st Parcel</th>
+            <td>Approximately 0.643 acre &mdash; upper parcel with triangular configuration</td>
+          </tr>
+          <tr>
+            <th scope="row">2nd Parcel</th>
+            <td>Approximately 1.255 acres &mdash; lower parcel with broader overall footprint</td>
+          </tr>
+          <tr>
+            <th scope="row">Combined Size</th>
+            <td>Approximately 1.90 gross acres</td>
+          </tr>
+          <tr>
+            <th scope="row">Property Type</th>
+            <td>Two adjoining vacant tax parcels</td>
+          </tr>
+          <tr>
+            <th scope="row">Frontage</th>
+            <td>Paved S 6th Ave frontage</td>
+          </tr>
+          <tr>
+            <th scope="row">Site Character</th>
+            <td>Largely open site with sidewalk infrastructure and nearby overhead utilities visible from the street</td>
+          </tr>
+          <tr>
+            <th scope="row">Zoning</th>
+            <td>City records identify R-2 for the 6035 S 6th Ave parcel and R-2 / C-2 for the 6075 S 6th Ave parcel. The exact extent of the zoning split on 6075 remains subject to confirmation.</td>
+          </tr>
+          <tr>
+            <th scope="row">Asking Price</th>
+            <td>$230,000 for both parcels</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
-<section class="block wrap">
-  <h2>Transit and Development Angle</h2>
-  <div class="rule"></div>
-  <ul>
-    <li>Both parcels screened within the mapped transit buffer associated with Route 27 Midvale / Valencia, with transit access immediately along the S 6th Ave corridor.</li>
-    <li>Qualifying middle-housing projects within applicable transit areas may be eligible for parking-related relief, subject to project-specific City confirmation. No parking waiver is being represented as automatically available.</li>
-    <li>The combination of adjoining parcels, approximately 1.90 gross acres, paved frontage, nearby transit and a residential zoning component creates a site worth evaluating for small-scale infill development.</li>
-  </ul>
+<section class="block">
+  <div class="wrap">
+    <h2>Why buyers should look at this</h2>
+    <div class="prose">
+      <p>The primary opportunity is the ability to evaluate approximately 1.90 gross acres across two adjoining parcels as one infill development site.</p>
+      <p>The 6075 S 6th Ave parcel provides the larger and broader portion of the site, while adjoining 6035 S 6th Ave adds additional acreage and frontage that may improve overall site-planning flexibility.</p>
+      <p>The R-2 component creates a residential development angle for local infill builders and small developers. Tucson permits middle-housing uses within R-2, making duplex or small middle-housing concepts worth investigating.</p>
+      <p>A potential 3&ndash;4 dwelling concept may be worth evaluating with the City, but no specific unit count, subdivision layout or development approval is being represented.</p>
+    </div>
+  </div>
 </section>
 
-<section class="block wrap">
-  <h2>Site and Drainage</h2>
-  <div class="rule"></div>
-  <ul>
-    <li>FEMA screening indicates Zone X and shaded Zone X affecting portions of the 2 parcels being offered.</li>
-    <li>Additional county mapping identifies an Airport Wash South local flood-study overlap affecting part of the 6075 S 6th Ave parcel, with Airport Wash running alongside the package.</li>
-    <li>Buyer should have the City of Tucson review floodplain, drainage, erosion setbacks and site-engineering requirements as part of development feasibility.</li>
-  </ul>
+<section class="block">
+  <div class="wrap">
+    <h2>Transit and development angle</h2>
+    <div class="prose">
+      <p>Both parcels screened within the mapped transit buffer associated with Route 27 Midvale / Valencia, with transit access immediately along the S 6th Ave corridor.</p>
+      <p>Qualifying middle-housing projects within applicable transit areas may be eligible for parking-related relief, subject to project-specific City confirmation. No parking waiver is being represented as automatically available.</p>
+      <p>The combination of adjoining parcels, approximately 1.90 gross acres, paved frontage, nearby transit and a residential zoning component creates a site worth evaluating for small-scale infill development.</p>
+    </div>
+  </div>
 </section>
 
-<section class="block wrap">
-  <h2>Utilities</h2>
-  <div class="rule"></div>
-  <ul>
-    <li>Street-level conditions show nearby overhead utilities and sidewalk infrastructure.</li>
-    <li>Prior marketing referenced water, electric, gas and telephone at or near the property, but utility connections have not been independently verified.</li>
-    <li>Sewer availability, capacity, connection requirements and utility costs remain subject to buyer verification.</li>
-  </ul>
+<section class="block">
+  <div class="wrap">
+    <h2>Site and drainage</h2>
+    <div class="prose">
+      <p>FEMA screening indicates Zone X and shaded Zone X affecting portions of the 2 parcels being offered.</p>
+      <p>Additional county mapping identifies an Airport Wash South local flood-study overlap affecting part of the 6075 S 6th Ave parcel, with Airport Wash running alongside the package.</p>
+      <p>Buyer should have the City of Tucson review floodplain, drainage, erosion setbacks and site-engineering requirements as part of development feasibility.</p>
+    </div>
+  </div>
 </section>
 
-<section class="block wrap">
-  <h2>Buyer Due Diligence</h2>
-  <div class="rule"></div>
-  <p>Buyer should independently verify zoning and the R-2 / C-2 boundary, permitted uses, parcel boundaries, setbacks, development standards, unit yield, driveway access, airport-overlay requirements, floodplain and drainage conditions, erosion setbacks, utility availability, sewer availability and capacity, connection costs, easements, title and overall development feasibility.</p>
-  <p>No representation is being made regarding approved building lots, subdivision approval, entitlements, net buildable acreage, approved grading, connected utilities or a specific home or unit count.</p>
+<section class="block">
+  <div class="wrap">
+    <h2>Utilities</h2>
+    <div class="prose">
+      <p>Street-level conditions show nearby overhead utilities and sidewalk infrastructure.</p>
+      <p>Prior marketing referenced water, electric, gas and telephone at or near the property, but utility connections have not been independently verified.</p>
+      <p>Sewer availability, capacity, connection requirements and utility costs remain subject to buyer verification.</p>
+    </div>
+  </div>
 </section>
 
-<section class="block wrap">
-  <h2>Deal Terms</h2>
-  <div class="rule"></div>
-  <table class="terms">
-    <tbody>
-      <tr>
-        <th scope="row">Purchase Price</th>
-        <td>$235,000 for both parcels</td>
-      </tr>
-      <tr>
-        <th scope="row">Financing</th>
-        <td>Cash or hard money</td>
-      </tr>
-      <tr>
-        <th scope="row">Transaction Type</th>
-        <td>Assignment of contract</td>
-      </tr>
-      <tr>
-        <th scope="row">Closing Costs</th>
-        <td>Buyer pays closing costs</td>
-      </tr>
-      <tr>
-        <th scope="row">Transaction Coordinator Fee</th>
-        <td>Buyer to pay a $425 Transaction Coordinator fee as part of buyer&rsquo;s closing costs</td>
-      </tr>
-      <tr>
-        <th scope="row">Condition</th>
-        <td>Property sold as-is</td>
-      </tr>
-      <tr>
-        <th scope="row">Proof of Funds</th>
-        <td>Required</td>
-      </tr>
-      <tr>
-        <th scope="row">Individual Parcels</th>
-        <td>Individual-parcel offers may be considered subject to seller approval and the ability to complete separate closings</td>
-      </tr>
-    </tbody>
-  </table>
+<section class="block">
+  <div class="wrap">
+    <h2>Buyer due diligence</h2>
+    <div class="prose">
+      <p>Buyer should independently verify zoning and the R-2 / C-2 boundary, permitted uses, parcel boundaries, setbacks, development standards, unit yield, driveway access, airport-overlay requirements, floodplain and drainage conditions, erosion setbacks, utility availability, sewer availability and capacity, connection costs, easements, title and overall development feasibility.</p>
+      <p>No representation is being made regarding approved building lots, subdivision approval, entitlements, net buildable acreage, approved grading, connected utilities or a specific home or unit count.</p>
+    </div>
+  </div>
+</section>
 
-  <div class="callout">
-    <p><strong>This is a wholesale assignment.</strong> Suede Buffalo LLC holds equitable interest in the subject transaction. The end buyer will receive an assignment of contract.</p>
-    <p>2 parcels on S 6th Ave. Two adjoining tax parcels. Approximately 1.90 gross acres. Paved S 6th Ave frontage. Residential development potential subject to verification. Nearby transit. Package asking $235,000.</p>
-    <p>Reach out for parcel maps, aerial boundaries, zoning information and available due-diligence materials.</p>
+<section class="block">
+  <div class="wrap">
+    <h2>Deal terms</h2>
+    <div class="table-scroll">
+      <table class="terms">
+        <tbody>
+          <tr>
+            <th scope="row">Purchase Price</th>
+            <td>$230,000 for both parcels</td>
+          </tr>
+          <tr>
+            <th scope="row">Financing</th>
+            <td>Cash or hard money</td>
+          </tr>
+          <tr>
+            <th scope="row">Transaction Type</th>
+            <td>Assignment of contract</td>
+          </tr>
+          <tr>
+            <th scope="row">Closing Costs</th>
+            <td>Buyer pays closing costs</td>
+          </tr>
+          <tr>
+            <th scope="row">Transaction Coordinator Fee</th>
+            <td>Buyer to pay a $425 Transaction Coordinator fee as part of buyer&rsquo;s closing costs</td>
+          </tr>
+          <tr>
+            <th scope="row">Condition</th>
+            <td>Property sold as-is</td>
+          </tr>
+          <tr>
+            <th scope="row">Proof of Funds</th>
+            <td>Required</td>
+          </tr>
+          <tr>
+            <th scope="row">Individual Parcels</th>
+            <td>Individual-parcel offers may be considered subject to seller approval and the ability to complete separate closings</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>This is a wholesale assignment.</strong> Suede Buffalo LLC holds equitable interest in the subject transaction. The end buyer will receive an assignment of contract.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>At a glance</h2>
+    <ul class="clean">
+      <li>2 parcels on S 6th Ave</li>
+      <li>Two adjoining tax parcels</li>
+      <li>Approximately 1.90 gross acres</li>
+      <li>Paved S 6th Ave frontage</li>
+      <li>Residential development potential subject to verification</li>
+      <li>Nearby transit</li>
+      <li>Package asking $230,000</li>
+    </ul>
+    <p class="prose muted">Reach out for parcel maps, aerial boundaries, zoning information and available due-diligence materials.</p>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
-    <h2>Interested in this assignment?</h2>
-    <p>Contact Suede Buffalo LLC for the full address, parcel maps, aerial boundaries, zoning information and available due-diligence materials. Proof of funds required to move forward.</p>
-    <div class="contactgrid">
-      <div class="citem">
-        <p class="k">Phone</p>
-        <a href="tel:520-633-6437">520-633-6437</a>
-      </div>
-      <div class="citem">
-        <p class="k">Email</p>
-        <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
-      </div>
+    <h2>Interested in the S 6th Ave parcels?</h2>
+    <p>Contact us for the full property address, parcel maps, aerial boundaries, zoning information and available due-diligence materials. Proof of funds required to move forward.</p>
+    <div class="contact">
+      <a href="tel:520-633-6437">520-633-6437</a>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
     </div>
     <div class="company">Suede Buffalo LLC</div>
   </div>
@@ -562,9 +572,7 @@
 
 <footer>
   <div class="wrap">
-    <p>This is an assignment of contract, not a direct sale. Suede Buffalo LLC holds equitable interest in the subject transaction; the end buyer will receive an assignment of contract. The underlying property owner&rsquo;s contract is being assigned.</p>
-    <p>Figures, acreage, zoning, transit, floodplain and utility details have not been independently verified by Suede Buffalo LLC and are provided for informational purposes only. Buyer is responsible for independent verification of all facts, including zoning and the R-2 / C-2 boundary, permitted uses, parcel boundaries, setbacks, development standards, unit yield, driveway access, airport-overlay requirements, floodplain and drainage conditions, erosion setbacks, utility and sewer availability and capacity, connection costs, easements, title and overall development feasibility.</p>
-    <p>Address available upon request. &copy; Suede Buffalo LLC.</p>
+    <p>This is an assignment of contract, not a direct sale. Suede Buffalo LLC holds equitable interest in the subject transaction; the end buyer will receive an assignment of contract. All figures, acreages, zoning references, floodplain and utility notes are provided for informational purposes and have not been independently verified by Suede Buffalo LLC. Buyer is responsible for independent verification of all facts, figures and development feasibility.</p>
   </div>
 </footer>
 
