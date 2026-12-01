@@ -1157,12 +1157,25 @@ function withComputedFields(deal) {
 // back to the original hardcoded values if even the defaults were never
 // set (so an existing site upgrading to this doesn't lose its contact info
 // on first deploy).
+// A contact override that is really a link (an InvestorLift page, a Drive folder) or the name of
+// the marketplace is never a company name, phone or email: it is dropped (and the site default
+// is used) instead of reaching a page or the deal's fields. Happened when the agent's panel
+// fields were auto-filled by the browser with the company link and the Drive folder.
+function cleanContactField(value, kind) {
+  const v = String(value == null ? '' : value).trim();
+  if (!v) return '';
+  if (/https?:\/\/|www\.|investorlift|drive\.google/i.test(v)) return '';
+  if (kind === 'phone' && !/^[+()\d\s.\-x]{7,}$/i.test(v)) return '';
+  if (kind === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return '';
+  return v;
+}
+
 function resolveDealContactInfo(deal) {
   const props = PropertiesService.getScriptProperties();
   return {
-    phone: (deal && deal['ContactPhone']) || props.getProperty('DEFAULT_CONTACT_PHONE') || '520-633-6437',
-    email: (deal && deal['ContactEmail']) || props.getProperty('DEFAULT_CONTACT_EMAIL') || 'info@sendmybuyer.com',
-    company: (deal && deal['CompanyName']) || props.getProperty('DEFAULT_COMPANY_NAME') || 'Suede Buffalo LLC'
+    phone: cleanContactField(deal && deal['ContactPhone'], 'phone') || props.getProperty('DEFAULT_CONTACT_PHONE') || '520-633-6437',
+    email: cleanContactField(deal && deal['ContactEmail'], 'email') || props.getProperty('DEFAULT_CONTACT_EMAIL') || 'info@sendmybuyer.com',
+    company: cleanContactField(deal && deal['CompanyName'], 'name') || props.getProperty('DEFAULT_COMPANY_NAME') || 'Suede Buffalo LLC'
   };
 }
 
@@ -1625,7 +1638,10 @@ function adminUpdateDeal(body) {
   editable.forEach(function (field) {
     if (d[field] === undefined) return;
     const col = getColumnIndex(sheet, field);
-    sheet.getRange(match._row, col).setValue(d[field]);
+    const value = field === 'CompanyName' ? cleanContactField(d[field], 'name')
+      : field === 'ContactPhone' ? cleanContactField(d[field], 'phone')
+      : field === 'ContactEmail' ? cleanContactField(d[field], 'email') : d[field];
+    sheet.getRange(match._row, col).setValue(value);
   });
   // Fix and Flip / Land / Buy and Hold tags -- same BUY_BOX_DEAL_TYPES
   // vocabulary a Buyer picks as their Strategy, so dealMatchesBuyBox can
