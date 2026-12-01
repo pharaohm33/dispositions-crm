@@ -1,1 +1,560 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deal No Longer Available</title><style>body{font-family:Arial,sans-serif;max-width:560px;margin:80px auto;padding:0 20px;color:#222;text-align:center;}h1{font-size:1.4rem;}.cta{display:inline-block;margin-top:20px;padding:12px 28px;background:#1a73e8;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;}</style></head><body><h1>This deal is no longer available.</h1><p>NJ-1 (MF) has closed or is no longer active.</p><a class="cta" href="https://sendmybuyer.com">See more deals</a><script src="/rep-link.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NJ-1 (MF) — Vacant Two-Family in West Orange, NJ | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-2:#efe8da;
+    --ink:#221f1a;
+    --ink-soft:#5b5449;
+    --rule:#d8cfbd;
+    --accent:#7a4a2b;
+    --accent-deep:#4a2c18;
+    --band:#2b2620;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  a{color:var(--accent);}
+  a:hover{color:var(--accent-deep);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .topbar .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding-top:16px;
+    padding-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .brand span{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-weight:500;
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .topbar-contact{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+  .topbar-contact a{
+    text-decoration:none;
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:56px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,4.6vw,3.2rem);
+    margin:0 0 18px;
+    max-width:20ch;
+  }
+  .hero .lede{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:62ch;
+    margin:0 0 22px;
+  }
+  .loc-line{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 18px;
+    align-items:baseline;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  .loc-line strong{color:var(--ink);font-weight:600;}
+  .addr-note{
+    font-size:0.92rem;
+    color:var(--accent-deep);
+    font-weight:600;
+    margin:14px 0 0;
+  }
+
+  /* ---------- price block ---------- */
+  .price-block{
+    margin-top:32px;
+    margin-bottom:8px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:28px 28px 24px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:24px;
+  }
+  .price-cell .label{
+    font-size:0.7rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .price-cell .value{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(1.5rem,3vw,2.1rem);
+    font-weight:700;
+    color:var(--ink);
+    margin:0;
+    line-height:1.1;
+  }
+  .price-cell .sub{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    margin:6px 0 0;
+  }
+  .price-cell.primary .value{color:var(--accent-deep);}
+
+  /* ---------- gallery ---------- */
+  .gallery-section{
+    padding-top:40px;
+    padding-bottom:8px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .section-head h2{
+    font-size:1.5rem;
+    margin:0;
+  }
+  .more-photos{
+    font-size:0.88rem;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid currentColor;
+    padding-bottom:1px;
+  }
+  .gallery{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:82vw;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+
+  /* ---------- generic section ---------- */
+  .section{
+    padding-top:48px;
+    padding-bottom:8px;
+  }
+  .section h2{
+    font-size:1.6rem;
+    margin:0 0 18px;
+  }
+  .section p{
+    max-width:70ch;
+    margin:0 0 16px;
+  }
+  .section p:last-child{margin-bottom:0;}
+
+  /* ---------- terms table ---------- */
+  .terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.95rem;
+  }
+  .terms caption{
+    text-align:left;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding-bottom:10px;
+  }
+  .terms th,
+  .terms td{
+    text-align:left;
+    vertical-align:top;
+    padding:12px 16px;
+    border-bottom:1px solid var(--rule);
+  }
+  .terms th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink-soft);
+    background:var(--paper-2);
+  }
+  .terms tr:first-child th,
+  .terms tr:first-child td{border-top:1px solid var(--rule);}
+  .terms td{color:var(--ink);}
+
+  /* ---------- systems grid ---------- */
+  .systems{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 32px;
+    border-top:1px solid var(--rule);
+  }
+  .systems .row{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:11px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:0.95rem;
+  }
+  .systems .row .k{
+    color:var(--ink-soft);
+    font-weight:600;
+    flex:0 0 auto;
+  }
+  .systems .row .v{
+    text-align:right;
+    color:var(--ink);
+  }
+
+  /* ---------- callout ---------- */
+  .callout{
+    margin-top:20px;
+    margin-bottom:0;
+    border-left:3px solid var(--accent);
+    background:var(--paper-2);
+    padding:18px 22px;
+    font-size:0.95rem;
+    color:var(--ink);
+  }
+  .callout p{margin:0 0 10px;max-width:70ch;}
+  .callout p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    margin-top:56px;
+    background:var(--band);
+    color:#f3ece0;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta-band h2{
+    color:#f8f2e7;
+    font-size:clamp(1.6rem,3.4vw,2.3rem);
+    margin:0 0 14px;
+  }
+  .cta-band p{
+    color:#cfc4b2;
+    max-width:64ch;
+    margin:0 0 26px;
+  }
+  .cta-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+    max-width:640px;
+  }
+  .cta-item{
+    border:1px solid rgba(243,236,224,0.28);
+    border-radius:4px;
+    padding:18px 20px;
+  }
+  .cta-item .label{
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#b7a992;
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .cta-item a{
+    color:#f8f2e7;
+    text-decoration:none;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.25rem;
+    font-weight:600;
+    word-break:break-word;
+  }
+  .cta-item a:hover{color:#e6c9a8;}
+  .cta-company{
+    margin-top:26px;
+    font-size:0.85rem;
+    color:#b7a992;
+  }
+
+  /* ---------- footer ---------- */
+  .footer{
+    background:var(--paper);
+    padding-top:32px;
+    padding-bottom:40px;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+  }
+  .footer p{max-width:80ch;margin:0 0 10px;}
+  .footer p:last-child{margin-bottom:0;}
+
+  @media (max-width:720px){
+    .price-block{grid-template-columns:1fr;gap:18px;padding:22px;}
+    .systems{grid-template-columns:1fr;}
+    .cta-grid{grid-template-columns:1fr;}
+    .gallery img{height:230px;}
+    .terms th{width:44%;}
+    .topbar-contact{text-align:left;}
+  }
+</style>
+</head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=7c1b2b8d-8e32-474d-9d7b-be2737c39204&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F7c1b2b8d-8e32-474d-9d7b-be2737c39204.html">Request the Address</a></div></noscript>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Suede Buffalo LLC<span>Real Estate Investments</span></a>
+    <div class="topbar-contact">
+      <a href="tel:520-633-6437">520-633-6437</a> &nbsp;·&nbsp;
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Deal NJ-1 (MF) · Assignment of Contract</p>
+      <h1>Vacant Two-Family in West Orange, New Jersey</h1>
+      <p class="lede">A value-add two-family priced at $550,000 with an estimated ARV of $700,000+. Both units deliver vacant at closing — finish the main unit, then rent both sides, house-hack, or sell as a renovated two-family.</p>
+      <div class="loc-line">
+        <span><strong>West Orange</strong>, NJ</span>
+        <span>Essex County</span>
+        <span>Multifamily</span>
+        <span>Fix and Flip · Buy and Hold</span>
+      </div>
+      <p class="addr-note">Address available upon request.</p>
+
+      <div class="price-block">
+        <div class="price-cell primary">
+          <p class="label">Price</p>
+          <p class="value">$550,000</p>
+          <p class="sub">Assignment of contract</p>
+        </div>
+        <div class="price-cell">
+          <p class="label">Estimated ARV</p>
+          <p class="value">$700,000+</p>
+          <p class="sub">Seller-provided estimate</p>
+        </div>
+        <div class="price-cell">
+          <p class="label">Rehab Estimate</p>
+          <p class="value">$60,000</p>
+          <p class="sub">Seller-provided estimate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Photo Gallery</h2>
+        <a class="more-photos" href="https://drive.google.com/drive/folders/12FPRmU5V4fv7TrNj3Guorvg-L8qBq9Zs" target="_blank" rel="noopener">View full photo set</a>
+      </div>
+      <div class="gallery">
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/1.webp" alt="Two-family property in West Orange, NJ — photo 1"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/2.webp" alt="Two-family property in West Orange, NJ — photo 2"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/3.webp" alt="Two-family property in West Orange, NJ — photo 3"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/4.webp" alt="Two-family property in West Orange, NJ — photo 4"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/5.webp" alt="Two-family property in West Orange, NJ — photo 5"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/6.webp" alt="Two-family property in West Orange, NJ — photo 6"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/7.webp" alt="Two-family property in West Orange, NJ — photo 7"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/8.webp" alt="Two-family property in West Orange, NJ — photo 8"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/9.webp" alt="Two-family property in West Orange, NJ — photo 9"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/10.webp" alt="Two-family property in West Orange, NJ — photo 10"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/11.webp" alt="Two-family property in West Orange, NJ — photo 11"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/12.webp" alt="Two-family property in West Orange, NJ — photo 12"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/13.webp" alt="Two-family property in West Orange, NJ — photo 13"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/14.webp" alt="Two-family property in West Orange, NJ — photo 14"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/15.webp" alt="Two-family property in West Orange, NJ — photo 15"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/16.webp" alt="Two-family property in West Orange, NJ — photo 16"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/17.webp" alt="Two-family property in West Orange, NJ — photo 17"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/18.webp" alt="Two-family property in West Orange, NJ — photo 18"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/19.webp" alt="Two-family property in West Orange, NJ — photo 19"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/20.webp" alt="Two-family property in West Orange, NJ — photo 20"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/21.webp" alt="Two-family property in West Orange, NJ — photo 21"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/22.webp" alt="Two-family property in West Orange, NJ — photo 22"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/23.webp" alt="Two-family property in West Orange, NJ — photo 23"></figure>
+        <figure><img src="/deals/7c1b2b8d-8e32-474d-9d7b-be2737c39204/photos/24.webp" alt="Two-family property in West Orange, NJ — photo 24"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Deal Overview</h2>
+      <p>Vacant two-family in West Orange, NJ, priced at $550,000 with an estimated ARV of $700,000+. Both units deliver vacant at closing.</p>
+      <p>This is a strong value-add play in an established Essex County town. Finish the main unit, then rent both sides, house-hack, or sell as a renovated two-family. Parking for multiple vehicles plus a garage is a real plus in this area.</p>
+      <p>This offering is an assignment of contract. Suede Buffalo LLC is assigning its contractual interest in the property; the page does not represent direct contact with the underlying owner.</p>
+    </div>
+  </section>
+
+  <!-- DEAL TERMS -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Deal Terms</h2>
+      <table class="terms">
+        <caption>Property &amp; Transaction Facts</caption>
+        <tbody>
+          <tr><th scope="row">Deal Code</th><td>NJ-1 (MF)</td></tr>
+          <tr><th scope="row">Asset Type</th><td>Multifamily</td></tr>
+          <tr><th scope="row">Deal Types</th><td>Fix and Flip, Buy and Hold</td></tr>
+          <tr><th scope="row">Price</th><td>$550,000</td></tr>
+          <tr><th scope="row">Estimated ARV</th><td>$700,000+</td></tr>
+          <tr><th scope="row">Rehab Estimate</th><td>$60,000</td></tr>
+          <tr><th scope="row">Financing Type</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+          <tr><th scope="row">Location</th><td>West Orange, NJ — Essex County</td></tr>
+          <tr><th scope="row">Address</th><td>Available upon request</td></tr>
+          <tr><th scope="row">Structure</th><td>2-story two-family</td></tr>
+          <tr><th scope="row">Units</th><td>Two units, each 2 bed / 1 bath</td></tr>
+          <tr><th scope="row">Full Baths</th><td>2 (one per unit)</td></tr>
+          <tr><th scope="row">Zoning District</th><td>R-T Two-Family</td></tr>
+          <tr><th scope="row">Year Built</th><td>1910</td></tr>
+          <tr><th scope="row">Lot Size</th><td>0.20 acre</td></tr>
+          <tr><th scope="row">Parking</th><td>Full-length driveway plus detached garage; parking for multiple vehicles</td></tr>
+          <tr><th scope="row">Taxes</th><td>Approx. $11,811 per year</td></tr>
+          <tr><th scope="row">Block / Lot</th><td>Block 120.01, Lot 50</td></tr>
+          <tr><th scope="row">County</th><td>Essex County</td></tr>
+          <tr><th scope="row">Occupancy</th><td>Both units vacant at closing</td></tr>
+          <tr><th scope="row">Offer Deadline</th><td>Monday, November 17, 2026 at 5 PM ET</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SYSTEMS -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Systems &amp; Utilities</h2>
+      <div class="systems">
+        <div class="row"><span class="k">Roof</span><span class="v">Unknown</span></div>
+        <div class="row"><span class="k">Heat</span><span class="v">Gas hot-water baseboard, separate boiler for each unit</span></div>
+        <div class="row"><span class="k">A/C</span><span class="v">Unknown</span></div>
+        <div class="row"><span class="k">Foundation</span><span class="v">Stone</span></div>
+        <div class="row"><span class="k">Electrical</span><span class="v">Unknown</span></div>
+        <div class="row"><span class="k">Plumbing</span><span class="v">Unknown</span></div>
+        <div class="row"><span class="k">Utilities</span><span class="v">Separate PSE&amp;G gas meters, gas water heater</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDITION -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Condition</h2>
+      <p>The main unit has been opened up and is ready to finish, including the kitchen and the main bath with the tub already set. Several bedrooms already have finished floors and fresh paint. The second unit's knotty pine kitchen and full bath are intact and usable.</p>
+      <div class="callout">
+        <p>Sold as-is, where-is. All figures are seller-provided estimates; buyers must verify everything through their own inspection and due diligence.</p>
+        <p>This is an assignment of contract. Suede Buffalo LLC is assigning its interest in the purchase contract; the underlying owner is not a point of contact for this offering.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Request Access &amp; Submit Your Offer</h2>
+      <p>Offer deadline: Monday, November 17, 2026 at 5 PM ET. Reach out to Suede Buffalo LLC to request access, receive the full address, and submit your offer.</p>
+      <div class="cta-grid">
+        <div class="cta-item">
+          <p class="label">Call or Text</p>
+          <a href="tel:520-633-6437">520-633-6437</a>
+        </div>
+        <div class="cta-item">
+          <p class="label">Email</p>
+          <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+        </div>
+      </div>
+      <p class="cta-company">Presented by Suede Buffalo LLC · Deal NJ-1 (MF)</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>This is an assignment of contract. Suede Buffalo LLC is marketing its contractual interest in the property and is not the underlying owner. Address available upon request.</p>
+    <p>All figures are seller-provided estimates and have not been independently verified by Suede Buffalo LLC. Buyers must verify all information through their own inspection and due diligence. Sold as-is, where-is.</p>
+    <p>Suede Buffalo LLC · 520-633-6437 · info@sendmybuyer.com</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
