@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NY-1 (SFH) — 2-Family Duplex on 3.22 Acres — Loch Sheldrake, NY | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-2:#efe8da;
+    --ink:#241f1a;
+    --ink-soft:#5b5248;
+    --rule:#d8cdb9;
+    --accent:#8a5a2b;
+    --accent-deep:#5e3a17;
+    --band:#241f1a;
+    --band-ink:#f6f1e7;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  a{color:var(--accent-deep);}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:0.01em;
+  }
+  .brand span{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .topbar-contact{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--ink-soft);
+  }
+  .topbar-contact a{text-decoration:none;color:var(--ink);}
+  .topbar-contact a:hover{color:var(--accent-deep);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:44px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(30px,4.6vw,50px);
+    margin:0 0 14px;
+  }
+  .hero-loc{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+    font-weight:500;
+  }
+  .addr-note{
+    font-size:14px;
+    font-weight:600;
+    color:var(--accent-deep);
+    margin:0 0 26px;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:0 0 30px;
+    padding:0;
+    list-style:none;
+  }
+  .tags li{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+    color:var(--ink-soft);
+    padding:6px 12px;
+    border-radius:999px;
+  }
+
+  /* ---------- Price block ---------- */
+  .priceblock{
+    border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--rule);
+    padding-top:26px;
+    padding-bottom:26px;
+    margin-bottom:8px;
+  }
+  .pricegrid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:24px;
+  }
+  .pricegrid .cell .label{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .pricegrid .cell .value{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(22px,2.6vw,30px);
+    font-weight:700;
+    margin:0;
+    line-height:1.1;
+  }
+  .pricegrid .cell .sub{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:6px 0 0;
+  }
+  .pricegrid .cell.primary .value{color:var(--accent-deep);}
+
+  /* ---------- Gallery ---------- */
+  .gallery{
+    padding-top:34px;
+    padding-bottom:10px;
+  }
+  .gallery h2{
+    font-size:13px;
+    font-family:"Inter",sans-serif;
+    font-weight:700;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .strip{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .strip figure{
+    margin:0;
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    scroll-snap-align:start;
+  }
+  .strip img{
+    display:block;
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:3px;
+    background:var(--paper-2);
+  }
+  .strip figcaption{
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+
+  /* ---------- Sections ---------- */
+  section.block{
+    padding-top:44px;
+    padding-bottom:44px;
+    border-top:1px solid var(--rule);
+  }
+  section.block h2{
+    font-size:clamp(24px,3vw,32px);
+    margin:0 0 22px;
+  }
+  .lede{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:70ch;
+    margin:0 0 26px;
+  }
+  .cols{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:36px;
+  }
+  ul.clean{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:12px;
+    font-size:15.5px;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:7px;
+    height:7px;
+    background:var(--accent);
+    border-radius:50%;
+  }
+  ul.clean li strong{font-weight:700;}
+
+  /* ---------- Spec list ---------- */
+  .specs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 36px;
+    margin:0;
+  }
+  .specs div{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:11px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:15px;
+  }
+  .specs dt{
+    color:var(--ink-soft);
+    font-weight:500;
+    margin:0;
+  }
+  .specs dd{
+    margin:0;
+    font-weight:600;
+    text-align:right;
+  }
+
+  /* ---------- Ways to win ---------- */
+  .ways{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+  }
+  .way{
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+    padding:22px 22px 20px;
+    border-radius:3px;
+  }
+  .way .num{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    color:var(--accent);
+    margin:0 0 8px;
+  }
+  .way h3{
+    font-size:19px;
+    margin:0 0 8px;
+  }
+  .way p{
+    margin:0;
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Terms table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15px;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:14px 16px 14px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:34%;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  table.terms td{font-weight:500;}
+  table.terms td strong{font-weight:700;}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    background:var(--band);
+    color:var(--band-ink);
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta h2{
+    color:var(--band-ink);
+    font-size:clamp(26px,3.4vw,38px);
+    margin:0 0 14px;
+  }
+  .cta p{
+    color:#d9cfbf;
+    max-width:62ch;
+    margin:0 0 26px;
+    font-size:16px;
+  }
+  .cta-lines{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 40px;
+    margin:0 0 26px;
+    padding:0;
+    list-style:none;
+  }
+  .cta-lines li{
+    font-size:15px;
+  }
+  .cta-lines .k{
+    display:block;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#a99a85;
+    margin-bottom:4px;
+  }
+  .cta-lines a{
+    color:var(--band-ink);
+    font-family:"Fraunces",Georgia,serif;
+    font-size:22px;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid rgba(246,241,231,0.35);
+  }
+  .cta-lines a:hover{border-bottom-color:var(--band-ink);}
+  .cta .fine{
+    font-size:12.5px;
+    color:#a99a85;
+    margin:0;
+    max-width:80ch;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding-top:30px;
+    padding-bottom:40px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  footer p{margin:0 0 10px;max-width:90ch;}
+
+  @media (max-width:820px){
+    .pricegrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .cols{grid-template-columns:1fr;}
+    .ways{grid-template-columns:1fr;}
+    .specs{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    .pricegrid{grid-template-columns:1fr;}
+    .strip img{height:220px;}
+    table.terms th{width:42%;}
+  }
+</style>
+</head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=d3c98315-b9af-4b33-b941-24d0a5b428cc&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fd3c98315-b9af-4b33-b941-24d0a5b428cc.html">Request the Address</a></div></noscript>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo LLC<span>Wholesale Assignment</span></div>
+    <div class="topbar-contact">
+      <a href="tel:520-633-6437">520-633-6437</a> &nbsp;·&nbsp;
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="wrap hero">
+    <p class="eyebrow">Deal NY-1 (SFH) · Assignment of Contract</p>
+    <h1>Turnkey 2-Family Duplex on 3.22 Acres</h1>
+    <p class="hero-loc">Loch Sheldrake, Sullivan County, New York 12733 · State Route 52</p>
+    <p class="addr-note">Address available upon request.</p>
+    <ul class="tags">
+      <li>Single Family</li>
+      <li>2-Family Duplex</li>
+      <li>Fix and Flip</li>
+      <li>Buy and Hold</li>
+      <li>Cash Only</li>
+    </ul>
+  </div>
+
+  <!-- PRICE BLOCK -->
+  <div class="wrap">
+    <div class="priceblock">
+      <div class="pricegrid">
+        <div class="cell primary">
+          <p class="label">Asking Price</p>
+          <p class="value">$372,000</p>
+          <p class="sub">Cash only</p>
+        </div>
+        <div class="cell">
+          <p class="label">Estimated ARV</p>
+          <p class="value">$420K–$460K</p>
+          <p class="sub">Turnkey duplex</p>
+        </div>
+        <div class="cell">
+          <p class="label">Rehab Estimate</p>
+          <p class="value">$3,000</p>
+          <p class="sub">Fully renovated</p>
+        </div>
+        <div class="cell">
+          <p class="label">Stabilized Rent</p>
+          <p class="value">$3,600/mo</p>
+          <p class="sub">$43,200 / yr combined</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="wrap gallery">
+    <h2>Photo Gallery</h2>
+    <div class="strip">
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/1.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 1</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/2.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 2</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/3.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 3</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/4.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 4</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/5.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 5</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/6.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 6</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/7.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 7</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/8.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 8</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/9.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 9</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/10.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 10</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/11.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 11</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/12.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 12</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/13.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 13</figcaption></figure>
+      <figure><img src="/deals/d3c98315-b9af-4b33-b941-24d0a5b428cc/photos/14.webp" alt="Duplex exterior and lot — Loch Sheldrake, NY"><figcaption>Photo 14</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- PROPERTY OVERVIEW -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Property Overview</h2>
+      <p class="lede">A fully renovated 2-family duplex — two 2-bedroom / 1.5-bath units — set on 3.22 acres in Loch Sheldrake, Sullivan County, New York. Unit 1 is leased and income-producing from day one; Unit 2 is vacant, renovated, and ready for immediate lease-up.</p>
+      <dl class="specs">
+        <div><dt>Property Type</dt><dd>2-Family Duplex (2BR / 1.5BA each unit)</dd></div>
+        <div><dt>Living Area</dt><dd>1,080 sq ft</dd></div>
+        <div><dt>Lot Size</dt><dd>3.22 acres</dd></div>
+        <div><dt>Year Built</dt><dd>1965 — fully renovated</dd></div>
+        <div><dt>Location</dt><dd>State Route 52, Loch Sheldrake, NY 12733</dd></div>
+        <div><dt>County</dt><dd>Sullivan</dd></div>
+        <div><dt>Utilities</dt><dd>Municipal water/sewer, all electric, double metered (tenants pay utilities)</dd></div>
+        <div><dt>Annual Taxes</dt><dd>$4,804</dd></div>
+        <div><dt>HOA</dt><dd>None</dd></div>
+        <div><dt>Financing</dt><dd>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Property Highlights</h2>
+      <div class="cols">
+        <ul class="clean">
+          <li><strong>Unit 1 LEASED</strong> at $1,800/mo on a fresh 1-year lease — income starts day 1.</li>
+          <li><strong>Unit 2 vacant and renovated</strong>, ready for immediate lease-up at $1,800/mo.</li>
+          <li><strong>TURNKEY</strong> — roof, HVAC, electrical, plumbing, kitchens, baths, and flooring all done.</li>
+          <li><strong>0.5 miles to SUNY Sullivan Community College</strong> — strong student rental demand.</li>
+        </ul>
+        <ul class="clean">
+          <li><strong>3.22 acres</strong> — exceptional lot size for a duplex.</li>
+          <li><strong>15 min to Resorts World Casino</strong>, 20 min to Bethel Woods, 90 min to NYC.</li>
+          <li><strong>Clean title</strong> — no liens, no back taxes, no permits, no CO issues.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE NUMBERS -->
+  <section class="block">
+    <div class="wrap">
+      <h2>The Numbers</h2>
+      <dl class="specs">
+        <div><dt>Asking</dt><dd>$372,000 CASH</dd></div>
+        <div><dt>Combined Stabilized Rent</dt><dd>$3,600/mo ($43,200/yr)</dd></div>
+        <div><dt>NOI at 30% Expense Load</dt><dd>$30,240</dd></div>
+        <div><dt>Cap Rate at Full Stabilization</dt><dd>~8%</dd></div>
+        <div><dt>Estimated ARV (Turnkey Duplex)</dt><dd>$420K – $460K</dd></div>
+        <div><dt>Rehab Estimate</dt><dd>$3,000</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- WAYS TO WIN -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Ways to Win</h2>
+      <div class="ways">
+        <div class="way">
+          <p class="num">01</p>
+          <h3>Cashflow Hold</h3>
+          <p>Fill Unit 2 at matching $1,800 rent, stabilize at 8% cap on a turnkey asset.</p>
+        </div>
+        <div class="way">
+          <p class="num">02</p>
+          <h3>Student Housing</h3>
+          <p>Rent Unit 2 by the bedroom at $800+/bed to SUNY Sullivan students.</p>
+        </div>
+        <div class="way">
+          <p class="num">03</p>
+          <h3>BRRRR</h3>
+          <p>All-in ~$380K, refi at 75% LTV on $440K BPO = $330K cash-out, recovers 87% of capital.</p>
+        </div>
+        <div class="way">
+          <p class="num">04</p>
+          <h3>House Hack</h3>
+          <p>Live in Unit 2; Unit 1's $1,800 covers most of the mortgage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEAL TERMS -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Deal Terms</h2>
+      <table class="terms">
+        <tbody>
+          <tr>
+            <th scope="row">Asking</th>
+            <td><strong>$372,000 CASH ONLY</strong> — seller wants clean exit, no creative structures.</td>
+          </tr>
+          <tr>
+            <th scope="row">Unit 1</th>
+            <td>Delivered with executed 1-year lease at $1,800/mo.</td>
+          </tr>
+          <tr>
+            <th scope="row">Unit 2</th>
+            <td>Delivered vacant, renovated, ready to lease.</td>
+          </tr>
+          <tr>
+            <th scope="row">Close of Escrow (COE)</th>
+            <td>12/21/2026 — ASAP.</td>
+          </tr>
+          <tr>
+            <th scope="row">Earnest Money Deposit (EMD)</th>
+            <td>$5,000 — buyer to verify all information independently.</td>
+          </tr>
+          <tr>
+            <th scope="row">Financing</th>
+            <td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan).</td>
+          </tr>
+          <tr>
+            <th scope="row">Deal Types</th>
+            <td>Fix and Flip · Buy and Hold.</td>
+          </tr>
+          <tr>
+            <th scope="row">Assignment</th>
+            <td>This is an assignment of contract. Suede Buffalo LLC is assigning its contract position; the underlying property owner is not the point of contact.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="lede" style="margin-top:26px;margin-bottom:0;">First qualified buyer with verified funds locks it.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <h2>Ready to Lock It In?</h2>
+      <p>First qualified buyer with verified funds locks it. Reach out to Suede Buffalo LLC for the full address, the executed lease, and to submit your offer on this assignment of contract.</p>
+      <ul class="cta-lines">
+        <li>
+          <span class="k">Call</span>
+          <a href="tel:520-633-6437">520-633-6437</a>
+        </li>
+        <li>
+          <span class="k">Email</span>
+          <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+        </li>
+        <li>
+          <span class="k">Company</span>
+          <a href="mailto:info@sendmybuyer.com">Suede Buffalo LLC</a>
+        </li>
+      </ul>
+      <p class="fine">Address available upon request. Buyer to verify all information independently. Figures presented have not been independently verified by Suede Buffalo LLC. This offering is an assignment of contract, not a direct sale by the underlying property owner.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Suede Buffalo LLC · Deal NY-1 (SFH) · Loch Sheldrake, Sullivan County, NY 12733 · 520-633-6437 · info@sendmybuyer.com</p>
+    <p>This page presents an assignment of contract. Suede Buffalo LLC is assigning its contractual interest in the property; all figures, rents, taxes, and estimates are provided for informational purposes and have not been independently verified by Suede Buffalo LLC. Buyer to verify all information independently. Address available upon request.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
