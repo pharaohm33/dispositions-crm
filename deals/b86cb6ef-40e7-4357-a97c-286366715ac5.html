@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NJ-4 (Land) — Vacant Residential Lot, Toms River, NJ — Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-2:#efe7d8;
+    --ink:#221f1a;
+    --ink-soft:#4c463c;
+    --rule:#d8cdb8;
+    --accent:#7a3b1e;
+    --accent-soft:#a85a33;
+    --band:#241f19;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  a{color:var(--accent);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    padding-top:16px;
+    padding-bottom:16px;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:0.02em;
+  }
+  .dealcode{
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:44px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(32px,5vw,54px);
+    line-height:1.08;
+    margin:0 0 18px;
+  }
+  .loc{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .addr-note{
+    font-size:14px;
+    color:var(--accent);
+    font-weight:600;
+    margin:0;
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:28px;
+    margin-bottom:8px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-left:6px solid var(--accent);
+    padding:26px 28px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+  }
+  .price-main .label{
+    display:block;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .price-main .amount{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(38px,6vw,58px);
+    font-weight:700;
+    line-height:1;
+    color:var(--accent);
+  }
+  .price-main .terms{
+    display:block;
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .price-side{
+    font-size:14px;
+    color:var(--ink-soft);
+    max-width:340px;
+  }
+  .price-side strong{color:var(--ink);}
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    margin-top:36px;
+    margin-bottom:8px;
+  }
+  .gallery h2{
+    font-size:20px;
+    margin:0 0 14px;
+  }
+  .gallery-scroll{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:12px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery-scroll figure{
+    margin:0;
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    scroll-snap-align:start;
+  }
+  .gallery-scroll img{
+    display:block;
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+
+  /* ---------- generic section ---------- */
+  section.block{
+    padding-top:44px;
+    padding-bottom:8px;
+  }
+  section.block h2{
+    font-size:clamp(24px,3.4vw,32px);
+    margin:0 0 6px;
+  }
+  .rule{
+    width:64px;
+    height:3px;
+    background:var(--accent);
+    margin:0 0 22px;
+  }
+  .lede{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:760px;
+    margin:0 0 22px;
+  }
+
+  /* ---------- fact grid ---------- */
+  .facts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+  }
+  .facts div{
+    background:var(--paper);
+    padding:16px 18px;
+  }
+  .facts dt{
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 4px;
+  }
+  .facts dd{
+    margin:0;
+    font-size:16px;
+    font-weight:500;
+  }
+
+  /* ---------- lists ---------- */
+  ul.clean{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:12px 32px;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:22px;
+    font-size:15.5px;
+    color:var(--ink-soft);
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:8px;
+    height:8px;
+    background:var(--accent-soft);
+    transform:rotate(45deg);
+  }
+  ul.clean li strong{color:var(--ink);}
+
+  /* ---------- ways to win ---------- */
+  .ways{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;
+  }
+  .way{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    padding:22px 22px 20px;
+  }
+  .way .num{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+    display:block;
+    margin-bottom:8px;
+  }
+  .way h3{
+    font-size:19px;
+    margin:0 0 10px;
+  }
+  .way p{
+    margin:0;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- terms table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    border-top:2px solid var(--ink);
+    font-size:15.5px;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:14px 16px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--paper-2);
+  }
+  table.terms td{color:var(--ink-soft);}
+
+  .verify{
+    margin-top:22px;
+    padding:18px 20px;
+    border:1px solid var(--rule);
+    border-left:4px solid var(--accent-soft);
+    background:var(--paper-2);
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    margin-top:56px;
+    background:var(--band);
+    color:#f3ece0;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta h2{
+    color:#f8f2e6;
+    font-size:clamp(26px,4vw,38px);
+    margin:0 0 12px;
+  }
+  .cta p{
+    color:#d9cfbd;
+    max-width:640px;
+    margin:0 0 26px;
+    font-size:16px;
+  }
+  .cta .contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+    align-items:baseline;
+  }
+  .cta .contact a{
+    color:#f8f2e6;
+    text-decoration:none;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(20px,3vw,26px);
+    font-weight:600;
+    border-bottom:2px solid var(--accent-soft);
+    padding-bottom:2px;
+  }
+  .cta .contact a:hover{border-bottom-color:#f8f2e6;}
+  .cta .company{
+    margin-top:26px;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#b8ac97;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--band);
+    color:#b8ac97;
+    border-top:1px solid #3a332a;
+    padding-top:28px;
+    padding-bottom:36px;
+    font-size:13px;
+    line-height:1.65;
+  }
+  footer p{margin:0 0 10px;max-width:820px;}
+  footer strong{color:#e6dccb;}
+</style>
+</head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=b86cb6ef-40e7-4357-a97c-286366715ac5&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fb86cb6ef-40e7-4357-a97c-286366715ac5.html">Request the Address</a></div></noscript>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">Suede Buffalo LLC</span>
+    <span class="dealcode">Deal NJ-4 (Land) &middot; Assignment of Contract</span>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <p class="eyebrow">Vacant Residential Lot &middot; R-75 Buildable</p>
+  <h1>A buildable R-75 lot on an active new-construction corridor in Toms River, New Jersey.</h1>
+  <p class="loc">Toms River, NJ 08753 &middot; Ocean County &middot; Alabama Ave corridor</p>
+  <p class="addr-note">Address available upon request.</p>
+
+  <div class="priceblock">
+    <div class="price-main">
+      <span class="label">Asking Price</span>
+      <span class="amount">$15,000</span>
+      <span class="terms">Cash &middot; Direct assignment of contract</span>
+    </div>
+    <div class="price-side">
+      Comparable vacant lots in Toms River trade <strong>$99K to $185K</strong>. Land value on Alabama Ave specifically supports a <strong>$140,000 to $185,000</strong> range &mdash; at a $15,000 ask, the buyer captures <strong>$125,000+ in instant equity</strong> before any development.
+    </div>
+  </div>
+</header>
+
+<div class="gallery wrap">
+  <h2>Photo Gallery</h2>
+  <div class="gallery-scroll">
+    <figure><img src="/deals/b86cb6ef-40e7-4357-a97c-286366715ac5/photos/1.webp" alt="Vacant residential lot in Toms River, NJ — photo 1"></figure>
+    <figure><img src="/deals/b86cb6ef-40e7-4357-a97c-286366715ac5/photos/2.webp" alt="Vacant residential lot in Toms River, NJ — photo 2"></figure>
+    <figure><img src="/deals/b86cb6ef-40e7-4357-a97c-286366715ac5/photos/3.webp" alt="Vacant residential lot in Toms River, NJ — photo 3"></figure>
+  </div>
+</div>
+
+<section class="block wrap">
+  <h2>Property Overview</h2>
+  <div class="rule"></div>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Vacant Residential Lot</dd></div>
+    <div><dt>Lot Size</dt><dd>50 x 100 (5,003 SF / 0.115 acres)</dd></div>
+    <div><dt>Location</dt><dd>Toms River, NJ 08753 &mdash; address available upon request</dd></div>
+    <div><dt>County</dt><dd>Ocean County</dd></div>
+    <div><dt>Block / Lot</dt><dd>266 / 75</dd></div>
+    <div><dt>Zoning</dt><dd>R-75 Residential (single-family)</dd></div>
+    <div><dt>Taxes</dt><dd>Approximately $70/year (negligible carrying cost)</dd></div>
+    <div><dt>Title</dt><dd>Clean title &mdash; no liens, no back taxes, no encumbrances</dd></div>
+  </dl>
+</section>
+
+<section class="block wrap">
+  <h2>Property Highlights</h2>
+  <div class="rule"></div>
+  <ul class="clean">
+    <li><strong>$15,000 acquisition</strong> on an R-75 buildable vacant lot in Toms River, NJ.</li>
+    <li>Comparable vacant lots in Toms River trade <strong>$99K to $185K</strong> &mdash; this lot is priced at a fraction of market.</li>
+    <li>Located on Alabama Ave, an active new-construction corridor in Toms River Township.</li>
+    <li><strong>338 Alabama Ave</strong> (3 doors down) sold at <strong>$885,000</strong> as new construction (2022 build).</li>
+    <li><strong>262, 216, and 214 Alabama Ave</strong> all built as new construction (2018&ndash;2019) on similar R-75 lots.</li>
+    <li>Pre-existing non-conforming lot &mdash; same configuration as the neighboring new builds.</li>
+    <li>Ultra-low property tax base keeps carrying costs near zero during hold.</li>
+    <li>Multiple exit strategies: builder flip, land bank, adjacent owner tuck-in, spec build.</li>
+    <li>Ocean County, NJ &mdash; one of the most consistent coastal appreciation markets in the state.</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Buildable Envelope (R-75 Zone)</h2>
+  <div class="rule"></div>
+  <dl class="facts">
+    <div><dt>Front Setback</dt><dd>25 ft</dd></div>
+    <div><dt>Side Setbacks</dt><dd>8 ft each (20 ft combined minimum)</dd></div>
+    <div><dt>Rear Setback</dt><dd>10 ft</dd></div>
+    <div><dt>Max Footprint</dt><dd>Approximately 30 x 65 = 1,950 SF per floor</dd></div>
+    <div><dt>Build Potential</dt><dd>Up to 2,400 SF two-story single-family home</dd></div>
+    <div><dt>Code Reference</dt><dd>Toms River Township Code Chapter 348, Section 10.14</dd></div>
+  </dl>
+</section>
+
+<section class="block wrap">
+  <h2>Value / Comp Support</h2>
+  <div class="rule"></div>
+  <ul class="clean">
+    <li>Toms River inland vacant lot comps: <strong>$99,000 to $185,000</strong>.</li>
+    <li><strong>178 Walnut St</strong> (9,148 SF Toms River lot): listed at <strong>$135,000</strong>.</li>
+    <li>Alabama Ave new construction exits: <strong>$525,000 to $885,000</strong>.</li>
+    <li>Land value on Alabama Ave specifically supports a <strong>$140,000 to $185,000</strong> range.</li>
+    <li>At the $15,000 ask, the buyer captures <strong>$125,000+ in instant equity</strong> before any development.</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Ways to Win</h2>
+  <div class="rule"></div>
+  <div class="ways">
+    <div class="way">
+      <span class="num">1 &middot; Land Bank Flip</span>
+      <h3>Hold and resell</h3>
+      <p>Hold the lot and let the Alabama Ave corridor continue redeveloping. Resell to a builder at market in 6&ndash;24 months at $140K&ndash;$185K. 10x upside potential on a $15K basis.</p>
+    </div>
+    <div class="way">
+      <span class="num">2 &middot; Spec Builder Flip</span>
+      <h3>Assign or wholetail</h3>
+      <p>Direct assignment or wholetail to a NJ coastal builder at $35K&ndash;$75K. Clean assignment spread on a lot that pencils for their build math.</p>
+    </div>
+    <div class="way">
+      <span class="num">3 &middot; Owner-Occupant Build</span>
+      <h3>Build your own spec</h3>
+      <p>Build your own 2,000&ndash;2,400 SF spec. All-in cost approximately $500K&ndash;$650K. Comparable new builds exit $650K&ndash;$885K. Projected margin $100K&ndash;$200K.</p>
+    </div>
+    <div class="way">
+      <span class="num">4 &middot; Adjacent Owner Tuck-In Sale</span>
+      <h3>Strategic sale to a neighbor</h3>
+      <p>Target the owners of 330, 336, 338, or 332 Alabama Ave for a strategic sale. Adjacent owners pay premium pricing for lot expansion and view protection.</p>
+    </div>
+    <div class="way">
+      <span class="num">5 &middot; Long-Hold Appreciation</span>
+      <h3>Asymmetric upside</h3>
+      <p>Ocean County NJ coastal land has appreciated steadily over the past decade. $15K entry with approximately $70/year taxes = asymmetric upside play.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2>Location Fundamentals</h2>
+  <div class="rule"></div>
+  <ul class="clean">
+    <li>Toms River Township, Ocean County NJ.</li>
+    <li>Established residential corridor with active new construction.</li>
+    <li>08753 median list price: approximately <strong>$499,000</strong>.</li>
+    <li>Toms River High School South district.</li>
+    <li>15 minutes to Seaside Heights beaches.</li>
+    <li>60 minutes to Newark International Airport.</li>
+    <li>90 minutes from NYC.</li>
+    <li>Ocean County coastal market with strong long-term fundamentals.</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Ideal Buyer</h2>
+  <div class="rule"></div>
+  <ul class="clean">
+    <li>NJ land bankers building Ocean County positions.</li>
+    <li>Adjacent property owners on Alabama Ave (336, 338, 330, 332 Alabama).</li>
+    <li>NJ coastal spec builders targeting Toms River new construction.</li>
+    <li>Investor-collectors building raw land portfolios at ultra-low basis.</li>
+    <li>Owner-occupants planning to build their own home on the shore.</li>
+    <li>Land speculators comfortable with multi-year appreciation plays.</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Deal Terms</h2>
+  <div class="rule"></div>
+  <table class="terms">
+    <tbody>
+      <tr><th>Asking Price</th><td>$15,000 CASH</td></tr>
+      <tr><th>Transaction Type</th><td>Direct assignment of contract &mdash; clean title path</td></tr>
+      <tr><th>Close Timeline</th><td>Fast close &mdash; 7 to 14 days achievable</td></tr>
+      <tr><th>EMD</th><td>$5,000</td></tr>
+      <tr><th>COE</th><td>12/21/2026</td></tr>
+      <tr><th>Financing</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+    </tbody>
+  </table>
+  <div class="verify">
+    Buyer to verify all zoning, utility availability, flood zone status, and Pinelands/CAFRA requirements independently with Toms River Township.
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>First qualified buyer with verified funds locks it.</h2>
+    <p>At $15,000 on an R-75 buildable lot with $140K+ comparable land value and new construction nearby trading at $885,000, this is one of the cheapest coastal NJ land plays available. Remember, you miss 100% of the shots you don't take. Submit that offer today!</p>
+    <div class="contact">
+      <a href="tel:520-633-6437">520-633-6437</a>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+    <div class="company">Suede Buffalo LLC</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Assignment of contract.</strong> This offering is an assignment of Suede Buffalo LLC&rsquo;s contractual right to purchase the property described above. The buyer contracts with Suede Buffalo LLC, not with the underlying property owner. The full property address will be provided upon request.</p>
+    <p>Figures, comps, tax amounts, buildable envelope details, and projected returns are provided for informational purposes and have not been independently verified by Suede Buffalo LLC. Buyers should perform their own due diligence, including verification of zoning, utility availability, flood zone status, and Pinelands/CAFRA requirements with Toms River Township.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
