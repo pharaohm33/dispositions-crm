@@ -18,3 +18,5 @@ jobs:
           node-version: "20"
       - name: Run the rules harness
         run: python3 tools/rules_check.py -v
+      - name: Run the backend tests
+        run: node tests/run_node.js

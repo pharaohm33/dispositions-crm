@@ -17,7 +17,7 @@ Hosting detail that matters: GitHub Pages serves whatever is pushed to `main` wi
 ## 2. Accounts and access
 
 - Anyone can sign up; the account is active at once. A Buyer is granted all-deal access automatically and fills out a Buy Box; Wholesaler, Realtor and Other start with no deals until the admin assigns some.
-- Self-signup can never create an admin (SEC-4). Admin sessions use a token that slides for one hour of inactivity.
+- Self-signup can never create an admin (SEC-4). Abuse is limited (SEC-6): at most 60 new accounts an hour (change it with the `SIGNUPS_PER_HOUR` script property), a solved sign-up puzzle works once, only 5 sign-up alert emails are sent an hour (then one note that the rest are held), 10 wrong passwords for a username lock that username for the rest of 10 minutes, and a non-admin can run 30 AI actions per 10 minutes. Admin sessions use a token that slides for one hour of inactivity. A token is not enough on its own (SEC-5): every request also checks the Reps sheet, so a rep who is deactivated or an admin who is demoted is cut off within 30 seconds (at once when changed in the app), and an access change applies without a new login.
 - Non-admins only see a deal's full address after the admin grants address access; until then they see state, zip, county and price.
 
 ## 3. Deals
@@ -42,7 +42,7 @@ The agent's sync (`il_sync_all`) does, in order: list the live deals on the chos
 Rules the agent follows:
 
 1. **Only the chosen company profile** (INTAKE-2). The deal list comes from the profile's deals table only, and each deal's seller is checked before it is saved. Another company is imported only when the owner names that profile.
-2. **No duplicates** (INTAKE-1). Each source listing becomes one deal. The agent waits for a save to finish, keeps a cross-run save marker, and a de-duplication tool exists for cleanup.
+2. **No duplicates** (INTAKE-1, INTAKE-5). Each source listing becomes one deal. The agent waits for a save to finish, keeps a cross-run save marker, and a de-duplication tool exists for cleanup. The server also refuses a second live deal for the same source listing and names the existing one, so a double click or a retry cannot add it again.
 3. **Addresses.** The source now answers an address request with "Pending Approval". The agent saves the deal with a "not disclosed" placeholder address, and the address-refresh step fills the real address after approval (INTAKE-3).
 4. **Photos in source order, max 24** (PHOTO-1, PHOTO-3). Files are `deals/<DealID>/photos/<N>.<ext>`, N from 1, sorted numerically.
 5. **New deals start unassigned** (INTAKE-4).
@@ -54,6 +54,7 @@ Rules the agent follows:
 - Page file: `deals/<DealID>.html`; photos in `deals/<DealID>/photos/`.
 - Every page works on a phone (viewport tag); the main header is sticky and its buttons never wrap (PAGE-1). The footer states the site is owned and operated by Suede Buffalo LLC (PAGE-2).
 - A live page must load, show at least one photo and not say it is no longer available (STATUS-3, PHOTO-2).
+- **The app always loads current code (PAGE-5).** `index.html` loads `app.js` and `config.js` with a version that is the first 8 characters of each file's hash. After editing either file run `python3 tools/bump_assets.py`; the push check fails when it is out of date.
 - **Photos load fast (PAGE-4).** The first photo loads at once with high priority; every other photo is lazy and each carries its width and height, so a 24-photo page loads only what is near the screen and does not jump. The backend applies this to every page it publishes, and `python3 tools/optimize_pages.py` repairs existing pages. Photo size and quality are unchanged.
 
 ## 6. Security
@@ -82,7 +83,8 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 5. When `backend/Code.gs` changes, tell the owner it needs an Apps Script redeploy (PROC-4).
 6. When a rule changes, update `rules/site_rules.json`, this file and the code or check together, then rebuild the PDF with `python3 tools/build_docs.py` (PROC-5).
 7. Review and change code in the ponytail order (PROC-6): correct, safe, holds under load, tested, fast, and only last lean. The method comes from https://github.com/DietrichGebert/ponytail and is a reference only: nothing from it is installed or runs on the site. A finding needs a concrete failing case and the smallest fix; never cut validation, error handling, security, accessibility or existing functionality to make code shorter. Findings are listed first and code changes only when the owner asks.
-8. After a sync, run `python3 tools/live_check.py --expect-active N` (N = live listings on the source profile). The first live check after a re-listing found two live deals still marked Dead and descriptions that still named the source: both are the kind of drift this check exists to catch.
+8. The backend tests run on every push (PROC-7): `node tests/run_node.js` in GitHub Actions, or `osascript -l JavaScript tests/publish_driver.jxa` on a Mac without Node. Both must end with `0 failed`.
+9. After a sync, run `python3 tools/live_check.py --expect-active N` (N = live listings on the source profile). The first live check after a re-listing found two live deals still marked Dead and descriptions that still named the source: both are the kind of drift this check exists to catch.
 
 ## 8. The harness
 
@@ -91,11 +93,14 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 | `tools/rules_check.py` | Offline rules: leaks in public files, photo numbering and references, backend guards still present, no secrets, JavaScript parses, mobile header, footer, and that this rule book and the rules file agree. | Every push (GitHub Actions) and before every commit |
 | `tools/live_check.py` | Live rules against the real deals: active count, duplicates, placeholder addresses, links in contact fields, every active public page loads and looks live. Needs the admin password in the environment. | After every sync |
 | `tools/optimize_pages.py` | Rewrites deal pages so photos load fast (same rules the backend applies on publish); `--check` only reports. | When pages show up unoptimized |
+| `tools/bump_assets.py` | Sets the `?v=` version of `app.js` and `config.js` in `index.html` to each file's hash; `--check` only reports. | After editing `app.js` or `config.js` |
 | `tools/build_docs.py` | Builds `docs/SendMyBuyer_Rule_Book.pdf` from this file and `rules/site_rules.json`. | When a rule changes |
-| `tests/publish_tests.js` | Publishing, sign-up and add-rep locking, and the plain public error message, against fake GitHub, Drive and Apps Script services. | When that code changes |
-| `tests/auth_tests.js` | Login, session tokens (tamper, expiry, admin-only) and the sign-up puzzle, against fake Sheets and crypto. Both test files run with `osascript -l JavaScript tests/publish_driver.jxa` (macOS only); the run ends with `0 failed`. | When login, tokens or the puzzle change |
+| `tests/publish_tests.js` | Publishing, sign-up (lock, hourly cap, one-time puzzle, alert cap), add-rep, add-deal duplicate guard, rep page lock, block row deletes and slow-request logging, against fake GitHub, Drive and Apps Script services. | When that code changes |
+| `tests/auth_tests.js` | Login, session tokens (tamper, expiry, admin-only) and the sign-up puzzle, against fake Sheets and crypto. Both test files run through `tests/driver_core.js`: `node tests/run_node.js` (GitHub Actions) or `osascript -l JavaScript tests/publish_driver.jxa` (a Mac without Node); the run ends with `0 failed`. | When login, tokens or the puzzle change |
 
 ## 9. Known gotchas
+
+- **Slow requests are logged.** Any backend request that takes 3 seconds or more writes `Slow action "<name>" took N ms` to the Apps Script execution log (Executions, open a run, Logs); `getDeals` also logs the time of each step and the size of its answer. Read those lines before changing anything for speed.
 
 - Editing the agent's code needs a restart of its control panel; the panel keeps old code in memory.
 - A sync can take a long while (pictures are copied through Drive). Do not start a second sync at the same time.
@@ -104,4 +109,4 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 
 ## 10. Rule index
 
-The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-4, SEC-1 to SEC-4, PROC-1 to PROC-6.
+The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-5, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-5, SEC-1 to SEC-6, PROC-1 to PROC-7.

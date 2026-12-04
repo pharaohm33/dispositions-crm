@@ -115,6 +115,14 @@
       "where": "browser-agent il_to_smb_batch"
     },
     {
+      "id": "INTAKE-5",
+      "group": "Intake",
+      "check": "offline",
+      "title": "The server refuses a second live deal for the same listing",
+      "why": "INTAKE-1 depends on the agent being careful. A double click or a retry after a slow answer must not add the listing again, so adminAddDeal checks the source listing and writes under the lock, and names the existing deal in its refusal.",
+      "where": "backend/Code.gs adminAddDeal"
+    },
+    {
       "id": "PHOTO-1",
       "group": "Photos",
       "check": "offline",
@@ -195,6 +203,14 @@
       "where": "deals/*.html, backend/Code.gs optimizePageImages"
     },
     {
+      "id": "PAGE-5",
+      "group": "Pages",
+      "check": "offline",
+      "title": "index.html always loads the current app.js and config.js",
+      "why": "The ?v= number on those two scripts is the first 8 characters of the file's hash, so it changes exactly when the file does. A forgotten manual bump leaves visitors on an old app.js talking to a newer backend. Run python3 tools/bump_assets.py after editing either file.",
+      "where": "index.html, tools/bump_assets.py"
+    },
+    {
       "id": "SEC-1",
       "group": "Security",
       "check": "offline",
@@ -225,6 +241,22 @@
       "title": "Self-signup can never create an admin",
       "why": "publicSignup must not set the admin flag; admins are created by the owner only.",
       "where": "backend/Code.gs publicSignup"
+    },
+    {
+      "id": "SEC-5",
+      "group": "Security",
+      "check": "offline",
+      "title": "A login token alone never grants access",
+      "why": "A token only proves who logged in earlier, and an active person's token keeps renewing. Every signed-in request must also pass the current Reps sheet state (active, admin, all-access), so a deactivated rep or demoted admin is cut off within 30 seconds, and at once when the admin changes access in the app.",
+      "where": "backend/Code.gs withSession, withAdminSession, liveSession"
+    },
+    {
+      "id": "SEC-6",
+      "group": "Security",
+      "check": "offline",
+      "title": "Sign-up, sign-in and AI use are rate-limited",
+      "why": "Sign-up is open and the puzzle can be solved by a script, so a bot could create thousands of accounts, use up the daily email allowance the owner's alerts depend on, and spend AI credit. New accounts are capped per hour and a solved puzzle works once. Ten wrong passwords for one username lock that username for the rest of 10 minutes. Non-admin AI calls are limited to 30 per 10 minutes. Sign-up alert emails stop after 5 an hour.",
+      "where": "backend/Code.gs publicSignup, login, aiRateLimited and its callers"
     },
     {
       "id": "PROC-1",
@@ -273,6 +305,14 @@
       "title": "Review code in the ponytail order, and never cut functionality",
       "why": "When reviewing or changing code (especially backend/Code.gs), follow the review order from the ponytail project (https://github.com/DietrichGebert/ponytail, MIT, a lazy-senior-developer review style): is it correct, is it safe, does it hold under real load, is risky code tested, is it fast, and only last, is every line needed. Every finding needs a concrete case (this input leads to this wrong result), the smallest fix that works, and what happens if it is skipped. Lean never means cutting validation, error handling, security, accessibility or any existing site function. Findings are listed first; code changes only when the owner asks. Ponytail is a reference for the method only: its plugin is not installed, so it cannot change how the site runs.",
       "where": "all code reviews; reference https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "id": "PROC-7",
+      "group": "Process",
+      "check": "offline",
+      "title": "The backend tests run on every push",
+      "why": "The rules check alone does not run the backend tests (login, tokens, sign-up, locks, publishing). GitHub Actions runs them with Node; on a Mac without Node the same tests run with osascript. A push with a failing test must fail the build.",
+      "where": ".github/workflows/rules.yml, tests/run_node.js"
     }
   ],
   "allowed_public_phones": [

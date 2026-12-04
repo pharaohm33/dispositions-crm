@@ -383,6 +383,94 @@ def signup_not_admin():
         fail("SEC-4", "publicSignup must set 'IsAdmin': false")
 
 
+@rule("SEC-5")
+def session_checks_sheet():
+    code = read("backend/Code.gs")
+    problems = []
+    for fn in ("withSession", "withAdminSession"):
+        m = re.search(r"function %s\(.*?\n\}\n" % fn, code, re.S)
+        if not m or "liveSession(body)" not in m.group(0):
+            problems.append("%s must use liveSession(body)" % fn)
+        elif "parseSessionToken(" in m.group(0):
+            problems.append("%s must not trust the token on its own" % fn)
+    m = re.search(r"function liveSession\(.*?\n\}\n", code, re.S)
+    if not m or "currentRepState(" not in m.group(0) or "state.active" not in m.group(0):
+        problems.append("liveSession must check the sheet state and the active flag")
+    if "repStateCacheKey(username)" not in (re.search(r"function adminSetRepAccess\(.*?\n\}\n", code, re.S) or [""])[0]:
+        problems.append("adminSetRepAccess must clear the cached state")
+    if problems:
+        fail("SEC-5", "; ".join(problems))
+    else:
+        ok("SEC-5", "sessions are checked against the Reps sheet")
+
+
+def function_body(code, name):
+    m = re.search(r"\nfunction %s\(.*?\n\}\n" % name, code, re.S)
+    return m.group(0) if m else ""
+
+
+@rule("SEC-6")
+def abuse_limits():
+    code = read("backend/Code.gs")
+    need = {
+        "login": ["windowCount(failKey, LOGIN_WINDOW_SECONDS)", "windowBump(failKey"],
+        "publicSignup": ["captchaUsed(body)", "markCaptchaUsed(body)", "signupCap()", "windowBump('signup_alerts'"],
+        "adminBulkAnalyzeBuyerCriteria": ["aiRateLimited(session)"],
+        "repSetBuyerPurchaseCriteria": ["aiRateLimited(session)"],
+        "repFindMyBuyerMatchesForDeal": ["aiRateLimited(session)"],
+    }
+    problems = []
+    for fn, tokens in need.items():
+        body = function_body(code, fn)
+        for t in tokens:
+            if t not in body:
+                problems.append("%s is missing %s" % (fn, t))
+    # a new place that spends AI credit must be limited too: list the functions that call the model and are open to non-admins
+    for m in re.finditer(r"case '(\w+)':\s*\n\s*return jsonOut\(withSession\(body, (\w+)\)\)", code):
+        fn = m.group(2)
+        body = function_body(code, fn)
+        if "deepSeekChatJSON(" in body and "aiRateLimited(" not in body and "helpRateLimited(" not in body:
+            problems.append("%s calls the AI model for any signed-in user without a rate limit (aiRateLimited or helpRateLimited)" % fn)
+    if problems:
+        fail("SEC-6", "; ".join(problems))
+    else:
+        ok("SEC-6", "sign-up, login and AI use are rate-limited")
+
+
+@rule("INTAKE-5")
+def server_blocks_duplicate_deal():
+    body = function_body(read("backend/Code.gs"), "adminAddDeal")
+    missing = [t for t in ("dealSourceKey(", "withLock(", "duplicate: true", "appendRowByHeaders(") if t not in body]
+    if missing:
+        fail("INTAKE-5", "adminAddDeal is missing: " + ", ".join(missing))
+    elif body.index("withLock(") > body.index("appendRowByHeaders("):
+        fail("INTAKE-5", "adminAddDeal must write inside the lock")
+    else:
+        ok("INTAKE-5", "adminAddDeal checks the listing and writes under the lock")
+
+
+@rule("PAGE-5")
+def asset_versions_current():
+    from bump_assets import stale
+    old = stale()
+    if old:
+        fail("PAGE-5", "; ".join("%s is v=%s in index.html but the file is v=%s" % o for o in old) + " (run python3 tools/bump_assets.py)")
+    else:
+        ok("PAGE-5", "index.html loads the current app.js and config.js")
+
+
+@rule("PROC-7")
+def tests_run_in_ci():
+    wf = read(".github/workflows/rules.yml")
+    missing = [f for f in ("tests/run_node.js", "tests/driver_core.js", "tests/publish_tests.js", "tests/auth_tests.js") if not os.path.exists(os.path.join(ROOT, f))]
+    if "node tests/run_node.js" not in wf:
+        fail("PROC-7", ".github/workflows/rules.yml does not run node tests/run_node.js")
+    elif missing:
+        fail("PROC-7", "missing test files: " + ", ".join(missing))
+    else:
+        ok("PROC-7", "the backend tests run on every push")
+
+
 def drift():
     """Every offline rule has a check; every check belongs to a rule; ids are unique; process/live rules have a home."""
     ids = [r["id"] for r in RULES]

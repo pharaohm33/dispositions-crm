@@ -19,6 +19,15 @@ var NOW = 1700000000000;
 var realNow = Date.now; Date.now = function () { return NOW; };
 var realRandom = Math.random;
 
+var CACHE = { store: {}, puts: 0, removed: [] };
+// like the real cache, an entry disappears when its time to live is over
+var CacheService = { getScriptCache: function () { return {
+  get: function (k) { var e = CACHE.store[k]; return (e === undefined || (e.exp !== null && NOW >= e.exp)) ? null : e.v; },
+  put: function (k, v, sec) { CACHE.puts++; CACHE.store[k] = { v: v, exp: sec ? NOW + sec * 1000 : null }; },
+  remove: function (k) { CACHE.removed.push(k); delete CACHE.store[k]; } }; } };
+function findRepByUsername(u) { SHEET_READS++; return REPS.filter(function (r) { return String(r.Username).trim().toLowerCase() === u; })[0]; }
+function columnLookup() { return function (name) { return { AllAccess: 3, IsAdmin: 4, Active: 5, BulkAssignOverride: 6 }[name] || 1; }; }
+var SHEET_READS = 0;
 var REPS_SHEET = 'Reps', REP_COLUMNS = [];
 var REPS = [], WRITES = [];
 function getSheet() { return { getRange: function (row, col) { return { setValue: function (v) { WRITES.push({ row: row, col: col, value: v }); } }; } }; }
@@ -31,7 +40,12 @@ function rep(over) {
   for (var k in (over || {})) base[k] = over[k];
   return base;
 }
-function reset() { REPS = [rep()]; WRITES = []; NOW = 1700000000000; }
+function reset() { REPS = [rep()]; WRITES = []; NOW = 1700000000000; CACHE = { store: {}, puts: 0, removed: [] }; SHEET_READS = 0; }
+
+// ---- the shared cell and name helpers ----
+check('isTrue reads true and "TRUE" only', isTrue(true) === true && isTrue('TRUE') === true && isTrue('true') === false && isTrue(false) === false && isTrue('') === false && isTrue(undefined) === false && isTrue(1) === false);
+check('isFalse reads false and "FALSE" only (an empty cell is not "deactivated")', isFalse(false) === true && isFalse('FALSE') === true && isFalse('') === false && isFalse(undefined) === false && isFalse(true) === false && isFalse(0) === false);
+check('normUsername trims and lower-cases, and an empty value is an empty string', normUsername('  Sam@X.com ') === 'sam@x.com' && normUsername(undefined) === '' && normUsername(null) === '' && normUsername(42) === '42');
 
 // ---- password hashing ----
 check('the same password with a different salt gives a different hash', hashPassword('pw', 'a') !== hashPassword('pw', 'b'));
@@ -69,6 +83,38 @@ var adm = login({ username: 'sam@x.com', password: 'right-password' });
 check('an admin login carries the admin flag in both the reply and the token', adm.isAdmin === true && adm.allAccess === true && parseSessionToken(adm.token).a === true, adm);
 check('the buy box comes back parsed', adm.buyBox.nationwide === true && adm.buyBox.states.join('|') === 'IL|FL', adm.buyBox);
 
+// ---- login attempt limit ----
+reset();
+var fails = [];
+for (var i = 0; i < 10; i++) fails.push(login({ username: 'sam@x.com', password: 'nope' }).error);
+check('ten wrong passwords in a row each get the normal message', fails.every(function (e) { return e === 'Incorrect username or password.'; }), fails);
+var locked = login({ username: 'sam@x.com', password: 'right-password' });
+check('after ten wrong tries even the right password waits (until the 10 minutes are over)', locked.ok === false && /Too many sign-in attempts/.test(locked.error) && WRITES.length === 0, locked);
+check('the lock is per username: another account is not affected', (function () { REPS = [rep(), rep({ Username: 'amy@x.com', _row: 6 })]; return login({ username: 'amy@x.com', password: 'right-password' }).ok === true; })());
+NOW += 600000 - 1;
+check('still locked one millisecond before the window ends', /Too many/.test(login({ username: 'sam@x.com', password: 'right-password' }).error || ''));
+NOW += 2;
+check('once the 10 minutes are over the right password works again', login({ username: 'sam@x.com', password: 'right-password' }).ok === true);
+reset(); for (var j = 0; j < 9; j++) login({ username: 'sam@x.com', password: 'nope' });
+check('a right password clears the count', login({ username: 'sam@x.com', password: 'right-password' }).ok === true && (function () { for (var k = 0; k < 9; k++) login({ username: 'sam@x.com', password: 'nope' }); return login({ username: 'sam@x.com', password: 'right-password' }).ok === true; })());
+reset(); for (var q = 0; q < 10; q++) login({ username: 'ghost@x.com', password: 'nope' });
+check('unknown usernames are counted too, with the same message (no way to tell who exists)', /Too many/.test(login({ username: 'ghost@x.com', password: 'nope' }).error), login({ username: 'ghost@x.com', password: 'nope' }));
+check('a broken cache never locks anyone out', (function () { var saved = CacheService; CacheService = { getScriptCache: function () { return { get: function () { throw new Error('down'); }, put: function () { throw new Error('down'); }, remove: function () { throw new Error('down'); } }; } }; reset(); var r = []; for (var z = 0; z < 12; z++) r.push(login({ username: 'sam@x.com', password: 'nope' }).error); var ok2 = login({ username: 'sam@x.com', password: 'right-password' }).ok; CacheService = saved; return ok2 === true && r.every(function (e) { return e === 'Incorrect username or password.'; }); })());
+
+// ---- AI use limit ----
+function deepSeekChatJSON() { return { buyers: [] }; }
+var BULK_CRITERIA_SEGMENT_PROMPT = 'p';
+reset();
+var repSession = { u: 'sam@x.com', a: false }, adminSession = { u: 'root@x.com', a: true };
+var okAi = 0; for (var a = 0; a < 30; a++) if (adminBulkAnalyzeBuyerCriteria({ blob: 'x' }, repSession).ok) okAi++;
+var over = adminBulkAnalyzeBuyerCriteria({ blob: 'x' }, repSession);
+check('a rep gets 30 AI analyses per 10 minutes, then a plain "wait" message', okAi === 30 && over.ok === false && over.error === AI_LIMIT_MESSAGE, { okAi: okAi, over: over });
+check('another rep is not affected', adminBulkAnalyzeBuyerCriteria({ blob: 'x' }, { u: 'amy@x.com', a: false }).ok === true);
+check('an admin is never limited', (function () { for (var b = 0; b < 60; b++) if (!adminBulkAnalyzeBuyerCriteria({ blob: 'x' }, adminSession).ok) return false; return true; })());
+NOW += 600000;
+check('the limit starts over after 10 minutes', adminBulkAnalyzeBuyerCriteria({ blob: 'x' }, repSession).ok === true);
+check('an empty paste is refused without using up the allowance', (function () { reset(); for (var e = 0; e < 40; e++) adminBulkAnalyzeBuyerCriteria({ blob: '' }, repSession); return adminBulkAnalyzeBuyerCriteria({ blob: 'x' }, repSession).ok === true; })());
+
 // ---- session tokens ----
 reset();
 var tok = makeSessionToken(rep());
@@ -97,9 +143,45 @@ NOW = 1700000000000;
 called = 0;
 var na = withAdminSession({ token: tok }, handler);
 check('withAdminSession refuses a non-admin and never calls the handler', na.ok === false && na.error === 'Admin access required.' && called === 0, na);
+REPS = [rep({ IsAdmin: true })]; CACHE.store = {};
 var adminTok = makeSessionToken(rep({ IsAdmin: true }));
 check('withAdminSession lets an admin through and refreshes the token', (function () { var r = withAdminSession({ token: adminTok }, handler); return r.ok === true && called === 1 && !!r._token; })());
 check('withAdminSession with a bad token says the session expired', withAdminSession({ token: 'bad' }, handler).sessionExpired === true);
+
+// ---- a token alone is not enough: the Reps sheet decides ----
+reset();
+var tokSam = makeSessionToken(rep());
+check('a signed-in rep who is still active gets through', withSession({ token: tokSam }, handler).ok === true);
+REPS = [rep({ Active: false })]; CACHE.store = {};
+var rev = withSession({ token: tokSam }, handler);
+check('a rep deactivated after logging in is cut off even with a valid token', rev.ok === false && rev.sessionExpired === true, rev);
+REPS = [rep({ Active: 'FALSE' })]; CACHE.store = {};
+check('the "FALSE" text counts as deactivated too', withSession({ token: tokSam }, handler).sessionExpired === true);
+REPS = []; CACHE.store = {};
+check('a rep removed from the sheet is cut off', withSession({ token: tokSam }, handler).sessionExpired === true);
+REPS = [rep({ IsAdmin: false })]; CACHE.store = {};
+var tokAdm = makeSessionToken(rep({ IsAdmin: true }));
+var dem = withAdminSession({ token: tokAdm }, handler);
+check('an admin who was demoted after logging in loses admin at once', dem.ok === false && dem.error === 'Admin access required.', dem);
+check('a demoted admin\'s plain requests still work, as a non-admin', (function () { var seen; withSession({ token: tokAdm }, function (b, s) { seen = s; return { ok: true }; }); return seen && seen.a === false; })());
+REPS = [rep({ AllAccess: true })]; CACHE.store = {};
+check('all-access follows the sheet, not the old token', (function () { var seen; withSession({ token: tokSam }, function (b, s) { seen = s; return { ok: true }; }); return seen && seen.all === true; })());
+check('the handler gets the live values but the token is not mutated', parseSessionToken(tokSam).all === false);
+
+reset(); SHEET_READS = 0;
+withSession({ token: tokSam }, handler); withSession({ token: tokSam }, handler); withSession({ token: tokSam }, handler);
+check('three requests in a row read the sheet only once (30-second cache)', SHEET_READS === 1 && CACHE.puts === 1, { reads: SHEET_READS, puts: CACHE.puts });
+check('the cache entry is kept for the stated time', REP_STATE_CACHE_SECONDS === 30);
+check('a bad token never touches the sheet', (function () { var before = SHEET_READS; withSession({ token: 'junk' }, handler); return SHEET_READS === before; })());
+
+reset(); REPS = [rep()];
+withSession({ token: tokSam }, handler);
+REPS = [rep({ Active: false })];
+check('with a cached "active" answer the cut-off waits for the cache to expire (at most 30 seconds)', withSession({ token: tokSam }, handler).ok === true);
+adminSetRepAccess({ username: 'Sam@x.com', active: false });
+check('admin turning access off clears the cache at once', CACHE.removed.indexOf('repstate_sam@x.com') !== -1 && WRITES.some(function (w) { return w.col === 5 && w.value === false; }), { removed: CACHE.removed, writes: WRITES });
+check('so the very next request is cut off', withSession({ token: tokSam }, handler).sessionExpired === true);
+check('a broken cache never blocks anyone', (function () { var saved = CacheService; CacheService = { getScriptCache: function () { return { get: function () { throw new Error('cache down'); }, put: function () { throw new Error('cache down'); }, remove: function () {} }; } }; REPS = [rep()]; var r = withSession({ token: tokSam }, handler); CacheService = saved; return r.ok === true; })());
 
 // ---- sign-up puzzle (captcha) ----
 Math.random = function () { return 0; };

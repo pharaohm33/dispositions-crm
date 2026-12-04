@@ -13,6 +13,8 @@ python3 tools/rules_check.py
 
 It must print `0 failed`. Fix the cause; never weaken a check just to pass unless the rule itself changed (then update `rules/site_rules.json`, `docs/HOW_IT_WORKS.md` and the check in the same commit, and run `python3 tools/build_docs.py`).
 
+After editing `app.js` or `config.js` run `python3 tools/bump_assets.py` (it updates the version in `index.html`; the push check fails if you forget). Backend tests: `node tests/run_node.js`, or on a Mac without Node `osascript -l JavaScript tests/publish_driver.jxa`; both must end with `0 failed`.
+
 After a sync into the live site run `python3 tools/live_check.py --expect-active N` (needs the admin password in the environment variable `SMB_ADMIN_PASSWORD`; never print or store it).
 
 Reviewing code: use the ponytail order (PROC-6, https://github.com/DietrichGebert/ponytail as a method reference only): correct, safe, holds under load, tested, fast, lean last. Findings need a concrete failing case; list them first, change code only when asked; never cut validation, error handling, security, accessibility or existing functions.

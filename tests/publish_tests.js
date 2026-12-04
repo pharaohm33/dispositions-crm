@@ -132,21 +132,26 @@ var LockService = { getScriptLock: function () { return { waitLock: function () 
 Utilities.getUuid = function () { return 'salt-uuid'; };
 var REPS_SHEET = 'Reps', REP_COLUMNS = ['Username'], PERSON_TYPES = ['Buyer', 'Wholesaler'], BUY_BOX_DEAL_TYPES = [], FINANCING_TYPES = [];
 function verifySignupCaptcha() { return true; }
-function getSheet() { return {}; }
+var CELLS = [];
+function getSheet() { return { getRange: function (r, c) { return { setValue: function (v) { CELLS.push({ r: r, c: c, v: v }); } }; } }; }
 function hashPassword(p, s) { return 'hash:' + s; }
 function splitCommaList(v) { return String(v || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
-function getSupportEmail() { return ''; }
+var SUPPORT = '';
+function getSupportEmail() { return SUPPORT; }
 function buildBuyBoxTags() { return []; }
 function dealsMatchingArea() { return []; }
 function beehiivUpsertSubscriber() {}
 function adminGiveUnassignedRepsOpenPool() { return {}; }
-var MailApp = { sendEmail: function () {} };
+var MAILS = [];
+var MailApp = { sendEmail: function (m) { MAILS.push(m); } };
+var CACHE = { store: {} };
+var CacheService = { getScriptCache: function () { return { get: function (k) { return CACHE.store[k] === undefined ? null : CACHE.store[k]; }, put: function (k, v) { CACHE.store[k] = v; }, remove: function (k) { delete CACHE.store[k]; } }; } };
 PropertiesService = { getScriptProperties: function () { return { getProperty: function () { return null; } }; } };
-var SHEET_ROWS = [], APPENDED = [], LOCK_HELD_AT = { read: [], write: [] }, READS = 0, RACE_AFTER = 0;
-function sheetToObjects() { READS++; LOCK_HELD_AT.read.push(LOCK.held); return (RACE_AFTER && READS > RACE_AFTER) ? SHEET_ROWS.concat([{ Username: 'new@x.com', Email: 'new@x.com' }]) : SHEET_ROWS.slice(); }
+var SHEET_ROWS = [], APPENDED = [], LOCK_HELD_AT = { read: [], write: [] }, READS = 0, RACE_AFTER = 0, RACE_ROW = null;
+function sheetToObjects() { READS++; LOCK_HELD_AT.read.push(LOCK.held); return (RACE_AFTER && READS > RACE_AFTER) ? SHEET_ROWS.concat([RACE_ROW || { Username: 'new@x.com', Email: 'new@x.com' }]) : SHEET_ROWS.slice(); }
 function appendRowByHeaders(sheet, obj) { LOCK_HELD_AT.write.push(LOCK.held); APPENDED.push(obj); }
-function resetSignup() { LOCK = { held: false, acquired: 0, released: 0 }; SHEET_ROWS = []; APPENDED = []; LOCK_HELD_AT = { read: [], write: [] }; READS = 0; RACE_AFTER = 0; }
-var SIGNUP = { email: 'new@x.com', name: 'New Person', password: 'longenough1', personType: 'Buyer' };
+function resetSignup() { CACHE = { store: {} }; MAILS = []; SUPPORT = ''; LOCK = { held: false, acquired: 0, released: 0 }; SHEET_ROWS = []; APPENDED = []; LOCK_HELD_AT = { read: [], write: [] }; READS = 0; RACE_AFTER = 0; RACE_ROW = null; CELLS = []; }
+var SIGNUP = { email: 'new@x.com', name: 'New Person', password: 'longenough1', personType: 'Buyer', captchaToken: 'tok1' };
 
 resetSignup();
 var su1 = publicSignup(SIGNUP);
@@ -170,8 +175,99 @@ resetSignup(); SHEET_ROWS = [{ Username: 'sam' }];
 var ar2 = adminAddRep({ data: { username: 'SAM', name: 'Sam', password: 'pw123456' } });
 check('adding a rep with a taken username is refused, lock released', ar2.ok === false && /already in use/.test(ar2.error) && APPENDED.length === 0 && LOCK.held === false, { ar2: ar2 });
 
+// ---- sign-up flood protection ----
+resetSignup();
+var f1 = publicSignup(SIGNUP);
+var f2 = publicSignup({ email: 'other@x.com', name: 'Other', password: 'longenough1', personType: 'Buyer', captchaToken: 'tok1' });
+check('a solved puzzle works once: a second account with the same puzzle is refused', f1.ok === true && f2.ok === false && f2.error === CAPTCHA_MESSAGE && APPENDED.length === 1, { f1: f1, f2: f2 });
+check('the refused attempt wrote nothing and kept no lock', APPENDED.length === 1 && LOCK.held === false);
+resetSignup();
+var bad = publicSignup({ email: 'x', name: 'N', password: 'longenough1', personType: 'Buyer', captchaToken: 'tok9' });
+var again = publicSignup({ email: 'ok@x.com', name: 'N', password: 'longenough1', personType: 'Buyer', captchaToken: 'tok9' });
+check('a sign-up that fails the form checks does not use up the puzzle', bad.ok === false && again.ok === true, { bad: bad, again: again });
+
+resetSignup();
+var made = 0, refused = 0, lastBusy;
+for (var n = 0; n < 63; n++) { var rr = publicSignup({ email: 'u' + n + '@x.com', name: 'N', password: 'longenough1', personType: 'Buyer', captchaToken: 'cap' + n }); if (rr.ok) made++; else { refused++; lastBusy = rr; } }
+check('at most 60 accounts an hour: the 61st is refused with a plain message', made === 60 && refused === 3 && /lot of sign-ups/.test(lastBusy.error), { made: made, refused: refused });
+check('the refused ones wrote nothing', APPENDED.length === 60, APPENDED.length);
+var realProps = PropertiesService;
+PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return k === 'SIGNUPS_PER_HOUR' ? '2' : null; } }; } };
+resetSignup();
+var c = [0, 1, 2].map(function (i) { return publicSignup({ email: 'c' + i + '@x.com', name: 'N', password: 'longenough1', personType: 'Buyer', captchaToken: 'k' + i }).ok; });
+PropertiesService = realProps;
+check('the hourly limit can be changed with the SIGNUPS_PER_HOUR setting', c.join() === 'true,true,false', c);
+
+resetSignup(); SUPPORT = 'owner@x.com';
+for (var m = 0; m < 9; m++) publicSignup({ email: 'm' + m + '@x.com', name: 'N', password: 'longenough1', personType: 'Buyer', captchaToken: 'mm' + m });
+var subjects = MAILS.map(function (x) { return x.subject; });
+check('9 sign-ups send 5 alerts and one "many sign-ups" note, then stay quiet', MAILS.length === 6 && subjects.slice(0, 5).every(function (x) { return /new account signed up/.test(x); }) && /many new sign-ups/.test(subjects[5]), subjects);
+check('all 9 accounts were still created', APPENDED.length === 9, APPENDED.length);
+
+// ---- the same listing is never added twice, and one rep gets one page per deal ----
+var DEFAULT_STATUSES = ['New'], DEALS_SHEET = 'Deals', DEAL_COLUMNS = [], REP_PAGES_SHEET = 'RepPages', REP_PAGE_COLUMNS = [];
+function resolveDealContactInfo(x) { return { phone: x.ContactPhone || '520-000-0000', email: x.ContactEmail || 'info@x.com', company: x.CompanyName || 'Co' }; }
+function scrubSource(t) { return t; }
+function beehiivCreateDraftPost() { return ''; }
+function dealDraftHtml() { return ''; }
+function applyDealAssignMode() { return 0; }
+function getColumnIndex() { return 3; }
+function canAccessDeal() { return true; }
+function repPageUrl(deal, id) { return 'https://x/' + id; }
+function repPageIsActive(r) { return r.Active !== false; }
+var NEWDEAL = { address: '1 Main St', price: '100000', dealCode: 'IL-9', sourceLink: 'https://investorlift.com/buy/deals/ABCDEFGH1234' };
+
+resetSignup();
+var ad1 = adminAddDeal({ data: NEWDEAL });
+check('a new listing is added under the lock', ad1.ok === true && APPENDED.length === 1 && LOCK_HELD_AT.write[0] === true && LOCK.released === 1, { ad1: ad1, w: LOCK_HELD_AT });
+resetSignup(); SHEET_ROWS = [{ DealID: 'old1', DealCode: 'IL-2', Status: 'Active', SourceLink: 'https://investorlift.com/buy/deals/ABCDEFGH1234' }];
+var ad2 = adminAddDeal({ data: NEWDEAL });
+check('the same listing while the first is live is refused with the old deal named', ad2.ok === false && ad2.duplicate === true && ad2.existingDealId === 'old1' && /IL-2/.test(ad2.error) && APPENDED.length === 0 && LOCK.held === false, { ad2: ad2 });
+resetSignup(); SHEET_ROWS = [{ DealID: 'old1', DealCode: 'IL-2', Status: 'Active', SourceLink: 'https://investorlift.com/deals/ABCDEFGH1234?x=1' }];
+check('the same listing written another way (other path, extra bits) is still caught', adminAddDeal({ data: NEWDEAL }).duplicate === true);
+resetSignup(); SHEET_ROWS = [{ DealID: 'old1', DealCode: 'IL-2', Status: 'Dead', SourceLink: 'https://investorlift.com/buy/deals/ABCDEFGH1234' }];
+check('a listing whose old deal is Dead may be added again (the sync reactivates instead, but a person may choose to)', adminAddDeal({ data: NEWDEAL }).ok === true && APPENDED.length === 1);
+resetSignup(); SHEET_ROWS = [{ DealID: 'old1', Status: 'Sold', SourceLink: 'https://investorlift.com/buy/deals/ABCDEFGH1234' }];
+check('a Sold deal does not block it either', adminAddDeal({ data: NEWDEAL }).ok === true);
+resetSignup(); SHEET_ROWS = [{ DealID: 'old1', Status: 'Active', SourceLink: 'https://investorlift.com/buy/deals/ZZZZZZZZ9999' }];
+check('a different listing is fine', adminAddDeal({ data: NEWDEAL }).ok === true);
+resetSignup(); SHEET_ROWS = [{ DealID: 'old1', Status: 'Active', SourceLink: 'https://investorlift.com/buy/deals/ABCDEFGH1234' }];
+var manual = adminAddDeal({ data: { address: '2 Oak', price: '5' } });
+check('a deal added by hand with no source link is never treated as a duplicate', manual.ok === true && APPENDED.length === 1);
+resetSignup(); SHEET_ROWS = [{ DealID: 'old1', DealCode: 'IL-2', Status: 'Active', SourceLink: 'https://investorlift.com/buy/deals/ABCDEFGH1234' }];
+adminAddDeal({ data: NEWDEAL });
+check('the duplicate check reads the sheet while the lock is held (so a second save cannot slip in between check and write)', LOCK_HELD_AT.read[0] === true && LOCK.acquired === 1 && LOCK.released === 1, LOCK_HELD_AT);
+
+resetSignup(); SHEET_ROWS = [{ DealID: 'd1', _row: 2, PublicPageUrl: 'https://x/d1.html' }];
+var rp1 = repSaveRepPage({ dealId: 'd1', fee: '5000', name: 'Sam', phone: '520-555-0100' }, { u: 'sam@x.com' });
+check('a rep\'s first save creates the page under the lock', rp1.ok === true && APPENDED.length === 1 && LOCK_HELD_AT.read[LOCK_HELD_AT.read.length - 1] === true && LOCK_HELD_AT.write[0] === true && LOCK.released === 1, { rp1: rp1 });
+resetSignup(); SHEET_ROWS = [{ DealID: 'd1', _row: 2, PublicPageUrl: 'https://x/d1.html' }]; RACE_AFTER = 1; RACE_ROW = { RepPageID: 'p1', DealID: 'd1', Username: 'sam@x.com', _row: 7, Active: true };
+var rp2 = repSaveRepPage({ dealId: 'd1', fee: '5000', name: 'Sam', phone: '520-555-0100' }, { u: 'sam@x.com' });
+check('two saves together: the second updates the first page instead of creating another', rp2.ok === true && rp2.repPageId === 'p1' && LOCK_HELD_AT.read[LOCK_HELD_AT.read.length - 1] === true && APPENDED.length === 0 && CELLS.length === 5 && LOCK.held === false, { rp2: rp2, cells: CELLS.length, a: APPENDED.length });
+
+// ---- deleting rows in blocks ----
+function fakeRows(n) { var calls = [], rows = []; for (var i = 1; i <= n; i++) rows.push(i); return { calls: calls, rows: rows, deleteRows: function (start, count) { calls.push([start, count]); this.rows.splice(start - 1, count); }, deleteRow: function (r) { this.rows.splice(r - 1, 1); } }; }
+var dr = fakeRows(12); deleteRowsBlocks(dr, [5, 3, 4, 10, 9, 2]);
+check('neighbouring rows go in one call, from the bottom up', JSON.stringify(dr.calls) === '[[9,2],[2,4]]', dr.calls);
+check('the right rows are gone', dr.rows.join() === '1,6,7,8,11,12', dr.rows);
+var dr2 = fakeRows(6); deleteRowsBlocks(dr2, [3, 3, 4]);
+check('a row listed twice is deleted once', JSON.stringify(dr2.calls) === '[[3,2]]' && dr2.rows.join() === '1,2,5,6', dr2);
+var dr3 = fakeRows(6); deleteRowsBlocks(dr3, []); deleteRowsBlocks(dr3, [6]);
+check('an empty list does nothing and a single row is one call', JSON.stringify(dr3.calls) === '[[6,1]]' && dr3.rows.length === 5, dr3);
+var seed = 12345, same = true;
+for (var t = 0; t < 200; t++) {
+  var picks = []; for (var q = 0; q < 30; q++) { seed = (seed * 1103515245 + 12345) & 0x7fffffff; if (seed % 3 === 0) picks.push(2 + (seed >> 8) % 40); }
+  var a = fakeRows(45), b = fakeRows(45);
+  deleteRowsBlocks(a, picks);
+  picks.filter(function (r, i, all) { return all.indexOf(r) === i; }).sort(function (x, y) { return y - x; }).forEach(function (r) { b.deleteRow(r); });
+  if (a.rows.join() !== b.rows.join()) { same = false; break; }
+}
+check('on 200 random sets the result is exactly what deleting one row at a time gives', same);
+
 var loggedErrors = [];
-var console = { error: function (m) { loggedErrors.push(m); } };
+var logLines = [];
+var console = { error: function (m) { loggedErrors.push(m); }, log: function (m) { logLines.push(m); } };
+function liveSession(b) { return parseSessionToken(b.token); }
 function parseSessionToken(t) { if (t === 'admin') return { a: true }; if (t === 'rep') return { a: false }; if (t === 'boom') throw new Error('bad secret'); return null; }
 var boom = new Error('GitHub POST /git/blobs failed: HTTP 403 Resource not accessible');
 var PLAIN = /Something went wrong on our side/;
@@ -181,5 +277,31 @@ check('an admin still sees the real error text', clientErrorMessage(boom, { acti
 check('a broken token check never hides the reply', PLAIN.test(clientErrorMessage(boom, { action: 'x', token: 'boom' })));
 check('the real error is always logged', loggedErrors.length === 5 && loggedErrors[0].indexOf('Action "x" failed') === 0, loggedErrors.length);
 check('no body at all still gives the plain message', PLAIN.test(clientErrorMessage(boom, undefined)));
+
+// ---- slow-request logging ----
+var CLOCK = 1000, realDateNow = Date.now; Date.now = function () { return CLOCK; };
+var SLOW_REQUEST_MS = 3000;
+function handleRequest(e) { CLOCK += e.spend; return 'answer-' + e.spend; }
+logLines = [];
+var fast = doPost({ spend: 200, postData: { contents: JSON.stringify({ action: 'getDeals' }) } });
+check('a fast request is answered and leaves no log line', fast === 'answer-200' && logLines.length === 0, logLines);
+var slow = doPost({ spend: 3500, postData: { contents: JSON.stringify({ action: 'getDeals' }) } });
+check('a slow request is still answered the same and the log names the action and the time', slow === 'answer-3500' && logLines.length === 1 && /Slow action "getDeals" took 3500 ms/.test(logLines[0]), logLines);
+logLines = [];
+var slow2 = doPost({ spend: 4000, postData: { contents: 'not json' } });
+check('a slow request with an unreadable body is still answered and logged', slow2 === 'answer-4000' && /Slow action "\?"/.test(logLines[0]), logLines);
+var slow3 = doPost({ spend: 4000 });
+check('a slow request with no body at all does not crash', slow3 === 'answer-4000');
+logLines = [];
+var tm = stepTimer('getDeals');
+CLOCK += 100; tm.mark('read'); CLOCK += 50; tm.mark('compute'); tm.done(function () { return 'x'; });
+check('a quick timed action logs nothing', logLines.length === 0, logLines);
+tm = stepTimer('getDeals');
+CLOCK += 2500; tm.mark('read'); CLOCK += 900; tm.mark('compute'); tm.done(function () { return '79 deals'; });
+check('a slow timed action logs every step and the extra info', logLines.length === 1 && /getDeals took 3400 ms: read 2500 ms, compute 900 ms \| 79 deals/.test(logLines[0]), logLines);
+logLines = [];
+tm = stepTimer('x'); CLOCK += 5000; tm.done(function () { throw new Error('describe broke'); });
+check('a describe function that throws never breaks the request', logLines.length === 1 && /x took 5000 ms/.test(logLines[0]), logLines);
+Date.now = realDateNow;
 
 results;
