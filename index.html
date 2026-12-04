@@ -13,6 +13,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/hero-960.avif" type="image/avif" media="(max-width: 860px)">
+<link rel="preload" as="image" href="img/hero-1920.avif" type="image/avif" media="(min-width: 861px) and (max-width: 1599px)">
+<link rel="preload" as="image" href="img/hero-2560.avif" type="image/avif" media="(min-width: 1600px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -311,9 +314,10 @@
   /* hero */
   #pub-hero { color: #fff; min-height: 560px; display: flex; align-items: center; background-color: #1b1a17;
     background-image: linear-gradient(90deg, rgba(20,19,16,0.90) 0%, rgba(20,19,16,0.72) 40%, rgba(20,19,16,0.12) 78%), url("img/hero-1920.jpg");
+    background-image: linear-gradient(90deg, rgba(20,19,16,0.90) 0%, rgba(20,19,16,0.72) 40%, rgba(20,19,16,0.12) 78%), image-set(url("img/hero-1920.avif") type("image/avif"), url("img/hero-1920.webp") type("image/webp"), url("img/hero-1920.jpg") type("image/jpeg"));
     background-size: cover; background-position: center right; }
-  @media (min-width: 1600px) { #pub-hero { background-image: linear-gradient(90deg, rgba(20,19,16,0.90) 0%, rgba(20,19,16,0.72) 40%, rgba(20,19,16,0.12) 78%), url("img/hero-3840.jpg"); } }
-  @media (max-width: 860px) { #pub-hero { min-height: 0; background-image: linear-gradient(180deg, rgba(20,19,16,0.78) 0%, rgba(20,19,16,0.66) 100%), url("img/hero-1920.jpg"); background-position: 70% center; } }
+  @media (min-width: 1600px) { #pub-hero { background-image: linear-gradient(90deg, rgba(20,19,16,0.90) 0%, rgba(20,19,16,0.72) 40%, rgba(20,19,16,0.12) 78%), image-set(url("img/hero-2560.avif") type("image/avif"), url("img/hero-2560.webp") type("image/webp"), url("img/hero-1920.jpg") type("image/jpeg")); } }
+  @media (max-width: 860px) { #pub-hero { min-height: 0; background-image: linear-gradient(180deg, rgba(20,19,16,0.78) 0%, rgba(20,19,16,0.66) 100%), url("img/hero-1920.jpg"); background-image: linear-gradient(180deg, rgba(20,19,16,0.78) 0%, rgba(20,19,16,0.66) 100%), image-set(url("img/hero-960.avif") type("image/avif"), url("img/hero-960.webp") type("image/webp"), url("img/hero-1920.jpg") type("image/jpeg")); background-position: 70% center; } }
   #pub-hero .pub-inner { width: 100%; padding-top: 80px; padding-bottom: 80px; }
   #pub-hero .pub-copy { max-width: 600px; }
   #pub-hero h2 { font-family: var(--serif); font-size: 44px; line-height: 1.15; margin: 0 0 18px; font-weight: 600; color: #fff; }
@@ -355,6 +359,7 @@
 
   /* photo cards */
   .pub-card.has-photo { padding: 0; overflow: hidden; text-align: left; }
+  .pub-card picture { display: block; }
   .pub-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface-muted); }
   .pub-card.has-photo h3 { margin: 18px 22px 6px; }
   .pub-card.has-photo p { margin-left: 22px; margin-right: 22px; }
@@ -415,6 +420,7 @@
   body.is-member header.top .who { font-weight: 600; opacity: 1; }
   body.is-member #member-hero { display: flex; align-items: center; color: #fff; background-color: #1b1a17;
     background-image: linear-gradient(90deg, rgba(20,19,16,0.92) 0%, rgba(20,19,16,0.74) 50%, rgba(20,19,16,0.28) 100%), url("img/hero-1920.jpg");
+    background-image: linear-gradient(90deg, rgba(20,19,16,0.92) 0%, rgba(20,19,16,0.74) 50%, rgba(20,19,16,0.28) 100%), image-set(url("img/hero-1920.avif") type("image/avif"), url("img/hero-1920.webp") type("image/webp"), url("img/hero-1920.jpg") type("image/jpeg"));
     background-size: cover; background-position: center 62%; }
   body.is-member #member-hero[hidden] { display: none !important; }
   #member-hero .pub-inner { width: 100%; padding-top: 38px; padding-bottom: 38px; }
@@ -667,22 +673,22 @@
       <p class="pub-lead">We find off-market and wholesale real estate opportunities across the United States and share them with the people who want them.</p>
       <div class="pub-grid g4">
         <div class="pub-card type has-photo">
-          <img class="pub-photo" src="img/single-family-1200.jpg" srcset="img/single-family-1200.jpg 1200w, img/single-family-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="A two-story single-family home with a front porch and green shutters on a quiet street at golden hour">
+          <picture><source type="image/avif" srcset="img/single-family-480.avif 480w, img/single-family-800.avif 800w, img/single-family-1200.avif 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><source type="image/webp" srcset="img/single-family-480.webp 480w, img/single-family-800.webp 800w, img/single-family-1200.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><img class="pub-photo" src="img/single-family-1200.jpg" width="1200" height="805" loading="lazy" decoding="async" alt="A two-story single-family home with a front porch and green shutters on a quiet street at golden hour"></picture>
           <h3>Single-family homes</h3>
           <p>Fix-and-flip, rental and buy-and-hold opportunities.</p>
         </div>
         <div class="pub-card type has-photo">
-          <img class="pub-photo" src="img/multifamily-1200.jpg" srcset="img/multifamily-1200.jpg 1200w, img/multifamily-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="A modern three-story multifamily apartment building with balconies and landscaped courtyard">
+          <picture><source type="image/avif" srcset="img/multifamily-480.avif 480w, img/multifamily-800.avif 800w, img/multifamily-1200.avif 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><source type="image/webp" srcset="img/multifamily-480.webp 480w, img/multifamily-800.webp 800w, img/multifamily-1200.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><img class="pub-photo" src="img/multifamily-1200.jpg" width="1200" height="805" loading="lazy" decoding="async" alt="A modern three-story multifamily apartment building with balconies and landscaped courtyard"></picture>
           <h3>Multifamily</h3>
           <p>Duplexes through larger apartment buildings.</p>
         </div>
         <div class="pub-card type has-photo">
-          <img class="pub-photo" src="img/land-1200.jpg" srcset="img/land-1200.jpg 1200w, img/land-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="Open grassy acreage with mature oak trees and a gravel road at golden hour">
+          <picture><source type="image/avif" srcset="img/land-480.avif 480w, img/land-800.avif 800w, img/land-1200.avif 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><source type="image/webp" srcset="img/land-480.webp 480w, img/land-800.webp 800w, img/land-1200.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><img class="pub-photo" src="img/land-1200.jpg" width="1200" height="805" loading="lazy" decoding="async" alt="Open grassy acreage with mature oak trees and a gravel road at golden hour"></picture>
           <h3>Land</h3>
           <p>Acreage and development land in markets nationwide.</p>
         </div>
         <div class="pub-card type has-photo">
-          <img class="pub-photo" src="img/lots-1200.jpg" srcset="img/lots-1200.jpg 1200w, img/lots-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="A level, cleared residential infill lot between two homes with survey stakes, ready to build">
+          <picture><source type="image/avif" srcset="img/lots-480.avif 480w, img/lots-800.avif 800w, img/lots-1200.avif 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><source type="image/webp" srcset="img/lots-480.webp 480w, img/lots-800.webp 800w, img/lots-1200.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><img class="pub-photo" src="img/lots-1200.jpg" width="1200" height="805" loading="lazy" decoding="async" alt="A level, cleared residential infill lot between two homes with survey stakes, ready to build"></picture>
           <h3>Lots</h3>
           <p>Infill and build-ready lots for builders and developers.</p>
         </div>
@@ -697,18 +703,18 @@
       <p class="pub-lead">Whether you are looking for your next project or you have a contract to sell, we have a place for you.</p>
       <div class="pub-grid g3">
         <div class="pub-card has-photo">
-          <img class="pub-photo" src="img/buyers-1200.jpg" srcset="img/buyers-1200.jpg 1200w, img/buyers-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="House keys with a small wooden house keychain on a green folder beside a closed laptop in a sunlit room">
+          <picture><source type="image/avif" srcset="img/buyers-480.avif 480w, img/buyers-800.avif 800w, img/buyers-1200.avif 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><source type="image/webp" srcset="img/buyers-480.webp 480w, img/buyers-800.webp 800w, img/buyers-1200.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><img class="pub-photo" src="img/buyers-1200.jpg" width="1200" height="805" loading="lazy" decoding="async" alt="House keys with a small wooden house keychain on a green folder beside a closed laptop in a sunlit room"></picture>
           <h3>Buyers and investors</h3>
           <p>Create a free account and tell us your buy box. You get a private feed of deals matched to:</p>
           <ul><li>Location</li><li>Strategy</li><li>Asset class</li><li>Financing</li></ul>
         </div>
         <div class="pub-card has-photo">
-          <img class="pub-photo" src="img/builders-1200.jpg" srcset="img/builders-1200.jpg 1200w, img/builders-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="A row of new wood-framed homes under construction in a new subdivision at golden hour">
+          <picture><source type="image/avif" srcset="img/builders-480.avif 480w, img/builders-800.avif 800w, img/builders-1200.avif 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><source type="image/webp" srcset="img/builders-480.webp 480w, img/builders-800.webp 800w, img/builders-1200.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><img class="pub-photo" src="img/builders-1200.jpg" width="1200" height="805" loading="lazy" decoding="async" alt="A row of new wood-framed homes under construction in a new subdivision at golden hour"></picture>
           <h3>Builders and developers</h3>
           <p>Get matched with lots, land and infill opportunities that fit the projects you build, so you can spend less time searching and more time building.</p>
         </div>
         <div class="pub-card has-photo">
-          <img class="pub-photo" src="img/wholesalers-1200.jpg" srcset="img/wholesalers-1200.jpg 1200w, img/wholesalers-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="Aerial view of a tree-lined suburban neighborhood of single-family homes at golden hour">
+          <picture><source type="image/avif" srcset="img/wholesalers-480.avif 480w, img/wholesalers-800.avif 800w, img/wholesalers-1200.avif 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><source type="image/webp" srcset="img/wholesalers-480.webp 480w, img/wholesalers-800.webp 800w, img/wholesalers-1200.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px"><img class="pub-photo" src="img/wholesalers-1200.jpg" width="1200" height="805" loading="lazy" decoding="async" alt="Aerial view of a tree-lined suburban neighborhood of single-family homes at golden hour"></picture>
           <h3>Wholesalers and realtors</h3>
           <p>Our dispositions team helps sell contracts and listings to our network of buyers, and you can <a href="#pub-team" style="color:var(--accent);font-weight:600;">join the team</a> to help us sell deals. Have a property under contract? <a href="https://sendmyseller.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Submit it through SendMySeller</a>.</p>
         </div>
