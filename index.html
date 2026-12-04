@@ -309,20 +309,23 @@
   .pub-btn.outline:hover { background: var(--accent-light); }
 
   /* hero */
-  #pub-hero { background: linear-gradient(135deg, #1b1a17 0%, #262420 55%, #1f3a2d 100%); color: #fff; }
-  #pub-hero .pub-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  #pub-hero { color: #fff; min-height: 560px; display: flex; align-items: center; background-color: #1b1a17;
+    background-image: linear-gradient(90deg, rgba(20,19,16,0.90) 0%, rgba(20,19,16,0.72) 40%, rgba(20,19,16,0.12) 78%), url("img/hero-1920.jpg");
+    background-size: cover; background-position: center right; }
+  @media (min-width: 1600px) { #pub-hero { background-image: linear-gradient(90deg, rgba(20,19,16,0.90) 0%, rgba(20,19,16,0.72) 40%, rgba(20,19,16,0.12) 78%), url("img/hero-3840.jpg"); } }
+  @media (max-width: 860px) { #pub-hero { min-height: 0; background-image: linear-gradient(180deg, rgba(20,19,16,0.78) 0%, rgba(20,19,16,0.66) 100%), url("img/hero-1920.jpg"); background-position: 70% center; } }
+  #pub-hero .pub-inner { width: 100%; padding-top: 80px; padding-bottom: 80px; }
+  #pub-hero .pub-copy { max-width: 600px; }
   #pub-hero h2 { font-family: var(--serif); font-size: 44px; line-height: 1.15; margin: 0 0 18px; font-weight: 600; color: #fff; }
-  #pub-hero p { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.82); margin: 0 0 28px; max-width: 520px; }
+  #pub-hero p { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.88); margin: 0 0 28px; max-width: 520px; text-shadow: 0 1px 12px rgba(0,0,0,0.35); }
   #pub-hero .pub-eyebrow { color: #7fd1a8; }
   .pub-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .pub-hero-art { width: 100%; height: auto; display: block; }
   .pub-trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 13.5px; color: rgba(255,255,255,0.7); }
   .pub-trust span::before { content: "\2713\00a0\00a0"; color: #7fd1a8; font-weight: 700; }
   @media (max-width: 860px) {
-    #pub-hero .pub-inner { grid-template-columns: 1fr; padding-top: 44px; padding-bottom: 44px; }
+    #pub-hero .pub-inner { padding-top: 44px; padding-bottom: 44px; }
     #pub-hero h2 { font-size: 32px; }
     #pub-hero p { font-size: 16.5px; }
-    .pub-hero-art { max-width: 420px; margin: 0 auto; }
     .pub-section { padding: 44px 0; }
     .pub-section h2 { font-size: 25px; }
   }
@@ -413,7 +416,7 @@
 <div id="public-top">
   <section id="pub-hero" aria-labelledby="pub-hero-title">
     <div class="pub-inner">
-      <div>
+      <div class="pub-copy">
         <p class="pub-eyebrow">Off-market real estate &middot; Nationwide</p>
         <h2 id="pub-hero-title">Off-market deals, matched to what you actually buy.</h2>
         <p>SendMyBuyer connects buyers, investors and builders with off-market single-family homes, multifamily properties, land and lots across the United States. Tell us your buy box once and we send you the deals that fit.</p>
@@ -427,38 +430,6 @@
           <span>Based in Tucson, Arizona</span>
         </div>
       </div>
-      <svg class="pub-hero-art" viewBox="0 0 480 360" role="img" aria-label="Illustration of a house, a multifamily building and a lot for sale">
-        <defs>
-          <linearGradient id="pubSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a46"/><stop offset="1" stop-color="#1f3a2d"/></linearGradient>
-        </defs>
-        <rect x="8" y="8" width="464" height="344" rx="22" fill="url(#pubSky)" stroke="rgba(255,255,255,0.12)"/>
-        <circle cx="388" cy="78" r="34" fill="#f3d98b" opacity="0.95"/>
-        <path d="M8 300 Q 140 270 260 292 T 472 280 L472 330 a22 22 0 0 1 -22 22 H30 a22 22 0 0 1 -22 -22 Z" fill="#183326"/>
-        <!-- multifamily -->
-        <rect x="262" y="132" width="132" height="190" rx="4" fill="#f7f4ee"/>
-        <rect x="262" y="132" width="132" height="14" fill="#c9b98f"/>
-        <g fill="#2d5a46">
-          <rect x="278" y="164" width="22" height="26" rx="2"/><rect x="318" y="164" width="22" height="26" rx="2"/><rect x="358" y="164" width="22" height="26" rx="2"/>
-          <rect x="278" y="206" width="22" height="26" rx="2"/><rect x="318" y="206" width="22" height="26" rx="2"/><rect x="358" y="206" width="22" height="26" rx="2"/>
-          <rect x="278" y="248" width="22" height="26" rx="2"/><rect x="358" y="248" width="22" height="26" rx="2"/>
-        </g>
-        <rect x="316" y="286" width="26" height="36" rx="2" fill="#1e6b4a"/>
-        <!-- house -->
-        <polygon points="50,210 148,138 246,210" fill="#c9b98f"/>
-        <rect x="68" y="208" width="160" height="114" fill="#efe9da"/>
-        <rect x="132" y="256" width="32" height="66" rx="2" fill="#1e6b4a"/>
-        <rect x="84" y="228" width="30" height="30" rx="2" fill="#2d5a46"/>
-        <rect x="182" y="228" width="30" height="30" rx="2" fill="#2d5a46"/>
-        <rect x="190" y="150" width="16" height="34" fill="#a8996f"/>
-        <!-- trees -->
-        <g>
-          <rect x="420" y="268" width="8" height="54" fill="#5b4a33"/><circle cx="424" cy="258" r="26" fill="#3f8a63"/>
-          <rect x="30" y="288" width="7" height="34" fill="#5b4a33"/><circle cx="33" cy="280" r="18" fill="#3f8a63"/>
-        </g>
-        <!-- tag -->
-        <rect x="30" y="30" width="132" height="30" rx="15" fill="rgba(255,255,255,0.14)"/>
-        <text x="96" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#fff">Off-market deals</text>
-      </svg>
     </div>
   </section>
 </div>
