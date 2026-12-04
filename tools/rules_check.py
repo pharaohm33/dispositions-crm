@@ -210,6 +210,44 @@ def model_fallback():
         fail("PAGE-3", "page generation lost its Claude -> DeepSeek fallback")
 
 
+PHONE_RX = re.compile(r"(?<![\w-])(?:\+?1[\s.\-]?)?\(?(\d{3})\)?[\s.\-]?(\d{3})[\s.\-]?(\d{4})(?![\w-])")
+
+
+@rule("PHONE-1")
+def only_admin_phone():
+    allowed = set(json.load(open(os.path.join(ROOT, "rules", "site_rules.json"))).get("allowed_public_phones", []))
+    bad = []
+    files = ["index.html", "privacy/index.html", "terms/index.html"] + ["deals/" + f for f in deal_pages()]
+    for f in files:
+        text = re.sub(r"<script.*?</script>|<style.*?</style>", "", read(f), flags=re.S)
+        for m in PHONE_RX.finditer(text):
+            digits = "".join(m.groups())
+            if digits in allowed or digits[:3] == "555" or digits[3:6] == "555":      # the admin's number, or an obvious placeholder like 555-123-4567
+                continue
+            bad.append("%s has %s" % (f, m.group(0).strip()))
+    if bad:
+        fail("PHONE-1", "a number that is not the admin's: " + "; ".join(bad[:6]))
+    else:
+        ok("PHONE-1", "only the admin's number appears in %d public files" % len(files))
+
+
+@rule("PHONE-3")
+def rep_page_contact():
+    js, code = read("rep-link.js"), read("backend/Code.gs")
+    missing = []
+    if "no longer active" not in js.lower():
+        missing.append("rep-link.js lost its 'no longer active' notice")
+    if not re.search(r"phone", js, re.I):
+        missing.append("rep-link.js no longer swaps in the rep's phone")
+    m = re.search(r"function publicGetRepPage\(.*?\n\}\n", code, re.S)
+    if not m or "'Phone'" not in m.group(0):
+        missing.append("publicGetRepPage must return the rep page's own Phone")
+    if missing:
+        fail("PHONE-3", "; ".join(missing))
+    else:
+        ok("PHONE-3", "rep link swaps in the rep's own contact; inactive pages show a notice")
+
+
 SECRET_PATTERNS = [
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{30,}\b")),
     ("Anthropic/OpenAI style key", re.compile(r"\bsk-(?:ant-)?[A-Za-z0-9_\-]{30,}\b")),

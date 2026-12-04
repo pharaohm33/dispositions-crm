@@ -61,6 +61,15 @@ Rules the agent follows:
 - The agent masks secrets in its step log. If a password was ever printed in a log, rotate it.
 - `app.js` and `Code.gs` must parse (SEC-3); a syntax error takes the site or backend down.
 
+## 6a. Phone numbers (who a buyer can call)
+
+Only two kinds of number may ever appear to a buyer (PHONE-1, PHONE-2, PHONE-3):
+
+1. **The admin's number.** It is the default on every public deal page and in every deal description. The agent replaces or removes a source poster's number when it imports a deal.
+2. **A rep's own number, on that rep's own page.** A rep adds their own name, number, email and **their own fee** in the app and builds a rep page for a deal (the deal link ending in `?r=<id>`). The rep sends that link to their own buyers. The page raises each price by the rep's fee and swaps in the rep's contact. If the rep deletes the page, visitors see a "no longer active" notice, never the admin's contact.
+
+No other number (a seller's, a poster's, another company's) may be in a page or a description. `tools/rules_check.py` fails the push if one is in a public file; `tools/live_check.py` fails if one is on an active deal.
+
 ## 7. Process rules for long sessions (people and AI)
 
 1. Start by reading `CLAUDE.md`, this file and `rules/site_rules.json` (PROC-1).
@@ -89,4 +98,4 @@ Rules the agent follows:
 
 ## 10. Rule index
 
-The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-3, SEC-1 to SEC-4, PROC-1 to PROC-5.
+The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-3, SEC-1 to SEC-4, PROC-1 to PROC-5.

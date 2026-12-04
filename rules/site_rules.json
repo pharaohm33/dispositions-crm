@@ -35,6 +35,30 @@
       "where": "Deals sheet"
     },
     {
+      "id": "PHONE-1",
+      "group": "Contact numbers",
+      "check": "offline",
+      "title": "Public pages carry only the admin's phone number",
+      "why": "Every phone number a buyer sees is either the admin's or a rep's own. The admin's number is the default on every public page. A rep's number appears only on that rep's own page for a deal (the ?r=<id> link): the rep adds their own number and their own fee in the app, builds that page, and sends it to their own buyers. Nobody else's number (a seller's, a poster's, another company's) may be in a page.",
+      "where": "deals/*.html, index.html, privacy/, terms/ (allowed list: allowed_public_phones)"
+    },
+    {
+      "id": "PHONE-2",
+      "group": "Contact numbers",
+      "check": "live",
+      "title": "Deal contact phone and description numbers are the admin's",
+      "why": "On every active deal the Contact Phone field and any phone number inside the description must be the admin's. The agent swaps or removes a source poster's number when it imports; a number that slips through is a leak of another party's contact and lets buyers go around us.",
+      "where": "Deals sheet (ContactPhone, Description)"
+    },
+    {
+      "id": "PHONE-3",
+      "group": "Contact numbers",
+      "check": "offline",
+      "title": "Rep pages carry the rep's own contact and never fall back to the admin's",
+      "why": "A rep link loads the rep's saved page (their name, phone, email and fee) from the backend and swaps it in with the rep's fee added to every price. If the rep deletes the page or it cannot load, the visitor sees a 'no longer active' notice, never the admin's contact. A rep's number is entered by that rep when they build the page; admins and reps are the only people whose numbers may appear.",
+      "where": "rep-link.js, backend/Code.gs publicGetRepPage"
+    },
+    {
       "id": "INTAKE-1",
       "group": "Intake",
       "check": "live",
@@ -210,5 +234,9 @@
       "why": "rules/site_rules.json, docs/HOW_IT_WORKS.md and the code/check that enforces it, in one commit; rebuild the PDF with python3 tools/build_docs.py.",
       "where": "this repo"
     }
-  ]
+  ],
+  "allowed_public_phones": [
+    "5206336437"
+  ],
+  "allowed_public_phones_note": "Digits only. The admin's number: the only number that may appear in a public page or a deal description. A rep's own number lives in the Rep Pages sheet and is swapped in by rep-link.js on that rep's own link; it is never written into a static page."
 }

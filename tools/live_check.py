@@ -126,6 +126,18 @@ def main():
             leaks.append("%s.Description" % code(d))
     fail("LEAK-4", "links or source name in: " + ", ".join(leaks[:15])) if leaks else ok("LEAK-4", "contact fields and descriptions are clean")
 
+    # PHONE-2: the only number on an active deal is the admin's
+    allowed = set(json.load(open(os.path.join(ROOT, "rules", "site_rules.json"))).get("allowed_public_phones", []))
+    phone_rx = re.compile(r"(?<![\w-])(?:\+?1[\s.\-]?)?\(?(\d{3})\)?[\s.\-]?(\d{3})[\s.\-]?(\d{4})(?![\w-])")
+    other = []
+    for d in active:
+        for field in ("ContactPhone", "Description"):
+            for m in phone_rx.finditer(str(d.get(field, ""))):
+                digits = "".join(m.groups())
+                if digits not in allowed and digits[:3] != "555" and digits[3:6] != "555":
+                    other.append("%s.%s" % (code(d), field))
+    fail("PHONE-2", "a number that is not the admin's in: " + ", ".join(sorted(set(other))[:15])) if other else ok("PHONE-2", "only the admin's number on active deals")
+
     # STATUS-3
     if not a.no_pages:
         bad = []
