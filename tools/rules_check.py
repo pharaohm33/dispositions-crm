@@ -248,6 +248,30 @@ def rep_page_contact():
         ok("PHONE-3", "rep link swaps in the rep's own contact; inactive pages show a notice")
 
 
+EMAIL_RX = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+@rule("CONTACT-1")
+def only_admin_contact():
+    cfg = json.load(open(os.path.join(ROOT, "rules", "site_rules.json")))
+    emails = {e.lower() for e in cfg.get("allowed_public_emails", [])}
+    names = [n.lower() for n in cfg.get("forbidden_contact_names", [])]
+    bad = []
+    for f in ["privacy/index.html", "terms/index.html"] + ["deals/" + p for p in deal_pages()]:
+        text = re.sub(r"<script.*?</script>|<style.*?</style>", "", read(f), flags=re.S)
+        for m in EMAIL_RX.findall(text):
+            if m.lower() not in emails and not m.lower().endswith("@example.com"):
+                bad.append("%s has email %s" % (f, m))
+        low = text.lower()
+        for n in names:
+            if n in low:
+                bad.append("%s names %r" % (f, n))
+    if bad:
+        fail("CONTACT-1", "; ".join(bad[:6]))
+    else:
+        ok("CONTACT-1", "only the admin's email, no source-poster names")
+
+
 SECRET_PATTERNS = [
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{30,}\b")),
     ("Anthropic/OpenAI style key", re.compile(r"\bsk-(?:ant-)?[A-Za-z0-9_\-]{30,}\b")),

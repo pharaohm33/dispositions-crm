@@ -61,14 +61,16 @@ Rules the agent follows:
 - The agent masks secrets in its step log. If a password was ever printed in a log, rotate it.
 - `app.js` and `Code.gs` must parse (SEC-3); a syntax error takes the site or backend down.
 
-## 6a. Phone numbers (who a buyer can call)
+## 6a. Contact info (who a buyer can reach)
 
-Only two kinds of number may ever appear to a buyer (PHONE-1, PHONE-2, PHONE-3):
+**Rule (CONTACT-3): always change all contact info to the admin's, and change cleanly to the rep's only when a rep builds their own page.** That covers the company name, the person's name, the phone and the email, both in the contact fields and inside the description text. Only two kinds of contact may ever appear to a buyer (PHONE-1, PHONE-2, PHONE-3, CONTACT-1, CONTACT-2):
 
-1. **The admin's number.** It is the default on every public deal page and in every deal description. The agent replaces or removes a source poster's number when it imports a deal.
+1. **The admin's contact.** Company Suede Buffalo LLC, number 520-633-6437, email info@sendmybuyer.com. It is the default on every public deal page and in every deal description. The agent replaces a source poster's number and email when it imports a deal, and a list of source-poster names (`forbidden_contact_names` in `rules/site_rules.json`) is checked everywhere; add a name there whenever a new source company is imported.
 2. **A rep's own number, on that rep's own page.** A rep adds their own name, number, email and **their own fee** in the app and builds a rep page for a deal (the deal link ending in `?r=<id>`). The rep sends that link to their own buyers. The page raises each price by the rep's fee and swaps in the rep's contact. If the rep deletes the page, visitors see a "no longer active" notice, never the admin's contact.
 
-No other number (a seller's, a poster's, another company's) may be in a page or a description. `tools/rules_check.py` fails the push if one is in a public file; `tools/live_check.py` fails if one is on an active deal.
+No other contact (a seller's, a poster's, another company's) may be in a page or a description.
+
+**In the browser agent:** the SendMyBuyer tab's Settings come pre-filled with the admin's contact info (company, contact person, phone, email) and apply to every deal it adds, in the deal's fields and in the description text. Any box can be changed, and a changed set can be saved as a named **contact template** and picked later; a blank box falls back to the admin's value, and a link can never be saved as contact info. `tools/rules_check.py` fails the push if one is in a public file; `tools/live_check.py` fails if one is on an active deal.
 
 ## 7. Process rules for long sessions (people and AI)
 
@@ -98,4 +100,4 @@ No other number (a seller's, a poster's, another company's) may be in a page or 
 
 ## 10. Rule index
 
-The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-3, SEC-1 to SEC-4, PROC-1 to PROC-5.
+The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-3, SEC-1 to SEC-4, PROC-1 to PROC-5.

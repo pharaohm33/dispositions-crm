@@ -138,6 +138,23 @@ def main():
                     other.append("%s.%s" % (code(d), field))
     fail("PHONE-2", "a number that is not the admin's in: " + ", ".join(sorted(set(other))[:15])) if other else ok("PHONE-2", "only the admin's number on active deals")
 
+    # CONTACT-2: company, email and names on active deals are the admin's
+    cfg = json.load(open(os.path.join(ROOT, "rules", "site_rules.json")))
+    ok_emails = {e.lower() for e in cfg.get("allowed_public_emails", [])}
+    names = [n.lower() for n in cfg.get("forbidden_contact_names", [])]
+    email_rx = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+    wrong = []
+    for d in active:
+        if str(d.get("CompanyName", "")).strip() not in ("Suede Buffalo LLC", ""):
+            wrong.append("%s.CompanyName" % code(d))
+        em = str(d.get("ContactEmail", "")).strip().lower()
+        if em and em not in ok_emails:
+            wrong.append("%s.ContactEmail" % code(d))
+        desc = str(d.get("Description", ""))
+        if any(e.lower() not in ok_emails for e in email_rx.findall(desc)) or any(n in desc.lower() for n in names):
+            wrong.append("%s.Description" % code(d))
+    fail("CONTACT-2", "not the admin's contact info: " + ", ".join(wrong[:15])) if wrong else ok("CONTACT-2", "company, email and descriptions carry only the admin's contact info")
+
     # STATUS-3
     if not a.no_pages:
         bad = []

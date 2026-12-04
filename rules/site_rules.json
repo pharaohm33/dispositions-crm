@@ -59,6 +59,30 @@
       "where": "rep-link.js, backend/Code.gs publicGetRepPage"
     },
     {
+      "id": "CONTACT-1",
+      "group": "Contact numbers",
+      "check": "offline",
+      "title": "Deal pages carry only the admin's email and no source party's name",
+      "why": "A buyer sees the admin's company, number and email, never a source poster's. Deal pages and the privacy/terms pages may contain only the admin's email (allowed_public_emails) and none of the source-poster names in forbidden_contact_names.",
+      "where": "deals/*.html, privacy/, terms/"
+    },
+    {
+      "id": "CONTACT-2",
+      "group": "Contact numbers",
+      "check": "live",
+      "title": "Active deals show only the admin's contact info",
+      "why": "On every active deal, Company Name, Contact Phone and Contact Email are the admin's, and the description holds no other email, no other number and none of the forbidden names.",
+      "where": "Deals sheet (CompanyName, ContactPhone, ContactEmail, Description)"
+    },
+    {
+      "id": "CONTACT-3",
+      "group": "Contact numbers",
+      "check": "process",
+      "title": "Always change all contact info to the admin's; change cleanly to the rep's only on a rep's own page",
+      "why": "Whenever a deal is imported or edited, every contact detail (company name, person name, phone, email) is swapped to the admin's, in the fields and inside the description text, so a buyer cannot go around us to the original party. The only exception is a rep who builds their own page for a deal: that page swaps cleanly from the admin's contact to that rep's own name, phone and email (and adds the rep's fee). Nothing else ever shows another person's contact info.",
+      "where": "browser-agent il_to_smb_deal, backend resolveDealContactInfo, rep-link.js"
+    },
+    {
       "id": "INTAKE-1",
       "group": "Intake",
       "check": "live",
@@ -238,5 +262,14 @@
   "allowed_public_phones": [
     "5206336437"
   ],
-  "allowed_public_phones_note": "Digits only. The admin's number: the only number that may appear in a public page or a deal description. A rep's own number lives in the Rep Pages sheet and is swapped in by rep-link.js on that rep's own link; it is never written into a static page."
+  "allowed_public_phones_note": "Digits only. The admin's number: the only number that may appear in a public page or a deal description. A rep's own number lives in the Rep Pages sheet and is swapped in by rep-link.js on that rep's own link; it is never written into a static page.",
+  "allowed_public_emails": [
+    "info@sendmybuyer.com"
+  ],
+  "forbidden_contact_names": [
+    "JNA Dynamic Holdings",
+    "jnadynamicholdings",
+    "Jervon"
+  ],
+  "contact_note": "allowed_public_emails: the admin's email (the only address on deal pages and in descriptions). forbidden_contact_names: source-poster names that must never appear to a buyer; add a name here whenever a new source company is imported. Contact defaults: company Suede Buffalo LLC, phone 520-633-6437 (allowed_public_phones), email info@sendmybuyer.com."
 }
