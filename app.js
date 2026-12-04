@@ -528,6 +528,10 @@ function getEffectiveSession() {
 
 function showView(session) {
   els["login-view"].hidden = !!session;
+  ["public-nav", "public-top", "public-bottom", "public-footer"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.hidden = !!session;
+  });
   els["rep-view"].hidden = true;
   els["admin-view"].hidden = true;
   els["who-label"].hidden = !session;
