@@ -532,6 +532,9 @@ function showView(session) {
     var el = document.getElementById(id);
     if (el) el.hidden = !!session;
   });
+  document.body.classList.toggle("is-member", !!session);
+  var memberHero = document.getElementById("member-hero");
+  if (memberHero) memberHero.hidden = !session;
   els["rep-view"].hidden = true;
   els["admin-view"].hidden = true;
   els["who-label"].hidden = !session;
@@ -547,6 +550,19 @@ function showView(session) {
   if (!session) return;
   els["who-label"].textContent = session.name + (session.isAdmin ? " (Admin)" : "") +
     (adminActingAsBuyer ? " — viewing as Buyer" : adminActingAsRep ? " — viewing as Rep" : "");
+
+  (function () {
+    var eff = getEffectiveSession() || session;
+    var first = String(session.name || "").trim().split(/\s+/)[0] || "";
+    var admin = session.isAdmin && !actingAsSomeone;
+    var buyer = !admin && eff.personType === "Buyer";
+    var set = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
+    set("member-hero-eyebrow", admin ? "Admin dashboard" : buyer ? "Your private deal feed" : "Dispositions team");
+    set("member-hero-title", first ? "Welcome back, " + first : "Welcome back");
+    set("member-hero-sub", admin ? "Manage deals, buyers and your team from one place."
+      : buyer ? "Off-market deals matched to your buy box, updated as new deals come in."
+      : "Work your deals and build your buyer list. Everything you need is below.");
+  })();
 
   if (session.isAdmin && !actingAsSomeone) {
     els["admin-view"].hidden = false;

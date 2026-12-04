@@ -404,6 +404,85 @@
   #public-footer a:hover { color: #fff; text-decoration: underline; }
   #public-footer p { margin: 0 0 6px; line-height: 1.6; }
   #public-footer .pub-legal { border-top: 1px solid rgba(255,255,255,0.14); margin-top: 28px; padding-top: 18px; font-size: 12.5px; color: rgba(255,255,255,0.55); }
+  /* ===== Members area polish (only when logged in: body.is-member) ===== */
+  #member-hero { display: none; }
+  body.is-member { background: radial-gradient(1200px 500px at 85% -10%, rgba(30,107,74,0.07), transparent 60%), var(--bg); }
+  body.is-member ::selection { background: rgba(30,107,74,0.22); }
+  body.is-member header.top { background: linear-gradient(135deg, #1b1a17 0%, #1f3a2d 100%); border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 6px 24px rgba(20,19,16,0.18); }
+  body.is-member header.top h1 { font-size: 20px; }
+  body.is-member header.top button { border-radius: 999px; padding: 8px 18px; transition: background 0.15s ease, border-color 0.15s ease; }
+  body.is-member header.top button:hover { border-color: rgba(255,255,255,0.45); }
+  body.is-member header.top .who { font-weight: 600; opacity: 1; }
+  body.is-member #member-hero { display: flex; align-items: center; color: #fff; background-color: #1b1a17;
+    background-image: linear-gradient(90deg, rgba(20,19,16,0.92) 0%, rgba(20,19,16,0.74) 50%, rgba(20,19,16,0.28) 100%), url("img/hero-1920.jpg");
+    background-size: cover; background-position: center 62%; }
+  body.is-member #member-hero[hidden] { display: none !important; }
+  #member-hero .pub-inner { width: 100%; padding-top: 38px; padding-bottom: 38px; }
+  #member-hero .pub-eyebrow { color: #7fd1a8; margin-bottom: 6px; }
+  #member-hero h2 { font-family: var(--serif); font-size: 34px; line-height: 1.2; font-weight: 600; margin: 0 0 8px; color: #fff; }
+  #member-hero p { margin: 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,0.86); max-width: 560px; }
+  @media (max-width: 600px) { #member-hero .pub-inner { padding-top: 24px; padding-bottom: 24px; } #member-hero h2 { font-size: 25px; } #member-hero p { font-size: 14.5px; } }
+  body.is-member .rep-wrap, body.is-member .admin-wrap { padding-top: 28px; animation: memberFade 0.4s ease both; }
+  @keyframes memberFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { body.is-member .rep-wrap, body.is-member .admin-wrap { animation: none; } }
+
+  body.is-member .tabs { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 5px; margin-bottom: 22px; box-shadow: 0 1px 2px rgba(30,25,15,0.04), 0 6px 16px rgba(30,25,15,0.04); }
+  body.is-member .tab-btn { border: none; border-radius: 999px; padding: 9px 20px; font-size: 14px; transition: background 0.15s ease, color 0.15s ease; }
+  body.is-member .tab-btn:hover { background: var(--accent-light); }
+  body.is-member .tab-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(30,107,74,0.32); }
+  @media (max-width: 600px) { body.is-member .tabs { width: 100%; } body.is-member .tab-btn { flex: 1 1 auto; padding: 9px 12px; } }
+
+  body.is-member .card { border-radius: 20px; border-color: #ebe5d8; padding: 28px; box-shadow: 0 1px 2px rgba(30,25,15,0.04), 0 12px 32px rgba(30,25,15,0.05); }
+  body.is-member .banner { border-radius: 16px; padding: 16px 20px; line-height: 1.6; box-shadow: 0 1px 2px rgba(30,25,15,0.03); }
+  body.is-member .section-title { font-size: 19px; margin: 30px 0 12px; display: flex; align-items: center; gap: 10px; }
+  body.is-member .section-title::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--accent); flex: 0 0 auto; }
+
+  body.is-member .deal-card { position: relative; border-radius: 18px; padding: 20px 24px 20px 26px; border-color: #ebe5d8; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(30,25,15,0.04), 0 8px 22px rgba(30,25,15,0.04); transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+  body.is-member .deal-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); opacity: 0.55; transition: opacity 0.18s ease; }
+  body.is-member .deal-card:hover { transform: translateY(-2px); border-color: #cfe0d5; box-shadow: 0 2px 4px rgba(30,25,15,0.05), 0 16px 36px rgba(30,25,15,0.09); }
+  body.is-member .deal-card:hover::before { opacity: 1; }
+  body.is-member .deal-card .addr { font-size: 18px; }
+  body.is-member .deal-card .meta { line-height: 1.7; }
+
+  body.is-member input[type=text], body.is-member input[type=email], body.is-member input[type=tel], body.is-member input[type=number], body.is-member input[type=password], body.is-member select, body.is-member textarea {
+    border: 1px solid #ddd5c4; border-radius: 12px; padding: 12px 14px; background-color: #fff; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  body.is-member select:not([multiple]) { appearance: none; -webkit-appearance: none; padding-right: 40px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236c6558' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat; background-position: right 14px center; }
+  body.is-member input:focus, body.is-member select:focus, body.is-member textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(30,107,74,0.14); }
+  body.is-member button:focus-visible, body.is-member a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  body.is-member button.btn { border-radius: 12px; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+  body.is-member button.btn.primary { box-shadow: 0 2px 10px rgba(30,107,74,0.28); }
+  body.is-member button.btn.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30,107,74,0.34); }
+  body.is-member button.btn.secondary { background: #fff; border-color: #ddd5c4; color: var(--text); }
+  body.is-member button.btn.secondary:hover { background: var(--accent-light); border-color: #cfe0d5; }
+  body.is-member button.btn.danger { box-shadow: 0 2px 10px rgba(179,55,44,0.22); }
+  body.is-member button.btn.small { border-radius: 999px; padding: 7px 14px; }
+
+  body.is-member table.crm-table { border-collapse: separate; border-spacing: 0; border-radius: 16px; border-color: #ebe5d8; box-shadow: 0 1px 2px rgba(30,25,15,0.04), 0 8px 22px rgba(30,25,15,0.04); }
+  body.is-member table.crm-table th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 12px; }
+  body.is-member table.crm-table td { padding: 12px; }
+  @media (max-width: 900px) { body.is-member table.crm-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+
+  body.is-member .status-pill { padding: 4px 11px; letter-spacing: 0.01em; }
+  body.is-member .chip { padding: 5px 12px 5px 14px; }
+
+  body.is-member .modal-backdrop, body.is-member .detail-overlay { background: rgba(20,15,10,0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  body.is-member .modal-box { border-radius: 22px; padding: 30px; box-shadow: 0 24px 64px rgba(20,15,5,0.28); }
+  body.is-member .detail-panel { border-radius: 22px 0 0 22px; padding: 28px; box-shadow: -16px 0 48px rgba(20,15,5,0.22); }
+  @media (max-width: 600px) { body.is-member .detail-panel { border-radius: 0; padding: 20px; } }
+  body.is-member .toast { border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); }
+
+  body.is-member #help-chat-btn { border-radius: 0 999px 999px 0; padding: 12px 18px 12px 14px; box-shadow: 2px 4px 14px rgba(20,19,16,0.28); }
+  @media (max-width: 600px) { body.is-member #help-chat-btn { left: auto; right: 14px; bottom: 16px; border-radius: 999px; padding: 12px 20px; } }
+  body.is-member #help-chat-panel { border-radius: 20px; border-color: #ebe5d8; box-shadow: 0 20px 56px rgba(20,15,5,0.3); }
+  body.is-member #help-chat-head { background: linear-gradient(135deg, #1e6b4a, #174f38); }
+
+  body.is-member footer.site-foot { background: var(--navy); color: rgba(255,255,255,0.6); border-top: none; margin-top: 56px; padding: 32px 16px 40px; }
+  body.is-member footer.site-foot a { color: rgba(255,255,255,0.88); text-decoration: none; }
+  body.is-member footer.site-foot a:hover { color: #fff; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -432,6 +511,15 @@
     <button id="logout-btn" hidden>Log Out</button>
   </div>
 </header>
+
+<!-- ================= MEMBER WELCOME BAND (logged-in only) ================= -->
+<section id="member-hero" hidden aria-label="Welcome">
+  <div class="pub-inner">
+    <p class="pub-eyebrow" id="member-hero-eyebrow">Member area</p>
+    <h2 id="member-hero-title">Welcome back</h2>
+    <p id="member-hero-sub"></p>
+  </div>
+</section>
 
 <!-- ================= PUBLIC HOME PAGE (top) ================= -->
 <div id="public-top">
@@ -1937,6 +2025,6 @@ Put it in a table with the owner name, LLC name (if any), phone, email and maili
 </div>
 
 <script src="config.js?v=91"></script>
-<script src="app.js?v=93"></script>
+<script src="app.js?v=94"></script>
 </body>
 </html>
