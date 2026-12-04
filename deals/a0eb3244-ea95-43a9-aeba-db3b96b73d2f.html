@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IL-2 (SFH) — 12-Home Rockford Portfolio | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e8;
+    --paper-2:#efe7da;
+    --ink:#231f1a;
+    --ink-soft:#5a5248;
+    --rule:#d8cdbb;
+    --accent:#7a4a2b;
+    --accent-soft:#a9714a;
+    --band:#231f1a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    margin:0;
+  }
+  a{color:var(--accent);}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  /* ---------- header ---------- */
+  .site-head{
+    border-bottom:1px solid var(--rule);
+    padding-top:22px;
+    padding-bottom:22px;
+  }
+  .site-head .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .brand{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:20px;
+    letter-spacing:0.02em;
+  }
+  .brand span{color:var(--accent);}
+  .head-meta{
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:56px;
+    padding-bottom:40px;
+  }
+  .hero h1{
+    font-size:clamp(34px,5.2vw,58px);
+    max-width:16ch;
+  }
+  .hero .lede{
+    margin-top:20px;
+    max-width:62ch;
+    font-size:17.5px;
+    color:var(--ink-soft);
+  }
+  .loc-line{
+    margin-top:22px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+    align-items:center;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .loc-line .dot{color:var(--accent-soft);}
+  .addr-note{
+    margin-top:14px;
+    font-size:14px;
+    font-weight:500;
+    color:var(--accent);
+    border-left:3px solid var(--accent-soft);
+    padding-left:12px;
+  }
+  /* ---------- price block ---------- */
+  .price-block{
+    margin-top:34px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:28px 30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:24px 32px;
+  }
+  .price-main .label,
+  .price-cell .label{
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .price-main .value{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:clamp(32px,4.4vw,44px);
+    line-height:1;
+  }
+  .price-cell .value{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:22px;
+    line-height:1.2;
+  }
+  .price-cell .sub{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  /* ---------- gallery ---------- */
+  .gallery-section{
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+  .gallery-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .gallery-head h2{font-size:22px;}
+  .gallery-head a{
+    font-size:13.5px;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid var(--accent-soft);
+    padding-bottom:1px;
+  }
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  /* ---------- generic section ---------- */
+  section.block{
+    padding-top:52px;
+    padding-bottom:52px;
+    border-top:1px solid var(--rule);
+  }
+  section.block h2{
+    font-size:clamp(26px,3.4vw,34px);
+    margin-bottom:8px;
+  }
+  .section-sub{
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:66ch;
+    margin:0 0 26px;
+  }
+  /* ---------- prose ---------- */
+  .prose p{
+    margin:0 0 16px;
+    max-width:70ch;
+    font-size:16.5px;
+  }
+  .prose p:last-child{margin-bottom:0;}
+  /* ---------- tables ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15px;
+  }
+  .terms-table th,
+  .terms-table td{
+    text-align:left;
+    padding:13px 14px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  .terms-table th{
+    width:42%;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+  .terms-table td{
+    font-weight:500;
+  }
+  .terms-table tr:last-child th,
+  .terms-table tr:last-child td{border-bottom:none;}
+  /* ---------- highlights ---------- */
+  .highlights{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:14px 34px;
+  }
+  .highlights li{
+    position:relative;
+    padding-left:22px;
+    font-size:15.5px;
+    color:var(--ink);
+  }
+  .highlights li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:8px;
+    height:8px;
+    background:var(--accent-soft);
+    border-radius:50%;
+  }
+  /* ---------- property cards ---------- */
+  .prop-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:22px;
+  }
+  .prop-card{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 22px 20px;
+  }
+  .prop-card .num{
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+  }
+  .prop-card h3{
+    font-size:20px;
+    margin-top:6px;
+    margin-bottom:4px;
+  }
+  .prop-card .addr-redact{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-bottom:12px;
+  }
+  .prop-card .specs{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .prop-card .rent{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:24px;
+    line-height:1.1;
+    margin-bottom:4px;
+  }
+  .prop-card .rent-note{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .prop-card dl{
+    margin:0;
+    font-size:13.5px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:4px 12px;
+  }
+  .prop-card dt{color:var(--ink-soft);}
+  .prop-card dd{margin:0;}
+  .prop-card .notes{
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px solid var(--rule);
+    font-size:13.5px;
+    color:var(--ink);
+  }
+  .prop-card .notes p{margin:0 0 6px;}
+  .prop-card .notes p:last-child{margin-bottom:0;}
+  .badge{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:3px 8px;
+    border-radius:2px;
+    background:var(--accent);
+    color:var(--paper);
+    margin-left:8px;
+    vertical-align:middle;
+  }
+  /* ---------- disclosure ---------- */
+  .disclosure{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    max-width:78ch;
+  }
+  .disclosure p{margin:0 0 12px;}
+  .disclosure p:last-child{margin-bottom:0;}
+  /* ---------- CTA band ---------- */
+  .cta{
+    background:var(--band);
+    color:var(--paper);
+    padding-top:64px;
+    padding-bottom:64px;
+  }
+  .cta h2{
+    color:var(--paper);
+    font-size:clamp(28px,4vw,42px);
+    max-width:20ch;
+  }
+  .cta p{
+    color:#cfc4b4;
+    max-width:60ch;
+    margin:16px 0 0;
+    font-size:16px;
+  }
+  .cta .contact-row{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px 40px;
+    align-items:baseline;
+  }
+  .cta .contact-item .label{
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#a89a86;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .cta .contact-item a,
+  .cta .contact-item span.value{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:clamp(20px,2.6vw,26px);
+    color:var(--paper);
+    text-decoration:none;
+    border-bottom:1px solid #5c5245;
+    padding-bottom:2px;
+  }
+  .cta .contact-item a:hover{border-bottom-color:var(--paper);}
+  .cta .company{
+    margin-top:34px;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#a89a86;
+  }
+  footer{
+    background:var(--band);
+    color:#8d8272;
+    font-size:12.5px;
+    padding-bottom:36px;
+  }
+  footer .wrap{
+    border-top:1px solid #3a342c;
+    padding-top:20px;
+  }
+</style>
+</head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=a0eb3244-ea95-43a9-aeba-db3b96b73d2f&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fa0eb3244-ea95-43a9-aeba-db3b96b73d2f.html">Request the Address</a></div></noscript>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo <span>LLC</span></div>
+    <div class="head-meta">Deal IL-2 (SFH) &middot; Assignment of Contract</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO + PRICE -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">12-Home Single Family Portfolio &middot; Rockford, Illinois</p>
+      <h1>A turnkey income machine, twelve doors at a time.</h1>
+      <p class="lede">This is not a one-off flip — this is a turnkey income machine sitting in Rockford, Illinois. Twelve single family homes, nine already producing rent, three sitting rent-ready waiting on tenants, and a rent roll already pushing nearly $19,000 a month. This is the kind of deal you build a portfolio around, not chase one at a time.</p>
+
+      <div class="loc-line">
+        <span>Rockford, IL</span>
+        <span class="dot">&bull;</span>
+        <span>Winnebago County</span>
+        <span class="dot">&bull;</span>
+        <span>Single Family</span>
+        <span class="dot">&bull;</span>
+        <span>Fix and Flip &middot; Buy and Hold</span>
+      </div>
+      <p class="addr-note">Individual property addresses available upon request; contact us for the full address list.</p>
+
+      <div class="price-block">
+        <div class="price-main">
+          <div class="label">Asking Price</div>
+          <div class="value">$1,456,923</div>
+        </div>
+        <div class="price-cell">
+          <div class="label">Price Per Door</div>
+          <div class="value">Approx $123,077</div>
+          <div class="sub">12 single family homes</div>
+        </div>
+        <div class="price-cell">
+          <div class="label">Current + Pro Forma Rent</div>
+          <div class="value">$18,886<span style="font-size:14px;">/mo</span></div>
+          <div class="sub">$226,632 annualized</div>
+        </div>
+        <div class="price-cell">
+          <div class="label">Estimated NOI</div>
+          <div class="value">$131,531.30<span style="font-size:14px;">/yr</span></div>
+          <div class="sub">Approx 8.91% NOI yield at asking</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="gallery-head">
+        <h2>Portfolio Photos</h2>
+        <a href="https://drive.google.com/drive/folders/1j-7yE_VtkOoP7heRCqhhYvDmkWsS_Cnb" target="_blank" rel="noopener">View full photo set</a>
+      </div>
+      <div class="gallery">
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/1.webp" alt="Portfolio property photo 1"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/2.webp" alt="Portfolio property photo 2"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/3.webp" alt="Portfolio property photo 3"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/4.webp" alt="Portfolio property photo 4"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/5.webp" alt="Portfolio property photo 5"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/6.webp" alt="Portfolio property photo 6"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/7.webp" alt="Portfolio property photo 7"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/8.webp" alt="Portfolio property photo 8"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/9.webp" alt="Portfolio property photo 9"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/10.webp" alt="Portfolio property photo 10"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/11.webp" alt="Portfolio property photo 11"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/12.webp" alt="Portfolio property photo 12"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/13.webp" alt="Portfolio property photo 13"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/14.webp" alt="Portfolio property photo 14"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/15.webp" alt="Portfolio property photo 15"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/16.webp" alt="Portfolio property photo 16"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/17.webp" alt="Portfolio property photo 17"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/18.webp" alt="Portfolio property photo 18"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/19.webp" alt="Portfolio property photo 19"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/20.webp" alt="Portfolio property photo 20"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/21.webp" alt="Portfolio property photo 21"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/22.webp" alt="Portfolio property photo 22"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/23.webp" alt="Portfolio property photo 23"></figure>
+        <figure><img src="/deals/a0eb3244-ea95-43a9-aeba-db3b96b73d2f/photos/24.webp" alt="Portfolio property photo 24"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE NUMBERS -->
+  <section class="block">
+    <div class="wrap">
+      <h2>The Numbers</h2>
+      <p class="section-sub">Portfolio-level operating figures as provided.</p>
+      <table class="terms-table">
+        <tbody>
+          <tr><th>Asking Price</th><td>$1,456,923</td></tr>
+          <tr><th>Portfolio Size</th><td>12 single family homes</td></tr>
+          <tr><th>Price Per Door</th><td>Approx $123,077</td></tr>
+          <tr><th>Occupancy</th><td>9 occupied / 3 vacant and rent-ready</td></tr>
+          <tr><th>Current + Pro Forma Rent</th><td>$18,886 per month</td></tr>
+          <tr><th>Annualized Rent</th><td>$226,632</td></tr>
+          <tr><th>Annual Property Taxes</th><td>$17,902.30</td></tr>
+          <tr><th>Annual Insurance</th><td>$21,664</td></tr>
+          <tr><th>Annual Water / Sewer / Gas</th><td>$10,208</td></tr>
+          <tr><th>Annual Maintenance, Vacancy and Management (MVM)</th><td>$45,326.40</td></tr>
+          <tr><th>Estimated NOI</th><td>$131,531.30 per year</td></tr>
+          <tr><th>NOI Yield at Asking</th><td>Approx 8.91% based on provided operating figures</td></tr>
+          <tr><th>HAP Income</th><td>7 occupied properties receive HAP income, multiple at 100% HAP</td></tr>
+          <tr><th>Renovation Window</th><td>Majority of portfolio renovated or refreshed between 2024 and 2026</td></tr>
+          <tr><th>Electrical</th><td>Panels updated, inspected and operational in 2025 across the entire portfolio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PROPERTY SNAPSHOT -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Property Snapshot</h2>
+      <p class="section-sub">Twelve individual single family residences. Individual property addresses available upon request; contact us for the full address list.</p>
+
+      <div class="prop-grid">
+
+        <article class="prop-card">
+          <div class="num">Property 01</div>
+          <h3>3 Bed / 2 Bath &middot; 1,488 SF</h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1910</div>
+          <div class="rent">$1,800/mo</div>
+          <div class="rent-note">Tenant $900 / HAP $900 &middot; WCHA &middot; Lease through 6/30/27 &middot; tenant in place since July 2026</div>
+          <dl>
+            <dt>Parking</dt><dd>Driveway parking</dd>
+            <dt>Basement</dt><dd>Unfinished</dd>
+            <dt>Taxes</dt><dd>$1,058/yr</dd>
+            <dt>Insurance</dt><dd>$1,976/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Full interior and exterior renovation completed 2026, new roof 2026, HVAC 2 years old.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 02</div>
+          <h3>3 Bed / 1 Bath &middot; 1,381 SF</h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1953</div>
+          <div class="rent">$1,600/mo</div>
+          <div class="rent-note">Tenant $1,600 / HAP $0 &middot; Market &middot; Lease through 2/28/27 &middot; tenant in place since March 2026</div>
+          <dl>
+            <dt>Parking</dt><dd>1-car attached garage</dd>
+            <dt>Basement</dt><dd>Full unfinished</dd>
+            <dt>Taxes</dt><dd>$2,203/yr</dd>
+            <dt>Insurance</dt><dd>$1,914/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Full interior gut renovation completed 2025, roof 6 years, HVAC 2 years, water heater 2 years.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 03</div>
+          <h3>3 Bed / 1 Bath &middot; 1,154 SF</h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1934</div>
+          <div class="rent">$1,400/mo</div>
+          <div class="rent-note">Tenant $0 / HAP $1,400 &middot; RHA &middot; Month-to-month under active HAP contract &middot; tenant in place since November 2022, 3.5+ years</div>
+          <dl>
+            <dt>Parking</dt><dd>Driveway parking</dd>
+            <dt>Basement</dt><dd>Partially finished</dd>
+            <dt>Taxes</dt><dd>$1,002/yr</dd>
+            <dt>Insurance</dt><dd>$1,776/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Well-maintained original interior, new refrigerator, roof 4 years, HVAC 3 years.</p>
+            <p>Approx $200/mo potential mark-to-market upside.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 04</div>
+          <h3>3 Bed / 1 Bath &middot; 1,106 SF <span class="badge">Vacant / Rent-Ready</span></h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1900</div>
+          <div class="rent">$1,550/mo</div>
+          <div class="rent-note">Pro Forma</div>
+          <dl>
+            <dt>Parking</dt><dd>1-car detached garage</dd>
+            <dt>Basement</dt><dd>Unfinished</dd>
+            <dt>Taxes</dt><dd>$932/yr</dd>
+            <dt>Insurance</dt><dd>$1,756/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Full interior and exterior renovation completed 2026, new roof 2026, new HVAC 2026.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 05</div>
+          <h3>3 Bed / 1 Bath &middot; 960 SF</h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1959</div>
+          <div class="rent">$1,724/mo</div>
+          <div class="rent-note">Tenant $165 / HAP $1,559, plus approx $52/mo other income &middot; RHA &middot; Lease through 4/30/27 &middot; tenant in place since April 2025</div>
+          <dl>
+            <dt>Style</dt><dd>Ranch with attached 1-car garage</dd>
+            <dt>Taxes</dt><dd>$1,045/yr</dd>
+            <dt>Insurance</dt><dd>$1,549/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Interior refresh completed 2025, roof 4 years, HVAC 1 year, water heater 2 years.</p>
+            <p>Approx 90% HAP-backed.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 06</div>
+          <h3>3 Bed / 2 Bath &middot; 1,400 SF</h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1960</div>
+          <div class="rent">$1,650/mo</div>
+          <div class="rent-note">Tenant $1,650 / HAP $0 &middot; Market &middot; Lease through 6/30/27 &middot; tenant in place since July 2026</div>
+          <dl>
+            <dt>Parking</dt><dd>2-car attached garage</dd>
+            <dt>Basement</dt><dd>Unfinished</dd>
+            <dt>Taxes</dt><dd>$1,791/yr</dd>
+            <dt>Insurance</dt><dd>$2,025/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Full interior and exterior renovation completed 2026, new roof 2026, new HVAC 2026, water heater 4 years.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 07</div>
+          <h3>3 Bed / 1 Bath &middot; 1,121 SF <span class="badge">Vacant / Rent-Ready</span></h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1900</div>
+          <div class="rent">$1,600/mo</div>
+          <div class="rent-note">Pro Forma</div>
+          <dl>
+            <dt>Parking</dt><dd>Street parking</dd>
+            <dt>Basement</dt><dd>Unfinished</dd>
+            <dt>Taxes</dt><dd>$1,251/yr</dd>
+            <dt>Insurance</dt><dd>$1,646/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Full interior and partial exterior renovation completed 2026, roof 2 years, new HVAC 2026, water heater 4 years.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 08</div>
+          <h3>4 Bed / 1.5 Bath &middot; 1,462 SF</h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1909</div>
+          <div class="rent">$1,700/mo</div>
+          <div class="rent-note">Tenant $0 / HAP $1,700 &middot; RHA &middot; Lease through 7/31/26, 12-month renewal in process with potential rent increase &middot; tenant in place since August 2025</div>
+          <dl>
+            <dt>Parking</dt><dd>2-car detached garage</dd>
+            <dt>Basement</dt><dd>Unfinished</dd>
+            <dt>Taxes</dt><dd>$848/yr</dd>
+            <dt>Insurance</dt><dd>$1,976/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Full interior and exterior renovation completed 2025, roof 1 year, HVAC 1 year, water heater 1 year.</p>
+            <p>100% HAP.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 09</div>
+          <h3>4 Bed / 1 Bath &middot; 1,388 SF</h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div class="specs">Built 1920</div>
+          <div class="rent">$1,551/mo</div>
+          <div class="rent-note">Tenant $0 / HAP $1,551 &middot; RHA &middot; Lease 7/1/26 through 6/30/27 &middot; tenant in place since July 2026</div>
+          <dl>
+            <dt>Parking</dt><dd>2-car detached garage</dd>
+            <dt>Basement</dt><dd>Unfinished</dd>
+            <dt>Taxes</dt><dd>$964/yr</dd>
+            <dt>Insurance</dt><dd>$1,627/yr</dd>
+          </dl>
+          <div class="notes">
+            <p>Full interior and partial exterior renovation completed 2026, new roof 2026, new HVAC 2026.</p>
+            <p>100% HAP.</p>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="num">Property 10</div>
+          <h3>3 Bed / 1 Bath &middot; 828 SF</h3>
+          <div class="addr-redact">Address available upon request</div>
+          <div<script src="/rep-link.js" defer></script>
