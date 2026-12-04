@@ -126,4 +126,60 @@ var gotRev = collectDealPhotosFromDrive('deal9', LINK);
 check('photos keep the numeric name order when Drive returns them reversed', gotRev.files.length === 3 && gotRev.files[0].bytes.length === 100001 && gotRev.files[2].bytes.length === 100003, gotRev.files.map(function (f) { return f.bytes.length; }));
 DriveApp = driveWith(Array(30).fill(100000));
 
-results.join('\n') + '\n' + results.filter(function (x) { return x.indexOf('FAIL') === 0; }).length + ' failed of ' + results.length;
+// 10. sign-up and add-rep: the check and the write happen under one lock; errors shown to visitors are plain
+var LOCK = { held: false, acquired: 0, released: 0 };
+var LockService = { getScriptLock: function () { return { waitLock: function () { LOCK.held = true; LOCK.acquired++; }, releaseLock: function () { LOCK.held = false; LOCK.released++; } }; } };
+Utilities.getUuid = function () { return 'salt-uuid'; };
+var REPS_SHEET = 'Reps', REP_COLUMNS = ['Username'], PERSON_TYPES = ['Buyer', 'Wholesaler'], BUY_BOX_DEAL_TYPES = [], FINANCING_TYPES = [];
+function verifySignupCaptcha() { return true; }
+function getSheet() { return {}; }
+function hashPassword(p, s) { return 'hash:' + s; }
+function splitCommaList(v) { return String(v || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+function getSupportEmail() { return ''; }
+function buildBuyBoxTags() { return []; }
+function dealsMatchingArea() { return []; }
+function beehiivUpsertSubscriber() {}
+function adminGiveUnassignedRepsOpenPool() { return {}; }
+var MailApp = { sendEmail: function () {} };
+PropertiesService = { getScriptProperties: function () { return { getProperty: function () { return null; } }; } };
+var SHEET_ROWS = [], APPENDED = [], LOCK_HELD_AT = { read: [], write: [] }, READS = 0, RACE_AFTER = 0;
+function sheetToObjects() { READS++; LOCK_HELD_AT.read.push(LOCK.held); return (RACE_AFTER && READS > RACE_AFTER) ? SHEET_ROWS.concat([{ Username: 'new@x.com', Email: 'new@x.com' }]) : SHEET_ROWS.slice(); }
+function appendRowByHeaders(sheet, obj) { LOCK_HELD_AT.write.push(LOCK.held); APPENDED.push(obj); }
+function resetSignup() { LOCK = { held: false, acquired: 0, released: 0 }; SHEET_ROWS = []; APPENDED = []; LOCK_HELD_AT = { read: [], write: [] }; READS = 0; RACE_AFTER = 0; }
+var SIGNUP = { email: 'new@x.com', name: 'New Person', password: 'longenough1', personType: 'Buyer' };
+
+resetSignup();
+var su1 = publicSignup(SIGNUP);
+check('a normal sign-up creates one account, written while the lock is held', su1.ok === true && APPENDED.length === 1 && LOCK_HELD_AT.write[0] === true && LOCK.acquired === 1 && LOCK.released === 1, { su1: su1, lock: LOCK, w: LOCK_HELD_AT });
+check('the account row is the right one and is not an admin', APPENDED[0].Username === 'new@x.com' && APPENDED[0].IsAdmin === false, APPENDED[0]);
+check('the lock is released after the sign-up', LOCK.held === false);
+
+resetSignup(); RACE_AFTER = 1;                  // the quick check (1st read) sees nobody; by the time the lock is held, the same email is there
+var su2 = publicSignup(SIGNUP);
+check('two sign-ups with the same email arriving together: the second is refused, nothing is written', su2.ok === false && /already exists/.test(su2.error) && APPENDED.length === 0, { su2: su2, appended: APPENDED.length });
+check('the second check happened while the lock was held, and the lock was released', LOCK_HELD_AT.read[LOCK_HELD_AT.read.length - 1] === true && LOCK.held === false && LOCK.acquired === 1);
+
+resetSignup(); SHEET_ROWS = [{ Username: 'new@x.com', Email: 'new@x.com' }];
+var su3 = publicSignup(SIGNUP);
+check('an email that is already there is refused up front without taking the lock', su3.ok === false && LOCK.acquired === 0 && APPENDED.length === 0, { su3: su3, lock: LOCK });
+
+resetSignup();
+var ar1 = adminAddRep({ data: { username: 'Sam', name: 'Sam', password: 'pw123456' } });
+check('adding a rep checks and writes under one lock', ar1.ok === true && APPENDED.length === 1 && LOCK_HELD_AT.read[0] === true && LOCK_HELD_AT.write[0] === true && LOCK.acquired === 1 && LOCK.released === 1, { ar1: ar1, lock: LOCK, h: LOCK_HELD_AT });
+resetSignup(); SHEET_ROWS = [{ Username: 'sam' }];
+var ar2 = adminAddRep({ data: { username: 'SAM', name: 'Sam', password: 'pw123456' } });
+check('adding a rep with a taken username is refused, lock released', ar2.ok === false && /already in use/.test(ar2.error) && APPENDED.length === 0 && LOCK.held === false, { ar2: ar2 });
+
+var loggedErrors = [];
+var console = { error: function (m) { loggedErrors.push(m); } };
+function parseSessionToken(t) { if (t === 'admin') return { a: true }; if (t === 'rep') return { a: false }; if (t === 'boom') throw new Error('bad secret'); return null; }
+var boom = new Error('GitHub POST /git/blobs failed: HTTP 403 Resource not accessible');
+var PLAIN = /Something went wrong on our side/;
+check('a visitor with no login gets a plain message, not the internal text', PLAIN.test(clientErrorMessage(boom, { action: 'x' })) && clientErrorMessage(boom, { action: 'x' }).indexOf('GitHub') === -1);
+check('a signed-in non-admin gets the plain message too', PLAIN.test(clientErrorMessage(boom, { action: 'x', token: 'rep' })));
+check('an admin still sees the real error text', clientErrorMessage(boom, { action: 'x', token: 'admin' }).indexOf('GitHub POST') !== -1);
+check('a broken token check never hides the reply', PLAIN.test(clientErrorMessage(boom, { action: 'x', token: 'boom' })));
+check('the real error is always logged', loggedErrors.length === 5 && loggedErrors[0].indexOf('Action "x" failed') === 0, loggedErrors.length);
+check('no body at all still gives the plain message', PLAIN.test(clientErrorMessage(boom, undefined)));
+
+results;

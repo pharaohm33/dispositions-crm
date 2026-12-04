@@ -21,7 +21,13 @@ function extract(name) {                      // the source of one top-level fun
   }
   return code.slice(i + 1, k + 1);
 }
-var names = ['parseDriveLink', 'githubSettings', 'githubCommitFiles', 'githubPutFileLegacy', 'publishFilesToGithub', 'collectDealPhotosFromDrive', 'publishDealPhotosFromDrive', 'readImageSize', 'imageSizesFromPage', 'optimizePageImages', 'publishDealPageToGithub'];
-var src = 'var MAX_PUBLISHED_PHOTOS_PER_DEAL = 24;\n' + names.map(extract).join('\n') + '\n' + tests;
-var out = eval(src);
-out;
+var constants = (code.match(/^const (SESSION_HOURS|CAPTCHA_\w+) = .*;$/gm) || []).join('\n');   // the real values, so the tests follow the code
+function run(names, file, prefix) {
+  var src = (prefix || '') + names.map(extract).join('\n') + '\n' + read(root + '/tests/' + file);
+  return eval(src);
+}
+var publish = run(['parseDriveLink', 'githubSettings', 'githubCommitFiles', 'githubPutFileLegacy', 'publishFilesToGithub', 'collectDealPhotosFromDrive', 'publishDealPhotosFromDrive', 'readImageSize', 'imageSizesFromPage', 'optimizePageImages', 'publishDealPageToGithub', 'withLock', 'repEmailTaken', 'publicSignup', 'adminAddRep', 'clientErrorMessage'], 'publish_tests.js', 'var MAX_PUBLISHED_PHOTOS_PER_DEAL = 24;\n');
+var auth = run(['hmacHex', 'sha256Hex', 'hashPassword', 'makeSessionToken', 'parseSessionToken', 'refreshSessionToken', 'withSession', 'withAdminSession', 'login', 'splitCommaList', 'getSignupCaptcha', 'verifySignupCaptcha'], 'auth_tests.js', constants + '\n');
+var all = publish.concat(auth);
+var report = all.join('\n') + '\n' + all.filter(function (x) { return x.indexOf('FAIL') === 0; }).length + ' failed of ' + all.length;
+$.NSFileHandle.fileHandleWithStandardOutput.writeData($(report + '\n').dataUsingEncoding($.NSUTF8StringEncoding));

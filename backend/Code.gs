@@ -527,8 +527,21 @@ function doPost(e) {
         return jsonOut({ ok: false, error: 'Unknown action.' });
     }
   } catch (err) {
-    return jsonOut({ ok: false, error: String(err) });
+    return jsonOut({ ok: false, error: clientErrorMessage(err, body) });
   }
+}
+
+// What a caller is told when an action crashes. The real error is always
+// logged (Apps Script > Executions). Only a signed-in admin is shown the
+// real text (it names sheets, GitHub calls and so on, useful to them);
+// everyone else, including anyone not logged in, gets a plain message so
+// internals are never handed to a stranger.
+function clientErrorMessage(err, body) {
+  try { console.error('Action "' + (body && body.action) + '" failed: ' + String((err && err.stack) || err)); } catch (e) { /* logging must never hide the reply */ }
+  let session = null;
+  try { session = parseSessionToken(body && body.token); } catch (e) { session = null; }
+  if (session && session.a) return String(err);
+  return 'Something went wrong on our side. Please try again in a moment. If it keeps happening, contact support.';
 }
 
 function jsonOut(obj) {
@@ -538,6 +551,10 @@ function jsonOut(obj) {
 
 // ---------- Sheets helpers ----------
 
+// Sheets whose header row was already checked during this request. Each web request runs the script fresh, so this
+// never carries over between requests: a column added by hand between two requests is still picked up.
+const HEADERS_CHECKED = {};
+
 function getSheet(name, columns) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(name);
@@ -546,7 +563,11 @@ function getSheet(name, columns) {
     sheet.appendRow(columns);
     sheet.setFrozenRows(1);
   } else {
-    ensureHeaders(sheet, columns);
+    const key = name + '|' + columns.join(',');
+    if (!HEADERS_CHECKED[key]) {
+      ensureHeaders(sheet, columns);
+      HEADERS_CHECKED[key] = true;
+    }
   }
   return sheet;
 }
@@ -564,6 +585,14 @@ function getColumnIndex(sheet, headerName) {
   const lastCol = sheet.getLastColumn();
   const headers = lastCol > 0 ? sheet.getRange(1, 1, 1, lastCol).getValues()[0] : [];
   return headers.indexOf(headerName) + 1;
+}
+
+// Reads the header row once and returns a name -> column number function (0 when the name is missing, like
+// getColumnIndex). Use it when several columns of one sheet are written in a loop, so the header row is not re-read for every cell.
+function columnLookup(sheet) {
+  const lastCol = sheet.getLastColumn();
+  const headers = lastCol > 0 ? sheet.getRange(1, 1, 1, lastCol).getValues()[0] : [];
+  return function (headerName) { return headers.indexOf(headerName) + 1; };
 }
 
 function appendRowByHeaders(sheet, dataObj) {
@@ -801,6 +830,14 @@ function verifySignupCaptcha(body) {
   return Math.abs(submittedX - targetX) <= CAPTCHA_TOLERANCE;
 }
 
+// Is this email already a username or email of an account? Always a fresh read of the Reps sheet.
+function repEmailTaken(email) {
+  const e = String(email || '').trim().toLowerCase();
+  return sheetToObjects(getSheet(REPS_SHEET, REP_COLUMNS)).some(function (r) {
+    return String(r['Username'] || '').trim().toLowerCase() === e || String(r['Email'] || '').trim().toLowerCase() === e;
+  });
+}
+
 function publicSignup(body) {
   if (!verifySignupCaptcha(body)) return { ok: false, error: "Please line up the puzzle piece to confirm you're not a bot, then try again." };
   const email = String(body.email || '').trim().toLowerCase();
@@ -850,7 +887,11 @@ function publicSignup(body) {
   // visitor's IP, so the exact wording + page + browser are kept instead.
   const signupPhone = String(body.phone || '').trim();
   const smsConsent = (body.smsConsent === true || body.smsConsent === 'true') && signupPhone.replace(/\D/g, '').length >= 10;
-  appendRowByHeaders(sheet, {
+  // The check above is the quick, friendly path. The write is repeated under the lock with a fresh read: two sign-ups with the same
+  // email arriving together would both pass the check above and create two accounts.
+  const alreadyThere = withLock(function () {
+    if (repEmailTaken(email)) return true;
+    appendRowByHeaders(sheet, {
     'SmsConsent': smsConsent,
     'SmsConsentAt': smsConsent ? now : '',
     'SmsConsentPhone': smsConsent ? signupPhone : '',
@@ -872,7 +913,10 @@ function publicSignup(body) {
     'DealAreaCities': dealAreaCities.join(', '),
     'PaymentEntityName': isBuyerSignup ? '' : String(body.paymentEntityName || '').trim(),
     'PaymentDriveLink': isBuyerSignup ? '' : String(body.paymentDriveLink || '').trim()
+    });
+    return false;
   });
+  if (alreadyThere) return { ok: false, error: 'An account with that email already exists — log in instead, or use Forgot Password to reach support.' };
 
   // Opt-in (Team tab setting) -- when on, a fresh signup is immediately
   // swept into the same "open pool" the admin's manual "Give New Reps
@@ -1218,12 +1262,13 @@ function adminSnapshotContactInfoForAllDeals() {
   const sheet = getSheet(DEALS_SHEET, DEAL_COLUMNS);
   const deals = sheetToObjects(sheet);
   let updatedCount = 0;
+  const col = columnLookup(sheet);
   deals.forEach(function (d) {
     if (d['ContactPhone'] && d['ContactEmail'] && d['CompanyName']) return;
     const info = resolveDealContactInfo(d);
-    if (!d['ContactPhone']) sheet.getRange(d._row, getColumnIndex(sheet, 'ContactPhone')).setValue(info.phone);
-    if (!d['ContactEmail']) sheet.getRange(d._row, getColumnIndex(sheet, 'ContactEmail')).setValue(info.email);
-    if (!d['CompanyName']) sheet.getRange(d._row, getColumnIndex(sheet, 'CompanyName')).setValue(info.company);
+    if (!d['ContactPhone']) sheet.getRange(d._row, col('ContactPhone')).setValue(info.phone);
+    if (!d['ContactEmail']) sheet.getRange(d._row, col('ContactEmail')).setValue(info.email);
+    if (!d['CompanyName']) sheet.getRange(d._row, col('CompanyName')).setValue(info.company);
     updatedCount++;
   });
   return { ok: true, updatedCount: updatedCount };
@@ -1521,11 +1566,12 @@ function applyDealAssignMode(dealId, assetCategory, assignMode, now) {
 
   const category = normalizeText(assetCategory);
   if (category) {
+    const repCol = columnLookup(repsSheet);
     eligibleReps.forEach(function (r) {
       const existing = repCategoryList(r);
       if (existing.indexOf(category) === -1) {
         const updated = splitCommaList(r['CategoryAccess']).concat([assetCategory]).join(', ');
-        repsSheet.getRange(r._row, getColumnIndex(repsSheet, 'CategoryAccess')).setValue(updated);
+        repsSheet.getRange(r._row, repCol('CategoryAccess')).setValue(updated);
       }
     });
     return eligibleReps.length;
@@ -1646,9 +1692,10 @@ function adminUpdateDeal(body) {
   if (d.Price !== undefined && !d.Price) return { ok: false, error: 'Asking Price is required.' };
   if (d.FinancingType !== undefined && d.FinancingType && FINANCING_TYPES.indexOf(d.FinancingType) === -1) d.FinancingType = '';
   const editable = ['DealCode', 'Address', 'City', 'State', 'Zip', 'County', 'MatchCities', 'AssetType', 'AssetCategory', 'Price', 'ARV', 'RehabEstimate', 'AsIsValue', 'FinancingType', 'Description', 'GeneralDriveLink', 'SensitiveDriveLink', 'AdminPrivateNotes', 'SourceLink', 'CompanyName', 'ContactPhone', 'ContactEmail'];
+  const dealCol = columnLookup(sheet);
   editable.forEach(function (field) {
     if (d[field] === undefined) return;
-    const col = getColumnIndex(sheet, field);
+    const col = dealCol(field);
     const value = field === 'Description' ? scrubSource(d[field])
       : field === 'CompanyName' ? cleanContactField(d[field], 'name')
       : field === 'ContactPhone' ? cleanContactField(d[field], 'phone')
@@ -2477,9 +2524,10 @@ function repDeleteRepPage(body, session) {
   const rows = sheetToObjects(sheet).filter(function (r) {
     return r['DealID'] === dealId && String(r['Username'] || '').trim().toLowerCase() === session.u && repPageIsActive(r);
   });
+  const col = columnLookup(sheet);
   rows.forEach(function (r) {
-    sheet.getRange(r._row, getColumnIndex(sheet, 'Active')).setValue(false);
-    sheet.getRange(r._row, getColumnIndex(sheet, 'UpdatedAt')).setValue(new Date().toISOString());
+    sheet.getRange(r._row, col('Active')).setValue(false);
+    sheet.getRange(r._row, col('UpdatedAt')).setValue(new Date().toISOString());
   });
   return { ok: true, deleted: rows.length };
 }
@@ -3167,15 +3215,17 @@ function adminAddRep(body) {
   const username = String(d.username || '').trim().toLowerCase();
   if (!username || !d.name || !d.password) return { ok: false, error: 'Name, username, and password are required.' };
   const sheet = getSheet(REPS_SHEET, REP_COLUMNS);
-  const reps = sheetToObjects(sheet);
-  if (reps.some(function (r) { return String(r['Username'] || '').trim().toLowerCase() === username; })) {
-    return { ok: false, error: 'That username is already in use.' };
-  }
   const salt = Utilities.getUuid();
-  appendRowByHeaders(sheet, {
-    'Username': username, 'Name': d.name, 'Phone': d.phone || '', 'Email': d.email || '', 'PasswordHash': hashPassword(d.password, salt), 'Salt': salt,
-    'AllAccess': !!d.allAccess, 'IsAdmin': !!d.isAdmin, 'Active': true, 'CreatedAt': new Date().toISOString(), 'LastActive': ''
+  // Check and write under one lock, so two adds of the same username arriving together cannot both succeed.
+  const inUse = withLock(function () {
+    if (sheetToObjects(sheet).some(function (r) { return String(r['Username'] || '').trim().toLowerCase() === username; })) return true;
+    appendRowByHeaders(sheet, {
+      'Username': username, 'Name': d.name, 'Phone': d.phone || '', 'Email': d.email || '', 'PasswordHash': hashPassword(d.password, salt), 'Salt': salt,
+      'AllAccess': !!d.allAccess, 'IsAdmin': !!d.isAdmin, 'Active': true, 'CreatedAt': new Date().toISOString(), 'LastActive': ''
+    });
+    return false;
   });
+  if (inUse) return { ok: false, error: 'That username is already in use.' };
   if (d.email) beehiivUpsertSubscriber(d.email, d.name, ['rep']);
   return { ok: true };
 }
@@ -3188,9 +3238,10 @@ function adminSetRepAccess(body) {
   const match = reps.find(function (r) { return String(r['Username'] || '').trim().toLowerCase() === username; });
   if (!match) return { ok: false, error: 'Rep not found.' };
   const fieldColumns = { allAccess: 'AllAccess', isAdmin: 'IsAdmin', active: 'Active', bulkOverride: 'BulkAssignOverride' };
+  const col = columnLookup(sheet);
   Object.keys(fieldColumns).forEach(function (field) {
     if (body[field] === undefined) return;
-    sheet.getRange(match._row, getColumnIndex(sheet, fieldColumns[field])).setValue(!!body[field]);
+    sheet.getRange(match._row, col(fieldColumns[field])).setValue(!!body[field]);
   });
   return { ok: true };
 }
@@ -3980,35 +4031,38 @@ function adminMergeBuyerLeads(body) {
     const keepDealIds = {};
     allPitches.forEach(function (p) { if (p['BuyerLeadID'] === body.keepId) keepDealIds[p['DealID']] = true; });
 
+    const pitchCol = columnLookup(pitchesSheet);
     const pitchRowsToDelete = [];
     allPitches.forEach(function (p) {
       if (!mergeSet[p['BuyerLeadID']]) return;
       if (keepDealIds[p['DealID']]) {
         pitchRowsToDelete.push(p._row);
       } else {
-        pitchesSheet.getRange(p._row, getColumnIndex(pitchesSheet, 'BuyerLeadID')).setValue(body.keepId);
+        pitchesSheet.getRange(p._row, pitchCol('BuyerLeadID')).setValue(body.keepId);
         keepDealIds[p['DealID']] = true;
       }
     });
     pitchRowsToDelete.sort(function (a, b) { return b - a; }).forEach(function (row) { pitchesSheet.deleteRow(row); });
 
     const contactsSheet = getSheet(BUYER_LEAD_CONTACTS_SHEET, BUYER_LEAD_CONTACT_COLUMNS);
+    const contactCol = columnLookup(contactsSheet);
     sheetToObjects(contactsSheet).forEach(function (c) {
       if (mergeSet[c['BuyerLeadID']]) {
-        contactsSheet.getRange(c._row, getColumnIndex(contactsSheet, 'BuyerLeadID')).setValue(body.keepId);
+        contactsSheet.getRange(c._row, contactCol('BuyerLeadID')).setValue(body.keepId);
       }
     });
 
+    const leadsCol = columnLookup(leadsSheet);
     const fillableFields = ['Phone2', 'Phone2Type', 'Phone3', 'Phone3Type', 'Email', 'County', 'AssetCategories', 'LastKnownPurchasePrice', 'EstimatedPropertyValue', 'PortfolioValue', 'OwnershipLengthMonths', 'PropertyURL', 'PriceRangeMin', 'PriceRangeMax', 'DriveLink', 'GeneralNotes', 'UploadedBy', 'FirstResponsiveBy'];
     fillableFields.forEach(function (f) {
       if (keepLead[f]) return;
       const donor = mergeLeads.find(function (l) { return l[f]; });
-      if (donor) leadsSheet.getRange(keepLead._row, getColumnIndex(leadsSheet, f)).setValue(donor[f]);
+      if (donor) leadsSheet.getRange(keepLead._row, leadsCol(f)).setValue(donor[f]);
     });
 
     const anyDnc = mergeLeads.some(function (l) { return l['DoNotContact'] === true || l['DoNotContact'] === 'TRUE'; });
     if (anyDnc && !(keepLead['DoNotContact'] === true || keepLead['DoNotContact'] === 'TRUE')) {
-      leadsSheet.getRange(keepLead._row, getColumnIndex(leadsSheet, 'DoNotContact')).setValue(true);
+      leadsSheet.getRange(keepLead._row, leadsCol('DoNotContact')).setValue(true);
     }
 
     // Status tags -- OR'd across every merged lead, same "never lose real
@@ -4018,17 +4072,17 @@ function adminMergeBuyerLeads(body) {
     const allLeads = [keepLead].concat(mergeLeads);
     const anyTrue = function (field) { return allLeads.some(function (l) { return l[field] === true || l[field] === 'TRUE'; }); };
     if (anyTrue('IsVip') && keepLead['IsVip'] !== true && keepLead['IsVip'] !== 'TRUE') {
-      leadsSheet.getRange(keepLead._row, getColumnIndex(leadsSheet, 'IsVip')).setValue(true);
+      leadsSheet.getRange(keepLead._row, leadsCol('IsVip')).setValue(true);
     }
     if (anyTrue('IsResponsive') && keepLead['IsResponsive'] !== true && keepLead['IsResponsive'] !== 'TRUE') {
-      leadsSheet.getRange(keepLead._row, getColumnIndex(leadsSheet, 'IsResponsive')).setValue(true);
+      leadsSheet.getRange(keepLead._row, leadsCol('IsResponsive')).setValue(true);
     }
     if (anyTrue('IsUnresponsive') && keepLead['IsUnresponsive'] !== true && keepLead['IsUnresponsive'] !== 'TRUE') {
-      leadsSheet.getRange(keepLead._row, getColumnIndex(leadsSheet, 'IsUnresponsive')).setValue(true);
+      leadsSheet.getRange(keepLead._row, leadsCol('IsUnresponsive')).setValue(true);
     }
     if (anyTrue('HasClosedDeal') && keepLead['HasClosedDeal'] !== true && keepLead['HasClosedDeal'] !== 'TRUE') {
-      leadsSheet.getRange(keepLead._row, getColumnIndex(leadsSheet, 'HasClosedDeal')).setValue(true);
-      leadsSheet.getRange(keepLead._row, getColumnIndex(leadsSheet, 'IsVip')).setValue(true);
+      leadsSheet.getRange(keepLead._row, leadsCol('HasClosedDeal')).setValue(true);
+      leadsSheet.getRange(keepLead._row, leadsCol('IsVip')).setValue(true);
     }
 
     // Multi-value tag fields -- union every merged lead's list into the
@@ -4040,7 +4094,7 @@ function adminMergeBuyerLeads(body) {
       allLeads.forEach(function (l) {
         splitCommaList(l[field]).forEach(function (v) { if (values.indexOf(v) === -1) values.push(v); });
       });
-      leadsSheet.getRange(keepLead._row, getColumnIndex(leadsSheet, field)).setValue(values.join(', '));
+      leadsSheet.getRange(keepLead._row, leadsCol(field)).setValue(values.join(', '));
     };
     unionField('AssignedReps');
     unionField('DealTypes');
@@ -4133,12 +4187,13 @@ function importBuyerLeads(body, session) {
     const byId = {};
     sheetToObjects(sheet).forEach(function (l) { byId[l['BuyerLeadID']] = l; });
     let mergedCount = 0;
+    const leadCol = columnLookup(sheet);
     body.confirmMerges.forEach(function (m) {
       const lead = byId[m.buyerLeadId];
       if (!lead || !m.fields) return;
       Object.keys(m.fields).forEach(function (field) {
         if (BUYER_LEAD_ENRICHABLE_FIELDS.indexOf(field) === -1) return; // guard against writing an arbitrary column
-        sheet.getRange(lead._row, getColumnIndex(sheet, field)).setValue(m.fields[field] || '');
+        sheet.getRange(lead._row, leadCol(field)).setValue(m.fields[field] || '');
       });
       mergedCount++;
     });
@@ -4531,9 +4586,10 @@ function updateBuyerLeadProfile(body, session) {
   const match = sheetToObjects(sheet).find(function (l) { return l['BuyerLeadID'] === body.buyerLeadId; });
   if (!match) return { ok: false, error: 'Lead not found.' };
   if (!canEditBuyerLead(session, match)) return { ok: false, error: 'You need an active pitch on this buyer (or to have uploaded them yourself) to edit their info.' };
+  const col = columnLookup(sheet);
   Object.keys(BUYER_LEAD_PROFILE_FIELDS).forEach(function (key) {
     if (ADMIN_ONLY_PROFILE_FIELDS.indexOf(key) !== -1 && !session.a) return;
-    if (body[key] !== undefined) sheet.getRange(match._row, getColumnIndex(sheet, BUYER_LEAD_PROFILE_FIELDS[key])).setValue(body[key] || '');
+    if (body[key] !== undefined) sheet.getRange(match._row, col(BUYER_LEAD_PROFILE_FIELDS[key])).setValue(body[key] || '');
   });
   return { ok: true };
 }

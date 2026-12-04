@@ -92,7 +92,8 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 | `tools/live_check.py` | Live rules against the real deals: active count, duplicates, placeholder addresses, links in contact fields, every active public page loads and looks live. Needs the admin password in the environment. | After every sync |
 | `tools/optimize_pages.py` | Rewrites deal pages so photos load fast (same rules the backend applies on publish); `--check` only reports. | When pages show up unoptimized |
 | `tools/build_docs.py` | Builds `docs/SendMyBuyer_Rule_Book.pdf` from this file and `rules/site_rules.json`. | When a rule changes |
-| `tests/publish_tests.js` | Publishing functions against fake GitHub, Drive and Apps Script services (macOS `osascript` only). | When publishing code changes |
+| `tests/publish_tests.js` | Publishing, sign-up and add-rep locking, and the plain public error message, against fake GitHub, Drive and Apps Script services. | When that code changes |
+| `tests/auth_tests.js` | Login, session tokens (tamper, expiry, admin-only) and the sign-up puzzle, against fake Sheets and crypto. Both test files run with `osascript -l JavaScript tests/publish_driver.jxa` (macOS only); the run ends with `0 failed`. | When login, tokens or the puzzle change |
 
 ## 9. Known gotchas
 
