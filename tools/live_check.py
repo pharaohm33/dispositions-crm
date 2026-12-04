@@ -15,7 +15,6 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CLOSED = ("dead", "sold")
@@ -66,7 +65,7 @@ def fetch(url):
     for attempt in range(3):                   # a dropped connection is retried before it counts as a failure
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (rules check)"})
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 return r.status, r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             return e.code, ""
@@ -145,8 +144,7 @@ def main():
             if "/photos/" not in html:
                 return "%s page has no photos" % code(d)
             return None
-        with ThreadPoolExecutor(6) as ex:
-            bad = [x for x in ex.map(check, active) if x]
+        bad = [x for x in map(check, active) if x]      # one at a time: threaded fetches dropped connections on macOS Python
         fail("STATUS-3", "; ".join(bad[:10])) if bad else ok("STATUS-3", "all %d active pages load and look live" % len(active))
 
     for rid, msg in passes:
