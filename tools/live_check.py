@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -35,9 +36,15 @@ def call(url, action, token=None, **payload):
     body = dict(payload, action=action)
     if token:
         body["token"] = token
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "text/plain;charset=utf-8"})
-    with urllib.request.urlopen(req, timeout=120) as r:      # Apps Script answers POST with a redirect; urllib follows it
-        return json.loads(r.read().decode("utf-8", "replace"))
+    last = None
+    for attempt in range(3):                   # Apps Script is sometimes slow or drops a long answer: try again
+        try:
+            req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "text/plain;charset=utf-8"})
+            with urllib.request.urlopen(req, timeout=120) as r:      # Apps Script answers POST with a redirect; urllib follows it
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except Exception as e:
+            last = e
+    sys.exit("The backend did not answer %s after 3 tries: %s" % (action, type(last).__name__))
 
 
 def deal_key(link):
@@ -55,12 +62,17 @@ def ok(rid, msg):
 
 
 def fetch(url):
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (rules check)"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status, r.read().decode("utf-8", "replace")
-    except Exception as e:  # HTTPError has .code
-        return getattr(e, "code", 0), ""
+    err = 0
+    for attempt in range(3):                   # a dropped connection is retried before it counts as a failure
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (rules check)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.status, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            return e.code, ""
+        except Exception as e:
+            err = type(e).__name__
+    return err, ""
 
 
 def main():
@@ -125,7 +137,7 @@ def main():
                 return "%s has no public page" % code(d)
             status, html = fetch(link)
             if status != 200:
-                return "%s page returned %s" % (code(d), status)
+                return "%s page request failed: %s" % (code(d), status)
             if re.search(r"no longer available", html, re.I):
                 return "%s page says no longer available" % code(d)
             if SOURCE_NAME.search(html):

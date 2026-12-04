@@ -14,8 +14,8 @@
       "id": "LEAK-2",
       "group": "Source privacy",
       "check": "offline",
-      "title": "Public pages carry no source links and no stray Drive/Docs links",
-      "why": "Deal pages show our photos and our contact details only. No link to the source listing or source company profile. The only Google link allowed is the \"More photos\" button to our own pictures folder.",
+      "title": "Public pages carry no source links and no private Drive/Docs links",
+      "why": "Deal pages show our photos and our contact details only. No link to the source listing or source company profile, and no private Drive files or Google Docs. The only Google link allowed is the button to our own pictures folder (drive.google.com/drive/folders/...).",
       "where": "deals/*.html"
     },
     {

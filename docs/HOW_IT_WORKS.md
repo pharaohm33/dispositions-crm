@@ -32,7 +32,7 @@ A deal is one row in the Deals sheet. The fields that matter to the rules:
 ### Statuses
 
 - **Active**: shown and workable. Active deals must equal the source company's live listings (STATUS-1).
-- **Dead**: the listing was pulled or is no longer for sale. The page is replaced with a "no longer available" placeholder. Nothing is ever deleted; a deal that comes back is set Active again with the status tool.
+- **Dead**: the listing was pulled or is no longer for sale. The page is replaced with a "no longer available" placeholder. Nothing is ever deleted. A deal that comes back live on the source is set Active again automatically by the sync (it never makes a second active copy), or by hand with the status tool.
 - **Sold**: closed. Same placeholder page. Closed deals are never price-synced (STATUS-2).
 
 ## 4. Intake from the source marketplace (the browser agent)
@@ -69,7 +69,7 @@ Rules the agent follows:
 4. Run syncs and anything that writes to the live site only when the owner asks (PROC-3). `./run.sh off` is the master stop switch.
 5. When `backend/Code.gs` changes, tell the owner it needs an Apps Script redeploy (PROC-4).
 6. When a rule changes, update `rules/site_rules.json`, this file and the code or check together, then rebuild the PDF with `python3 tools/build_docs.py` (PROC-5).
-7. After a sync, run `python3 tools/live_check.py --expect-active N` (N = live listings on the source profile).
+7. After a sync, run `python3 tools/live_check.py --expect-active N` (N = live listings on the source profile). The first live check after a re-listing found two live deals still marked Dead and descriptions that still named the source: both are the kind of drift this check exists to catch.
 
 ## 8. The harness
 

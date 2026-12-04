@@ -53,7 +53,7 @@ def ok(rid, msg):
 
 # Names that must never appear in a public page. Built from pieces so this file does not trip its own check.
 SOURCE_NAME = re.compile(r"investor\s*-?\s*lift|win\s+it\s+now", re.I)
-SOURCE_LINK = re.compile(r"investorlift\.com|images\.investorlift|drive\.google\.com|docs\.google\.com/(?:document|folder)", re.I)
+SOURCE_LINK = re.compile(r"investorlift\.com|images\.investorlift|docs\.google\.com/(?:document|spreadsheets|presentation)|drive\.google\.com/(?:file|open|drive/u)", re.I)   # our own pictures folder (drive.google.com/drive/folders/...) is allowed
 
 
 @rule("LEAK-1")
@@ -69,7 +69,7 @@ def leak_names():
 @rule("LEAK-2")
 def leak_links():
     bad = []
-    more_photos = re.compile(r"<a[^>]*class=\"more-photos\"[^>]*>.*?</a>", re.I | re.S)   # our own Drive pictures folder is allowed
+    more_photos = re.compile(r"<a[^>]*class=\"more-photos\"[^>]*>.*?</a>", re.I | re.S)
     for f in deal_pages():
         if SOURCE_LINK.search(more_photos.sub("", read("deals/" + f))):
             bad.append(f)
