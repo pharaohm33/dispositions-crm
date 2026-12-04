@@ -361,6 +361,18 @@
   .pub-card.has-photo ul { margin: 10px 22px 0; padding-left: 18px; }
   .pub-card.has-photo > :last-child { margin-bottom: 24px; }
 
+  /* join the dispositions team */
+  #pub-team { background: linear-gradient(135deg, #1b1a17 0%, #1f3a2d 100%); color: #fff; padding: 64px 0; }
+  #pub-team .pub-eyebrow { color: #7fd1a8; }
+  #pub-team h2 { color: #fff; }
+  #pub-team .pub-step h3 { color: var(--text); }
+  #pub-team .pub-step p { color: var(--text-muted, #5b574f); }
+  #pub-team .pub-lead { color: rgba(255,255,255,0.82); }
+  .pub-steps.three { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .pub-steps.three { grid-template-columns: 1fr; } #pub-team { padding: 44px 0; } }
+  .pub-rules { margin-top: 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-left: 4px solid #7fd1a8; border-radius: 12px; padding: 16px 20px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.92); }
+  .pub-rules strong { color: #fff; }
+
   /* steps */
   .pub-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
   @media (max-width: 900px) { .pub-steps { grid-template-columns: repeat(2, 1fr); } }
@@ -404,6 +416,7 @@
     <a href="#pub-hero">Home</a>
     <a href="#pub-services">Services</a>
     <a href="#pub-how">How it works</a>
+    <a href="#pub-team">Join the team</a>
     <a href="#pub-about">About</a>
     <a href="#pub-contact">Contact</a>
     <a href="#login-view" data-pub-action="login">Log in</a>
@@ -609,9 +622,24 @@
         <div class="pub-card has-photo">
           <img class="pub-photo" src="img/wholesalers-1200.jpg" srcset="img/wholesalers-1200.jpg 1200w, img/wholesalers-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="Aerial view of a tree-lined suburban neighborhood of single-family homes at golden hour">
           <h3>Wholesalers and realtors</h3>
-          <p>Our disposition team helps sell your contracts and listings to our network of buyers. Have a property under contract? <a href="https://sendmyseller.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Submit it through SendMySeller</a>.</p>
+          <p>Our dispositions team helps sell contracts and listings to our network of buyers, and you can <a href="#pub-team" style="color:var(--accent);font-weight:600;">join the team</a> to help us sell deals. Have a property under contract? <a href="https://sendmyseller.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Submit it through SendMySeller</a>.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="pub-team" aria-labelledby="pub-team-title">
+    <div class="pub-inner">
+      <p class="pub-eyebrow">Join the team</p>
+      <h2 id="pub-team-title">Help us sell deals. Join our dispositions team.</h2>
+      <p class="pub-lead">We're always looking for wholesalers, realtors and deal makers to help us get our deals in front of the right buyers. Create an account to get started.</p>
+      <div class="pub-steps three">
+        <div class="pub-step"><h3>Create your account</h3><p>Sign up and choose Wholesaler, Realtor or Other as your account type.</p></div>
+        <div class="pub-step"><h3>Get onboarded</h3><p>You'll be walked through what you can and cannot do as a member of our dispositions team.</p></div>
+        <div class="pub-step"><h3>Help sell deals</h3><p>Once you're set up, you can start helping us sell deals to our network of buyers.</p></div>
+      </div>
+      <div class="pub-rules" id="pub-team-rules"><strong>Team rules.</strong> All dispositions team members must follow all of the rules within our site. Anyone who breaks them may be removed from the team. We may also close new dispositions team signups at any time.</div>
+      <p style="margin:28px 0 0;"><a class="pub-btn primary" href="#login-view" data-pub-action="signup">Create an account to join the team</a></p>
     </div>
   </section>
 
@@ -667,6 +695,7 @@
         <a href="#pub-hero">Home</a>
         <a href="#pub-services">Services</a>
         <a href="#pub-how">How it works</a>
+        <a href="#pub-team">Join the team</a>
         <a href="#pub-contact">Contact</a>
         <a href="https://sendmyseller.com" target="_blank" rel="noopener">Submit a deal</a>
       </div>
