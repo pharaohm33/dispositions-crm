@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "about": "Single source of truth for the SendMyBuyer rules. tools/rules_check.py enforces every rule marked check=offline on each push (GitHub Actions); tools/live_check.py enforces check=live against the real deals; check=process rules are for people and AI sessions and are listed in CLAUDE.md. Change a rule here, in docs/HOW_IT_WORKS.md and in the code in the same commit.",
+  "rules": [
+    {
+      "id": "LEAK-1",
+      "group": "Source privacy",
+      "check": "offline",
+      "title": "No public file names the source marketplace",
+      "why": "Buyers must not be able to go around us to the original poster. Public pages, the site shell, privacy and terms never mention the source marketplace by name or link to it.",
+      "where": "deals/*.html, index.html, privacy/, terms/ (the admin help text inside app.js sits behind the login and is exempt)"
+    },
+    {
+      "id": "LEAK-2",
+      "group": "Source privacy",
+      "check": "offline",
+      "title": "Public pages carry no source links and no stray Drive/Docs links",
+      "why": "Deal pages show our photos and our contact details only. No link to the source listing or source company profile. The only Google link allowed is the \"More photos\" button to our own pictures folder.",
+      "where": "deals/*.html"
+    },
+    {
+      "id": "LEAK-3",
+      "group": "Source privacy",
+      "check": "offline",
+      "title": "Backend scrubs source text before saving",
+      "why": "scrubSource() removes links and source-marketplace sentences from descriptions; cleanContactField() (through resolveDealContactInfo on create, and directly on edit) empties company, phone and email values that are links or the wrong shape.",
+      "where": "backend/Code.gs"
+    },
+    {
+      "id": "LEAK-4",
+      "group": "Source privacy",
+      "check": "live",
+      "title": "Company, phone, email, description fields hold no links",
+      "why": "These fields are shown to buyers. A link or the source marketplace name in any of them is a leak.",
+      "where": "Deals sheet"
+    },
+    {
+      "id": "INTAKE-1",
+      "group": "Intake",
+      "check": "live",
+      "title": "One active deal per source listing",
+      "why": "No duplicates. Slow saves in the past produced duplicate deals; the agent now waits for the save and keeps a save marker, and this check catches anything that still slips through.",
+      "where": "Deals sheet (SourceLink)"
+    },
+    {
+      "id": "INTAKE-2",
+      "group": "Intake",
+      "check": "process",
+      "title": "Only the chosen company profile is imported",
+      "why": "Deals come only from the company profile selected in the agent (default: the owner's own company). A different company is imported only when the owner names that profile. The agent checks each deal's seller before saving.",
+      "where": "browser-agent il_list_deals / il_read_deal (seller_check)"
+    },
+    {
+      "id": "INTAKE-3",
+      "group": "Intake",
+      "check": "live",
+      "title": "No placeholder addresses left on active deals",
+      "why": "When the source holds an address back, the deal is saved with a 'not disclosed' placeholder and the refresh step fills the real address after approval. An active deal still showing the placeholder means the refresh was missed.",
+      "where": "Deals sheet (Address)"
+    },
+    {
+      "id": "INTAKE-4",
+      "group": "Intake",
+      "check": "process",
+      "title": "New deals start unassigned",
+      "why": "A new deal gets no rep assignment unless the owner chooses one (assign mode: unassigned).",
+      "where": "browser-agent il_to_smb_batch"
+    },
+    {
+      "id": "PHOTO-1",
+      "group": "Photos",
+      "check": "offline",
+      "title": "Photos are numbered from 1 in source order, no duplicates, at most 24",
+      "why": "Files are deals/<DealID>/photos/<N>.<ext>. The number is the position on the source listing, so sorted numerically (10 after 9, not after 1). A gap in the numbers (a photo that failed to copy) is reported as a warning.",
+      "where": "deals/*/photos/"
+    },
+    {
+      "id": "PHOTO-2",
+      "group": "Photos",
+      "check": "offline",
+      "title": "Every photo a page uses exists, and every deal page has photos",
+      "why": "A page that points at a missing file shows a broken picture. A page with no photo folder is incomplete.",
+      "where": "deals/*.html"
+    },
+    {
+      "id": "PHOTO-3",
+      "group": "Photos",
+      "check": "offline",
+      "title": "Photo sort is numeric in the backend",
+      "why": "Drive returns files newest-first; the backend must sort by the number in the file name or galleries come out reversed.",
+      "where": "backend/Code.gs collectDealPhotosFromDrive"
+    },
+    {
+      "id": "STATUS-1",
+      "group": "Status",
+      "check": "live",
+      "title": "Active deals match the source company's live listings",
+      "why": "The count of Active deals equals the number of live listings on the company profile. A deal pulled from the source is marked Dead; a deal that is live again is set Active. Nothing is ever deleted.",
+      "where": "Deals sheet (Status) vs source profile"
+    },
+    {
+      "id": "STATUS-2",
+      "group": "Status",
+      "check": "offline",
+      "title": "Closed deals are never price-synced",
+      "why": "Dead and Sold deals are skipped by the pricing sync so a stale page is not rewritten as if it were live.",
+      "where": "backend/Code.gs adminSyncDealPricing"
+    },
+    {
+      "id": "STATUS-3",
+      "group": "Status",
+      "check": "live",
+      "title": "Every active deal's public page loads and looks live",
+      "why": "Each active deal has a PublicPageUrl that returns 200, has at least one photo, and does not say 'No Longer Available'.",
+      "where": "deals/<DealID>.html on sendmybuyer.com"
+    },
+    {
+      "id": "PAGE-1",
+      "group": "Pages",
+      "check": "offline",
+      "title": "Pages work on phones",
+      "why": "Every public page sets the viewport meta tag; the main site header is sticky and does not wrap its buttons.",
+      "where": "index.html, deals/*.html"
+    },
+    {
+      "id": "PAGE-2",
+      "group": "Pages",
+      "check": "offline",
+      "title": "Footer names the owner",
+      "why": "The site states that it is owned and operated by Suede Buffalo LLC.",
+      "where": "index.html"
+    },
+    {
+      "id": "PAGE-3",
+      "group": "Pages",
+      "check": "offline",
+      "title": "Page generation falls back to the cheaper model",
+      "why": "Deal pages are written by Claude first and DeepSeek when Claude is out of credit, so publishing never stops.",
+      "where": "backend/Code.gs generatePageModelHtml"
+    },
+    {
+      "id": "SEC-1",
+      "group": "Security",
+      "check": "offline",
+      "title": "No secrets in the repository",
+      "why": "The repo is public. No GitHub tokens, API keys, private keys or passwords in any file. Secrets live in Apps Script properties and the agent's local vault only.",
+      "where": "entire repo"
+    },
+    {
+      "id": "SEC-2",
+      "group": "Security",
+      "check": "offline",
+      "title": "Admin password is never printed or stored in logs",
+      "why": "The agent masks secrets in its step log. This repo must not contain the admin password or a login that includes it.",
+      "where": "entire repo"
+    },
+    {
+      "id": "SEC-3",
+      "group": "Security",
+      "check": "offline",
+      "title": "Code parses",
+      "why": "app.js and backend/Code.gs must be valid JavaScript; a syntax error takes the whole site or backend down.",
+      "where": "app.js, backend/Code.gs"
+    },
+    {
+      "id": "SEC-4",
+      "group": "Security",
+      "check": "offline",
+      "title": "Self-signup can never create an admin",
+      "why": "publicSignup must not set the admin flag; admins are created by the owner only.",
+      "where": "backend/Code.gs publicSignup"
+    },
+    {
+      "id": "PROC-1",
+      "group": "Process",
+      "check": "process",
+      "title": "Read the rule book first, run the harness before committing",
+      "why": "Long AI sessions drift. Every session starts by reading CLAUDE.md and docs/HOW_IT_WORKS.md and runs python3 tools/rules_check.py before any commit.",
+      "where": "CLAUDE.md"
+    },
+    {
+      "id": "PROC-2",
+      "group": "Process",
+      "check": "process",
+      "title": "Commit and push only when the owner asks, and only after checks pass",
+      "why": "Pushing publishes the site (GitHub Pages). Tests and the harness must pass first; say plainly if anything failed or was skipped.",
+      "where": "all sessions"
+    },
+    {
+      "id": "PROC-3",
+      "group": "Process",
+      "check": "process",
+      "title": "Syncs and live runs happen only on the owner's request",
+      "why": "The agent writes to the live site. It runs the sync only when asked, never to 'be helpful', and a master switch (./run.sh off) stops it.",
+      "where": "browser-agent"
+    },
+    {
+      "id": "PROC-4",
+      "group": "Process",
+      "check": "process",
+      "title": "Backend changes need a manual Apps Script redeploy",
+      "why": "Editing backend/Code.gs in GitHub changes nothing live until the owner redeploys the web app. Say so every time Code.gs changes.",
+      "where": "backend/Code.gs"
+    },
+    {
+      "id": "PROC-5",
+      "group": "Process",
+      "check": "process",
+      "title": "Rule changes update three places together",
+      "why": "rules/site_rules.json, docs/HOW_IT_WORKS.md and the code/check that enforces it, in one commit; rebuild the PDF with python3 tools/build_docs.py.",
+      "where": "this repo"
+    }
+  ]
+}
