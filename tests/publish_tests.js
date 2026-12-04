@@ -35,8 +35,9 @@ var UrlFetchApp = {
   }
 };
 function bytes(n) { var a = []; a.length = n; return a; }
-function driveWith(sizes) {
-  var files = sizes.map(function (sz, i) { return { getMimeType: function () { return 'image/jpeg'; }, getBlob: function () { return { getBytes: function () { return bytes(sz); }, getContentType: function () { return 'image/jpeg'; } }; } }; });
+function driveWith(sizes, reversed) {
+  var files = sizes.map(function (sz, i) { return { getName: function () { return String(i + 1).padStart(3, '0') + '.jpg'; }, getMimeType: function () { return 'image/jpeg'; }, getBlob: function () { return { getBytes: function () { return bytes(sz); }, getContentType: function () { return 'image/jpeg'; } }; } }; });
+  if (reversed) files.reverse();                  // Drive often hands files back newest first
   return { getFolderById: function () { var i = 0; return { getFiles: function () { return { hasNext: function () { return i < files.length; }, next: function () { return files[i++]; } }; } }; } };
 }
 var DriveApp = driveWith(Array(30).fill(100000));
@@ -89,5 +90,40 @@ check('a picture over ~900 KB is skipped, the others keep their numbers', r6.pat
 resetGithub();
 var r7 = publishDealPhotosFromDrive('deal8', 'not a drive link');
 check('a non-Drive link publishes nothing', r7.paths.length === 0 && G.calls.length === 0, r7);
+
+// 8. fast image loading: lazy photos, first photo high priority, sizes, idempotent
+var PAGE = '<html><head><title>x</title></head><body><img src="/logo.png" alt="logo"><img src="/deals/d1/photos/1.webp" alt="a" loading="lazy" width="5" height="5"><img src="/deals/d1/photos/2.jpg" alt="b"><img src="/deals/d1/photos/3.jpg" alt="c" /></body></html>';
+var SZ = { 'deals/d1/photos/1.webp': { w: 450, h: 600 }, 'deals/d1/photos/2.jpg': { w: 900, h: 600 } };
+var O = optimizePageImages(PAGE, SZ);
+check('first photo loads at once with high priority', /<img src="\/deals\/d1\/photos\/1\.webp"[^>]*fetchpriority="high"/.test(O) && !/photos\/1\.webp"[^>]*loading=/.test(O), O);
+check('every other photo is lazy and async', /photos\/2\.jpg"[^>]*loading="lazy"[^>]*decoding="async"|photos\/2\.jpg"[^>]*decoding="async"[^>]*loading="lazy"/.test(O) && /photos\/3\.jpg"[^>]*loading="lazy"/.test(O), O);
+check('width and height are written, old ones replaced', /photos\/1\.webp"[^>]*width="450" height="600"/.test(O) && !/width="5"/.test(O) && /photos\/2\.jpg"[^>]*width="900" height="600"/.test(O), O);
+check('a photo with no known size just has no size', !/photos\/3\.jpg"[^>]*width=/.test(O), O);
+check('a non-photo image is left alone', O.indexOf('<img src="/logo.png" alt="logo">') !== -1, O);
+check('the height:auto rule is added once', (O.match(/data-img-fix/g) || []).length === 1 && O.indexOf('</style></head>') !== -1, O);
+check('running it twice changes nothing', optimizePageImages(O, SZ) === O, optimizePageImages(O, SZ));
+check('sizes can be read back from a published page', JSON.stringify(imageSizesFromPage(O)) === JSON.stringify(SZ), imageSizesFromPage(O));
+check('a page with no photos is untouched', optimizePageImages('<html><head></head><body>hi</body></html>', {}) === '<html><head></head><body>hi</body></html>');
+function sizeIs(r, w, h) { return !!r && r.w === w && r.h === h; }
+function signed(a) { return a.map(function (v) { return v > 127 ? v - 256 : v; }); }
+var png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52, 0, 0, 1, 0xC2, 0, 0, 2, 0x58, 8, 6];
+check('PNG size', sizeIs(readImageSize(signed(png)), 450, 600), readImageSize(signed(png)));
+var jpg = [0xFF, 0xD8, 0xFF, 0xE0, 0, 4, 0, 0, 0xFF, 0xC0, 0, 17, 8, 2, 0x58, 1, 0xC2, 3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1];
+check('JPEG size (skips other segments)', sizeIs(readImageSize(signed(jpg)), 450, 600), readImageSize(signed(jpg)));
+var webpLossy = [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x20, 0, 0, 0, 0, 0, 0, 0, 0x9D, 0x01, 0x2A, 0xC2, 0x01, 0x58, 0x02, 0, 0];
+check('WebP (lossy) size', sizeIs(readImageSize(signed(webpLossy)), 450, 600), readImageSize(signed(webpLossy)));
+var wbits = (449 | (599 << 14)) >>> 0;
+var webpLossless = [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x4C, 0, 0, 0, 0, 0x2F, wbits & 255, (wbits >>> 8) & 255, (wbits >>> 16) & 255, (wbits >>> 24) & 255, 0, 0, 0, 0, 0, 0, 0];
+check('WebP (lossless) size', sizeIs(readImageSize(signed(webpLossless)), 450, 600), readImageSize(signed(webpLossless)));
+var webpExt = [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x58, 0, 0, 0, 0, 0, 0, 0, 0, 0xC1, 0x01, 0, 0x57, 0x02, 0, 0, 0];
+check('WebP (extended) size', sizeIs(readImageSize(signed(webpExt)), 450, 600), readImageSize(signed(webpExt)));
+check('garbage and empty data give no size, never an error', readImageSize(bytes(10)) === null && readImageSize([]) === null && readImageSize(null) === null);
+
+
+// 9. photos are numbered by their file name even when Drive returns them reversed
+DriveApp = driveWith([100001, 100002, 100003], true);
+var gotRev = collectDealPhotosFromDrive('deal9', LINK);
+check('photos keep the numeric name order when Drive returns them reversed', gotRev.files.length === 3 && gotRev.files[0].bytes.length === 100001 && gotRev.files[2].bytes.length === 100003, gotRev.files.map(function (f) { return f.bytes.length; }));
+DriveApp = driveWith(Array(30).fill(100000));
 
 results.join('\n') + '\n' + results.filter(function (x) { return x.indexOf('FAIL') === 0; }).length + ' failed of ' + results.length;

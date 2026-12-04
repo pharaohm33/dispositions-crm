@@ -2620,6 +2620,76 @@ function requestAddressButtonHtml(dealId) {
 // path for a given dealId, so a link shared once stays correct forever --
 // this is the "old links show new updates automatically" behavior, not a
 // separate feature.
+// ---------- Image loading speed ----------
+// Every public deal page is published through publishDealPageToGithub, so
+// this is the ONE place that makes photos load fast: the first photo loads
+// at once (high priority), every other photo loads lazily as it scrolls near
+// the screen (a page can have 24), all decode off the main thread, and each
+// photo carries its width/height so the page does not jump around while they
+// arrive. Idempotent: running it again on its own output changes nothing.
+
+// Width/height of a JPEG, PNG or WebP from its first bytes, or null. Bytes
+// from Apps Script are signed, so every read is masked with & 255.
+function readImageSize(bytes) {
+  try {
+    const n = bytes.length;
+    const b = function (i) { return bytes[i] & 255; };
+    if (n > 24 && b(0) === 0x89 && b(1) === 0x50 && b(2) === 0x4E && b(3) === 0x47) {       // PNG
+      return { w: ((b(16) << 24) | (b(17) << 16) | (b(18) << 8) | b(19)) >>> 0, h: ((b(20) << 24) | (b(21) << 16) | (b(22) << 8) | b(23)) >>> 0 };
+    }
+    if (n > 4 && b(0) === 0xFF && b(1) === 0xD8) {                                           // JPEG: find the frame header
+      let i = 2;
+      while (i + 9 < n) {
+        if (b(i) !== 0xFF) { i++; continue; }
+        const m = b(i + 1);
+        if (m === 0xFF) { i++; continue; }
+        if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { h: (b(i + 5) << 8) | b(i + 6), w: (b(i + 7) << 8) | b(i + 8) };
+        i += 2 + ((b(i + 2) << 8) | b(i + 3));
+      }
+      return null;
+    }
+    if (n > 30 && b(0) === 0x52 && b(1) === 0x49 && b(2) === 0x46 && b(3) === 0x46 && b(8) === 0x57 && b(9) === 0x45 && b(10) === 0x42 && b(11) === 0x50) {   // WebP
+      const kind = String.fromCharCode(b(12), b(13), b(14), b(15));
+      if (kind === 'VP8 ') return { w: (b(26) | (b(27) << 8)) & 0x3FFF, h: (b(28) | (b(29) << 8)) & 0x3FFF };
+      if (kind === 'VP8L') { const bits = ((b(21) | (b(22) << 8) | (b(23) << 16) | (b(24) << 24)) >>> 0); return { w: (bits & 0x3FFF) + 1, h: ((bits >>> 14) & 0x3FFF) + 1 }; }
+      if (kind === 'VP8X') return { w: (b(24) | (b(25) << 8) | (b(26) << 16)) + 1, h: (b(27) | (b(28) << 8) | (b(29) << 16)) + 1 };
+    }
+  } catch (e) { /* not an image we can read: no size, the page still works */ }
+  return null;
+}
+
+// The sizes already written on an earlier version of a page: { 'deals/<id>/photos/1.webp': {w,h} }.
+function imageSizesFromPage(html) {
+  const sizes = {};
+  String(html || '').replace(/<img\b[^>]*>/gi, function (tag) {
+    const src = (tag.match(/\ssrc=["']([^"']+)["']/i) || [])[1], w = (tag.match(/\swidth=["'](\d+)["']/i) || [])[1], h = (tag.match(/\sheight=["'](\d+)["']/i) || [])[1];
+    if (src && w && h) sizes[src.replace(/^\//, '')] = { w: Number(w), h: Number(h) };
+    return tag;
+  });
+  return sizes;
+}
+
+function optimizePageImages(html, sizes) {
+  sizes = sizes || {};
+  let seen = 0;
+  let out = String(html || '').replace(/<img\b[^>]*>/gi, function (tag) {
+    const src = (tag.match(/\ssrc=["']([^"']+)["']/i) || [])[1];
+    if (!src || src.indexOf('/photos/') === -1) return tag;                                  // only the deal's own photos
+    const first = seen === 0;
+    seen++;
+    let t = tag.replace(/\s(?:loading|decoding|fetchpriority|width|height)=["'][^"']*["']/gi, '');
+    const size = sizes[src.replace(/^\//, '')];
+    const add = ' decoding="async"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + (size && size.w > 0 && size.h > 0 ? ' width="' + size.w + '" height="' + size.h + '"' : '');
+    return t.replace(/\s*\/?>$/, function (end) { return add + end.replace(/^\s+/, ''); });
+  });
+  // width/height give the browser each photo's shape. This zero-specificity rule keeps the page's own CSS in charge of the size
+  // (it only stops the HTML height attribute from forcing a fixed height).
+  if (seen && out.indexOf('data-img-fix') === -1) {
+    out = /<\/head>/i.test(out) ? out.replace(/<\/head>/i, '<style data-img-fix>:where(img[width][height]){height:auto}</style></head>') : out;
+  }
+  return out;
+}
+
 function publishDealPageToGithub(dealId, html, extraFiles) {
   const g = githubSettings();
   const repo = g.repo, branch = g.branch, headers = g.headers;
@@ -2632,6 +2702,16 @@ function publishDealPageToGithub(dealId, html, extraFiles) {
   if (getRes.getResponseCode() === 200) sha = JSON.parse(getRes.getContentText()).sha;
   else if (getRes.getResponseCode() !== 404) throw new Error('GitHub lookup failed: HTTP ' + getRes.getResponseCode() + ' ' + getRes.getContentText());
   const message = (sha ? 'Update' : 'Publish') + ' deal page ' + dealId + ' (auto price sync)';
+
+  // Fast image loading (see optimizePageImages): sizes come from the photos going up now, else from the earlier version of this page.
+  try {
+    const sizes = {};
+    if (getRes.getResponseCode() === 200) {
+      try { Object.assign(sizes, imageSizesFromPage(Utilities.newBlob(Utilities.base64Decode(JSON.parse(getRes.getContentText()).content)).getDataAsString())); } catch (e) { /* no earlier sizes: fine */ }
+    }
+    (extraFiles || []).forEach(function (f) { const sz = f.bytes ? readImageSize(f.bytes) : null; if (sz) sizes[f.path] = sz; });
+    html = optimizePageImages(html, sizes);
+  } catch (e) { /* never block a publish over this */ }
 
   // New deal with photos: the page and its photos go up as ONE commit (one
   // Pages build) instead of one commit per photo plus one for the page.

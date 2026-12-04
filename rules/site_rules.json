@@ -187,6 +187,14 @@
       "where": "backend/Code.gs generatePageModelHtml"
     },
     {
+      "id": "PAGE-4",
+      "group": "Pages",
+      "check": "offline",
+      "title": "Photos load fast: first photo at once, the rest lazy, with sizes",
+      "why": "A deal page can hold 24 photos. The first photo loads at once with high priority; every other photo is lazy (loads as it scrolls near the screen) and decodes off the main thread; each photo carries its width and height so the page does not jump. The backend applies this to every page it publishes (optimizePageImages in publishDealPageToGithub); tools/optimize_pages.py repairs existing pages. The photos themselves keep their size and quality.",
+      "where": "deals/*.html, backend/Code.gs optimizePageImages"
+    },
+    {
       "id": "SEC-1",
       "group": "Security",
       "check": "offline",

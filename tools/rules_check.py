@@ -272,6 +272,35 @@ def only_admin_contact():
         ok("CONTACT-1", "only the admin's email, no source-poster names")
 
 
+@rule("PAGE-4")
+def photos_load_fast():
+    code = read("backend/Code.gs")
+    bad = []
+    m = re.search(r"function publishDealPageToGithub\(.*?\n\}\n", code, re.S)
+    if "function optimizePageImages(" not in code or not m or "optimizePageImages(" not in m.group(0):
+        bad.append("publishDealPageToGithub no longer calls optimizePageImages")
+    no_size = 0
+    n = 0
+    for f in deal_pages():
+        html = read("deals/" + f)
+        photos = [t for t in re.findall(r"<img\b[^>]*>", html, re.I) if "/photos/" in t]
+        if not photos:
+            continue
+        n += 1
+        if "fetchpriority=\"high\"" not in photos[0] or "loading=" in photos[0]:
+            bad.append("%s: first photo must load at once with high priority" % f[:8])
+        if any("loading=\"lazy\"" not in t for t in photos[1:]):
+            bad.append("%s: a photo after the first is not lazy" % f[:8])
+        if any("width=" not in t or "height=" not in t for t in photos):
+            no_size += 1
+    if no_size:
+        warnings.append("PAGE-4  %d page(s) have photos without width/height (run python3 tools/optimize_pages.py)" % no_size)
+    if bad:
+        fail("PAGE-4", "; ".join(bad[:6]))
+    else:
+        ok("PAGE-4", "%d photo pages: first photo eager, the rest lazy" % n)
+
+
 SECRET_PATTERNS = [
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{30,}\b")),
     ("Anthropic/OpenAI style key", re.compile(r"\bsk-(?:ant-)?[A-Za-z0-9_\-]{30,}\b")),

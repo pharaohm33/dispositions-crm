@@ -21,7 +21,7 @@ function extract(name) {                      // the source of one top-level fun
   }
   return code.slice(i + 1, k + 1);
 }
-var names = ['parseDriveLink', 'githubSettings', 'githubCommitFiles', 'githubPutFileLegacy', 'publishFilesToGithub', 'collectDealPhotosFromDrive', 'publishDealPhotosFromDrive', 'publishDealPageToGithub'];
+var names = ['parseDriveLink', 'githubSettings', 'githubCommitFiles', 'githubPutFileLegacy', 'publishFilesToGithub', 'collectDealPhotosFromDrive', 'publishDealPhotosFromDrive', 'readImageSize', 'imageSizesFromPage', 'optimizePageImages', 'publishDealPageToGithub'];
 var src = 'var MAX_PUBLISHED_PHOTOS_PER_DEAL = 24;\n' + names.map(extract).join('\n') + '\n' + tests;
 var out = eval(src);
 out;

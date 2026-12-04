@@ -54,6 +54,7 @@ Rules the agent follows:
 - Page file: `deals/<DealID>.html`; photos in `deals/<DealID>/photos/`.
 - Every page works on a phone (viewport tag); the main header is sticky and its buttons never wrap (PAGE-1). The footer states the site is owned and operated by Suede Buffalo LLC (PAGE-2).
 - A live page must load, show at least one photo and not say it is no longer available (STATUS-3, PHOTO-2).
+- **Photos load fast (PAGE-4).** The first photo loads at once with high priority; every other photo is lazy and each carries its width and height, so a 24-photo page loads only what is near the screen and does not jump. The backend applies this to every page it publishes, and `python3 tools/optimize_pages.py` repairs existing pages. Photo size and quality are unchanged.
 
 ## 6. Security
 
@@ -88,6 +89,7 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 |---|---|---|
 | `tools/rules_check.py` | Offline rules: leaks in public files, photo numbering and references, backend guards still present, no secrets, JavaScript parses, mobile header, footer, and that this rule book and the rules file agree. | Every push (GitHub Actions) and before every commit |
 | `tools/live_check.py` | Live rules against the real deals: active count, duplicates, placeholder addresses, links in contact fields, every active public page loads and looks live. Needs the admin password in the environment. | After every sync |
+| `tools/optimize_pages.py` | Rewrites deal pages so photos load fast (same rules the backend applies on publish); `--check` only reports. | When pages show up unoptimized |
 | `tools/build_docs.py` | Builds `docs/SendMyBuyer_Rule_Book.pdf` from this file and `rules/site_rules.json`. | When a rule changes |
 | `tests/publish_tests.js` | Publishing functions against fake GitHub, Drive and Apps Script services (macOS `osascript` only). | When publishing code changes |
 
@@ -100,4 +102,4 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 
 ## 10. Rule index
 
-The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-3, SEC-1 to SEC-4, PROC-1 to PROC-5.
+The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-4, SEC-1 to SEC-4, PROC-1 to PROC-5.
