@@ -31,13 +31,13 @@
   }
 
   // The real values of a few constants, so the tests follow the code. Declared with var so both runs can have them.
-  var constants = (code.match(/^const (SESSION_HOURS|REP_STATE_CACHE_SECONDS|LOGIN_\w+|AI_LIMIT_MESSAGE|CAPTCHA_\w+) = .*;$/gm) || []).join('\n').replace(/^const /gm, 'var ');
+  var constants = (code.match(/^const (SESSION_HOURS|REP_STATE_CACHE_SECONDS|LOGIN_\w+|ARCHIVE_\w+|AI_LIMIT_MESSAGE|CAPTCHA_\w+) = .*;$/gm) || []).join('\n').replace(/^const /gm, 'var ');
 
   function run(names, file, prefix) {
     var src = (prefix || '') + names.map(extract).join('\n') + '\n' + host.read(host.root + '/tests/' + file);
     return eval(src);
   }
-  var publish = run(['parseDriveLink', 'githubSettings', 'githubCommitFiles', 'githubPutFileLegacy', 'publishFilesToGithub', 'collectDealPhotosFromDrive', 'publishDealPhotosFromDrive', 'readImageSize', 'imageSizesFromPage', 'optimizePageImages', 'publishDealPageToGithub', 'isTrue', 'isFalse', 'normUsername', 'findDealById', 'stepTimer', 'doPost', 'withLock', 'deleteRowsBlocks', 'windowCount', 'windowBump', 'captchaCacheKey', 'captchaUsed', 'markCaptchaUsed', 'signupCap', 'repEmailTaken', 'publicSignup', 'adminAddRep', 'dealIsActive', 'dealSourceKey', 'adminAddDeal', 'findMyActiveRepPage', 'repSaveRepPage', 'clientErrorMessage'], 'publish_tests.js', constants + '\nvar MAX_PUBLISHED_PHOTOS_PER_DEAL = 24;\n');
+  var publish = run(['parseDriveLink', 'githubSettings', 'githubCommitFiles', 'githubPutFileLegacy', 'publishFilesToGithub', 'collectDealPhotosFromDrive', 'publishDealPhotosFromDrive', 'readImageSize', 'imageSizesFromPage', 'optimizePageImages', 'publishDealPageToGithub', 'isTrue', 'isFalse', 'normUsername', 'normalizeText', 'findDealById', 'findRepByUsername', 'repCategoryList', 'repDealAreaLists', 'dealMatchesRepDealArea', 'loadAccessContext', 'canAccessDeal', 'activeRepUsernamesWithDealAccess', 'loadAssignModeData', 'applyDealAssignMode', 'adminGiveUnassignedRepsOpenPool', 'adminArchiveAllDeadDealPages', 'stepTimer', 'doPost', 'withLock', 'deleteRowsBlocks', 'windowCount', 'windowBump', 'captchaCacheKey', 'captchaUsed', 'markCaptchaUsed', 'signupCap', 'repEmailTaken', 'publicSignup', 'adminAddRep', 'dealIsActive', 'dealSourceKey', 'adminAddDeal', 'findMyActiveRepPage', 'repSaveRepPage', 'clientErrorMessage'], 'publish_tests.js', constants + '\nvar MAX_PUBLISHED_PHOTOS_PER_DEAL = 24;\n');
   var auth = run(['isTrue', 'isFalse', 'normUsername', 'hmacHex', 'sha256Hex', 'hashPassword', 'makeSessionToken', 'parseSessionToken', 'refreshSessionToken', 'repStateCacheKey', 'currentRepState', 'liveSession', 'withSession', 'withAdminSession', 'adminSetRepAccess', 'login', 'splitCommaList', 'windowCount', 'windowBump', 'helpRateLimited', 'aiRateLimited', 'adminBulkAnalyzeBuyerCriteria', 'getSignupCaptcha', 'verifySignupCaptcha'], 'auth_tests.js', constants + '\n');
   var all = publish.concat(auth);
   var failed = all.filter(function (x) { return x.indexOf('FAIL') === 0; }).length;

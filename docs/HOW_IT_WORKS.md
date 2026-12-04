@@ -95,7 +95,7 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 | `tools/optimize_pages.py` | Rewrites deal pages so photos load fast (same rules the backend applies on publish); `--check` only reports. | When pages show up unoptimized |
 | `tools/bump_assets.py` | Sets the `?v=` version of `app.js` and `config.js` in `index.html` to each file's hash; `--check` only reports. | After editing `app.js` or `config.js` |
 | `tools/build_docs.py` | Builds `docs/SendMyBuyer_Rule_Book.pdf` from this file and `rules/site_rules.json`. | When a rule changes |
-| `tests/publish_tests.js` | Publishing, sign-up (lock, hourly cap, one-time puzzle, alert cap), add-rep, add-deal duplicate guard, rep page lock, block row deletes and slow-request logging, against fake GitHub, Drive and Apps Script services. | When that code changes |
+| `tests/publish_tests.js` | Publishing, sign-up (lock, hourly cap, one-time puzzle, alert cap), add-rep, add-deal duplicate guard, rep page lock, block row deletes and slow-request logging, the shared access check (one read of Reps, Assignments and Deals instead of three per rep), the open-pool sweep (reads Reps and Assignments once) and batched dead-page archiving (up to 50 pages per commit, per-deal fallback), against fake GitHub, Drive and Apps Script services. | When that code changes |
 | `tests/auth_tests.js` | Login, session tokens (tamper, expiry, admin-only) and the sign-up puzzle, against fake Sheets and crypto. Both test files run through `tests/driver_core.js`: `node tests/run_node.js` (GitHub Actions) or `osascript -l JavaScript tests/publish_driver.jxa` (a Mac without Node); the run ends with `0 failed`. | When login, tokens or the puzzle change |
 
 ## 9. Known gotchas

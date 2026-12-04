@@ -20,7 +20,7 @@ var UrlFetchApp = {
     if (path.indexOf('/git/blobs') === 0) { if (G.opts.blobsFail) return resp(403, { message: 'Resource not accessible' }); return resp(201, { sha: 'blob' + (++G.n) }); }
     if (path.indexOf('/git/ref/heads/') === 0) return resp(200, { object: { sha: G.head } });
     if (path.indexOf('/git/commits/') === 0) return resp(200, { tree: { sha: 'tree-of-' + G.head } });
-    if (path === '/git/trees') return resp(201, { sha: 'tree' + (++G.n) });
+    if (path === '/git/trees') { G.trees = (G.trees || []); G.trees.push(body.tree); if (G.opts.treeFail && G.trees.length <= G.opts.treeFail) return resp(500, { message: 'boom' }); return resp(201, { sha: 'tree' + (++G.n) }); }
     if (path === '/git/commits') { var c = { sha: 'c' + (++G.n), message: body.message, parents: body.parents, tree: body.tree }; G.pending = c; return resp(201, c); }
     if (path.indexOf('/git/refs/heads/') === 0) {
       if (G.patchFails > 0) { G.patchFails--; G.head = 'h-other-' + G.n; return resp(422, { message: 'Update is not a fast forward' }); }
@@ -133,7 +133,15 @@ Utilities.getUuid = function () { return 'salt-uuid'; };
 var REPS_SHEET = 'Reps', REP_COLUMNS = ['Username'], PERSON_TYPES = ['Buyer', 'Wholesaler'], BUY_BOX_DEAL_TYPES = [], FINANCING_TYPES = [];
 function verifySignupCaptcha() { return true; }
 var CELLS = [];
-function getSheet() { return { getRange: function (r, c) { return { setValue: function (v) { CELLS.push({ r: r, c: c, v: v }); } }; } }; }
+var TABLES = null, READS_BY = {};          // optional per-sheet data: when TABLES is set, sheetToObjects answers by sheet name and writes land in TABLES
+function getSheet(name) {
+  return { _name: name, getRange: function (r, c) { return { setValue: function (v) {
+    CELLS.push({ r: r, c: c, v: v, sheet: name });
+    if (TABLES && TABLES[name] && typeof c === 'string') { var row = TABLES[name].filter(function (x) { return x._row === r; })[0]; if (row) row[c] = v; }
+  } }; } };
+}
+function columnLookup() { return function (name) { return name; }; }
+function appendRowsByHeaders(sheet, rows) { rows.forEach(function (r) { if (TABLES && TABLES[sheet._name]) { var o = JSON.parse(JSON.stringify(r)); o._row = 2 + TABLES[sheet._name].length; TABLES[sheet._name].push(o); } APPENDED.push(r); }); }
 function hashPassword(p, s) { return 'hash:' + s; }
 function splitCommaList(v) { return String(v || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
 var SUPPORT = '';
@@ -141,16 +149,18 @@ function getSupportEmail() { return SUPPORT; }
 function buildBuyBoxTags() { return []; }
 function dealsMatchingArea() { return []; }
 function beehiivUpsertSubscriber() {}
-function adminGiveUnassignedRepsOpenPool() { return {}; }
+var REAL = { canAccessDeal: canAccessDeal, applyDealAssignMode: applyDealAssignMode, adminGiveUnassignedRepsOpenPool: adminGiveUnassignedRepsOpenPool };   // the real ones are put back for the access, sweep and archive sections
+adminGiveUnassignedRepsOpenPool = function () { return {}; };
 var MAILS = [];
 var MailApp = { sendEmail: function (m) { MAILS.push(m); } };
 var CACHE = { store: {} };
 var CacheService = { getScriptCache: function () { return { get: function (k) { return CACHE.store[k] === undefined ? null : CACHE.store[k]; }, put: function (k, v) { CACHE.store[k] = v; }, remove: function (k) { delete CACHE.store[k]; } }; } };
 PropertiesService = { getScriptProperties: function () { return { getProperty: function () { return null; } }; } };
 var SHEET_ROWS = [], APPENDED = [], LOCK_HELD_AT = { read: [], write: [] }, READS = 0, RACE_AFTER = 0, RACE_ROW = null;
-function sheetToObjects() { READS++; LOCK_HELD_AT.read.push(LOCK.held); return (RACE_AFTER && READS > RACE_AFTER) ? SHEET_ROWS.concat([RACE_ROW || { Username: 'new@x.com', Email: 'new@x.com' }]) : SHEET_ROWS.slice(); }
+function sheetToObjects(sheet) { if (TABLES && sheet && sheet._name && TABLES[sheet._name]) { READS_BY[sheet._name] = (READS_BY[sheet._name] || 0) + 1; return TABLES[sheet._name].map(function (x) { return Object.assign({}, x); }); }
+  READS++; LOCK_HELD_AT.read.push(LOCK.held); return (RACE_AFTER && READS > RACE_AFTER) ? SHEET_ROWS.concat([RACE_ROW || { Username: 'new@x.com', Email: 'new@x.com' }]) : SHEET_ROWS.slice(); }
 function appendRowByHeaders(sheet, obj) { LOCK_HELD_AT.write.push(LOCK.held); APPENDED.push(obj); }
-function resetSignup() { CACHE = { store: {} }; MAILS = []; SUPPORT = ''; LOCK = { held: false, acquired: 0, released: 0 }; SHEET_ROWS = []; APPENDED = []; LOCK_HELD_AT = { read: [], write: [] }; READS = 0; RACE_AFTER = 0; RACE_ROW = null; CELLS = []; }
+function resetSignup() { CACHE = { store: {} }; MAILS = []; SUPPORT = ''; LOCK = { held: false, acquired: 0, released: 0 }; SHEET_ROWS = []; APPENDED = []; LOCK_HELD_AT = { read: [], write: [] }; READS = 0; RACE_AFTER = 0; RACE_ROW = null; CELLS = []; TABLES = null; READS_BY = {}; }
 var SIGNUP = { email: 'new@x.com', name: 'New Person', password: 'longenough1', personType: 'Buyer', captchaToken: 'tok1' };
 
 resetSignup();
@@ -210,9 +220,9 @@ function resolveDealContactInfo(x) { return { phone: x.ContactPhone || '520-000-
 function scrubSource(t) { return t; }
 function beehiivCreateDraftPost() { return ''; }
 function dealDraftHtml() { return ''; }
-function applyDealAssignMode() { return 0; }
+applyDealAssignMode = function () { return 0; };
 function getColumnIndex() { return 3; }
-function canAccessDeal() { return true; }
+canAccessDeal = function () { return true; };
 function repPageUrl(deal, id) { return 'https://x/' + id; }
 function repPageIsActive(r) { return r.Active !== false; }
 var NEWDEAL = { address: '1 Main St', price: '100000', dealCode: 'IL-9', sourceLink: 'https://investorlift.com/buy/deals/ABCDEFGH1234' };
@@ -263,6 +273,113 @@ for (var t = 0; t < 200; t++) {
   if (a.rows.join() !== b.rows.join()) { same = false; break; }
 }
 check('on 200 random sets the result is exactly what deleting one row at a time gives', same);
+
+// ---- A: access checks read the sheets once, not once per rep ----
+var ASSIGNMENTS_SHEET = 'Assignments', ASSIGNMENT_COLUMNS = [];
+canAccessDeal = REAL.canAccessDeal; applyDealAssignMode = REAL.applyDealAssignMode; adminGiveUnassignedRepsOpenPool = REAL.adminGiveUnassignedRepsOpenPool;
+function refCanAccess(session, dealId, T) {     // the old way, straight from the tables, for comparison
+  if (session.a || session.all) return true;
+  if (T.Assignments.some(function (r) { return r.DealID === dealId && normUsername(r.Username) === session.u; })) return true;
+  var deal = T.Deals.filter(function (d) { return d.DealID === dealId; })[0];
+  if (!deal) return false;
+  var rp = T.Reps.filter(function (r) { return normUsername(r.Username) === session.u; })[0];
+  if (deal.AssetCategory && repCategoryList(rp).indexOf(normalizeText(deal.AssetCategory)) !== -1) return true;
+  return dealMatchesRepDealArea(deal, repDealAreaLists(rp));
+}
+var seedA = 987654321; function rnd(n) { seedA = (seedA * 1103515245 + 12345) & 0x7fffffff; return (seedA >> 8) % n; }
+function makeWorld() {
+  var T = { Reps: [], Deals: [], Assignments: [] };
+  var cats = ['Land', 'SFH', 'Multi'], states = ['IL', 'FL', 'NC', 'TX'];
+  for (var i = 0; i < 41; i++) T.Reps.push({ Username: 'Rep' + i + '@x.com', Name: 'R' + i, _row: i + 2, Active: [true, true, true, false, 'FALSE', 'TRUE'][rnd(6)], IsAdmin: rnd(20) === 0, AllAccess: [false, false, false, true, 'TRUE'][rnd(5)], BulkAssignOverride: rnd(6) === 0,
+    CategoryAccess: rnd(3) === 0 ? cats[rnd(3)] : '', DealAreaStates: rnd(4) === 0 ? states[rnd(4)] : '', DealAreaCities: rnd(8) === 0 ? 'Rockford' : '' });
+  for (var d = 0; d < 9; d++) T.Deals.push({ DealID: 'deal' + d, DealCode: 'D' + d, Status: d % 4 === 3 ? 'Dead' : 'Active', Locked: d === 5, AssetCategory: rnd(2) ? cats[rnd(3)] : '', State: states[rnd(4)], City: rnd(3) === 0 ? 'Rockford' : 'Elsewhere', _row: d + 2 });
+  for (var a = 0; a < 30; a++) T.Assignments.push({ DealID: 'deal' + rnd(9), Username: 'rep' + rnd(41) + '@x.com', Source: rnd(3) === 0 ? 'manual' : 'bulk', _row: a + 2 });
+  T.Assignments.push({ DealID: 'deal1', Username: ' REP7@x.com ', Source: 'manual', _row: 99 });   // spacing and case in the sheet must not matter
+  return T;
+}
+var worldOk = true, accessChecks = 0, mismatch = null;
+for (var w = 0; w < 25 && worldOk; w++) {
+  TABLES = makeWorld(); READS_BY = {};
+  var ctxA = loadAccessContext();
+  check_once: for (var ri = 0; ri < TABLES.Reps.length; ri++) {
+    var sess = { u: normUsername(TABLES.Reps[ri].Username), a: false, all: isTrue(TABLES.Reps[ri].AllAccess) };
+    for (var di = 0; di < 10; di++) {
+      var did = di === 9 ? 'no-such-deal' : 'deal' + di;
+      var expected = refCanAccess(sess, did, TABLES), withCtx = canAccessDeal(sess, did, ctxA), without = canAccessDeal(sess, did);
+      accessChecks++;
+      if (expected !== withCtx || expected !== without) { worldOk = false; mismatch = { w: w, rep: sess.u, deal: did, expected: expected, withCtx: withCtx, without: without }; break check_once; }
+    }
+  }
+}
+check('canAccessDeal gives the same answer with the shared data as without it, and as the old logic (' + accessChecks + ' checks on 25 random worlds)', worldOk, mismatch);
+TABLES = makeWorld(); READS_BY = {};
+var got = activeRepUsernamesWithDealAccess('deal2');
+check('"all reps with access to a deal" reads Reps, Assignments and Deals once each, not once per rep', READS_BY.Reps === 1 && READS_BY.Assignments === 1 && READS_BY.Deals === 1, READS_BY);
+READS_BY = {};
+var want = TABLES.Reps.filter(function (r) { return !isFalse(r.Active) && !isTrue(r.IsAdmin); }).filter(function (r) { return refCanAccess({ u: normUsername(r.Username), a: false, all: isTrue(r.AllAccess) }, 'deal2', TABLES); }).map(function (r) { return normUsername(r.Username); });
+check('and it names exactly the reps the old logic names', JSON.stringify(got) === JSON.stringify(want) && got.length > 0, { got: got, want: want });
+READS_BY = {}; canAccessDeal({ u: 'rep3@x.com', a: false, all: false }, 'deal1');
+check('a single check without shared data reads the three sheets once, as before', READS_BY.Assignments === 1 && READS_BY.Deals <= 1 && READS_BY.Reps <= 1, READS_BY);
+check('an admin or all-access person needs no reads at all', (function () { READS_BY = {}; var r = canAccessDeal({ u: 'x', a: true }, 'deal1') && canAccessDeal({ u: 'x', a: false, all: true }, 'deal1'); return r && Object.keys(READS_BY).length === 0; })());
+
+// ---- B: the open-pool sweep reads Reps and Assignments once ----
+function refApply(dealId, assetCategory, assignMode, now, T, log) {     // the old applyDealAssignMode: re-reads the tables on every call
+  if (assignMode !== 'all' && assignMode !== 'unassigned') return 0;
+  var reps = T.Reps.filter(function (r) { return !isFalse(r.Active) && !isTrue(r.IsAdmin) && !isTrue(r.AllAccess); });
+  if (assignMode === 'unassigned') {
+    var manual = {}; T.Assignments.forEach(function (a) { if (a.Source === 'manual') manual[normUsername(a.Username)] = true; });
+    reps = reps.filter(function (r) { return isTrue(r.BulkAssignOverride) || !manual[normUsername(r.Username)]; });
+  }
+  var category = normalizeText(assetCategory);
+  if (category) {
+    reps.forEach(function (r) { if (repCategoryList(r).indexOf(category) === -1) { var upd = splitCommaList(r.CategoryAccess).concat([assetCategory]).join(', '); r.CategoryAccess = upd; log.push('cat ' + r._row + ' ' + upd); } });
+    return reps.length;
+  }
+  var done = {}; T.Assignments.forEach(function (a) { if (a.DealID === dealId) done[normUsername(a.Username)] = true; });
+  var add = reps.filter(function (r) { return !done[normUsername(r.Username)]; });
+  add.forEach(function (r) { T.Assignments.push({ DealID: dealId, Username: normUsername(r.Username), AssignedAt: now, Source: 'bulk', _row: 2 + T.Assignments.length }); log.push('assign ' + dealId + ' ' + normUsername(r.Username)); });
+  return add.length;
+}
+var sweepSame = true, sweepInfo = null, totalTouched = 0;
+for (var sw = 0; sw < 25 && sweepSame; sw++) {
+  var world = makeWorld();
+  var ref = JSON.parse(JSON.stringify(world)), refLog = [], refTouched = 0, refAssign = 0, refConsidered = 0;
+  ref.Deals.filter(function (d) { return dealIsActive(d) && !isTrue(d.Locked); }).forEach(function (d) { refConsidered++; var c = refApply(d.DealID, d.AssetCategory, 'unassigned', 'NOW', ref, refLog); if (c > 0) { refAssign += c; refTouched++; } });
+  TABLES = JSON.parse(JSON.stringify(world)); READS_BY = {}; CELLS = []; APPENDED = [];
+  var res = adminGiveUnassignedRepsOpenPool({});
+  var newLog = CELLS.map(function (c) { return 'cat ' + c.r + ' ' + c.v; }).concat(APPENDED.map(function (a) { return 'assign ' + a.DealID + ' ' + a.Username; }));
+  var sortedRef = refLog.slice().sort().join('|'), sortedNew = newLog.slice().sort().join('|');
+  var sameTables = JSON.stringify(TABLES.Reps.map(function (r) { return [r._row, r.CategoryAccess]; })) === JSON.stringify(ref.Reps.map(function (r) { return [r._row, r.CategoryAccess]; }));
+  var sameCounts = res.dealsConsidered === refConsidered && res.dealsTouched === refTouched && res.totalAssignments === refAssign;
+  totalTouched += refTouched;
+  if (sortedRef !== sortedNew || !sameTables || !sameCounts || READS_BY.Reps !== 1 || READS_BY.Assignments !== 1) { sweepSame = false; sweepInfo = { sw: sw, sameTables: sameTables, sameCounts: sameCounts, reads: READS_BY, res: res, refConsidered: refConsidered, refTouched: refTouched, refAssign: refAssign, extraNew: newLog.length, refLog: refLog.length }; }
+}
+check('the open-pool sweep does exactly what the old per-deal version did (same new access, same counts) on 25 random worlds, reading Reps and Assignments once', sweepSame && totalTouched > 0, sweepInfo);
+TABLES = { Reps: [], Deals: [], Assignments: [] }; READS_BY = {};
+check('a sweep with no open deals reads Deals only', adminGiveUnassignedRepsOpenPool({}).dealsConsidered === 0 && READS_BY.Reps === undefined && READS_BY.Assignments === undefined, READS_BY);
+TABLES = null; APPENDED = []; CELLS = [];
+
+// ---- C: dead pages go up in a few commits ----
+function generateDeadDealPlaceholderHtml(d) { if (d.Boom) throw new Error('cannot build ' + d.DealCode); return '<html>gone ' + d.DealCode + '</html>'; }
+var realPropsC = PropertiesService;
+PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return { GITHUB_TOKEN: 't' }[k] || null; } }; } };
+function deadRows(n, extra) { var r = []; for (var i = 0; i < n; i++) r.push({ DealID: 'dead' + i, DealCode: 'IL-' + i, Status: i % 2 ? 'Dead' : 'Sold', PublicPageUrl: 'https://x/dead' + i + '.html' }); return r.concat(extra || []); }
+resetGithub(); resetSignup(); SHEET_ROWS = deadRows(62, [{ DealID: 'live1', Status: 'Active', PublicPageUrl: 'https://x/live1.html' }, { DealID: 'nopage', Status: 'Dead', PublicPageUrl: '' }]);
+var arch = adminArchiveAllDeadDealPages();
+check('62 dead or sold pages are archived in 2 commits (50 + 12), not 62', arch.ok && arch.archivedCount === 62 && arch.errors.length === 0 && G.commits.length === 2 && count('PUT /contents') === 0, { arch: arch, commits: G.commits.length });
+check('no blob uploads and only a handful of GitHub calls in all', count('POST /git/blobs') === 0 && G.calls.length <= 12, { blobs: count('POST /git/blobs'), calls: G.calls.length });
+var entriesC = [].concat.apply([], G.trees);
+check('the pages carry their text inline, at the right paths, and live or page-less deals are left alone', entriesC.length === 62 && entriesC.every(function (e) { return /^deals\/dead\d+\.html$/.test(e.path) && /^<html>gone IL-\d+<\/html>$/.test(e.content) && e.sha === undefined; }), entriesC.slice(0, 2));
+check('the commit messages say what they are', G.commits.every(function (c) { return /^Archive \d+ dead or sold deal page/.test(c.message); }), G.commits.map(function (c) { return c.message; }));
+
+resetGithub({ treeFail: 1 }); resetSignup(); SHEET_ROWS = deadRows(4, [{ DealID: 'bad', DealCode: 'IL-BAD', Status: 'Dead', PublicPageUrl: 'u', Boom: true }]);
+var arch2 = adminArchiveAllDeadDealPages();
+check('when a batch fails, each deal is tried alone: the good ones go up, the bad one is named', arch2.archivedCount === 4 && arch2.errors.length === 1 && /IL-BAD/.test(arch2.errors[0]), arch2);
+resetGithub(); resetSignup(); SHEET_ROWS = [];
+var arch3 = adminArchiveAllDeadDealPages();
+check('with nothing to archive no GitHub call is made', arch3.ok && arch3.archivedCount === 0 && G.calls.length === 0, G.calls);
+PropertiesService = realPropsC;
+resetSignup();
 
 var loggedErrors = [];
 var logLines = [];

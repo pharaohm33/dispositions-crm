@@ -1168,19 +1168,47 @@ function findRepByUsername(username) {
   return sheetToObjects(repsSheet).find(function (r) { return normUsername(r['Username']) === username; });
 }
 
-function canAccessDeal(session, dealId) {
-  if (session.a || session.all) return true;
-  const sheet = getSheet(ASSIGNMENTS_SHEET, ASSIGNMENT_COLUMNS);
-  const assignments = sheetToObjects(sheet);
-  const directlyAssigned = assignments.some(function (row) {
-    return row['DealID'] === dealId && normUsername(row['Username']) === session.u;
+// Everything canAccessDeal needs to read, in one go: who is assigned to which deal, the deals, and the reps. A caller that checks many
+// people or many deals loads this once and passes it in, instead of canAccessDeal re-reading three sheets for every single check.
+// allReps is the Reps rows when the caller already has them. The first row wins when a deal id or username appears twice, like find().
+function loadAccessContext(allReps) {
+  const assigned = {};
+  sheetToObjects(getSheet(ASSIGNMENTS_SHEET, ASSIGNMENT_COLUMNS)).forEach(function (row) {
+    assigned[row['DealID'] + '::' + normUsername(row['Username'])] = true;
   });
-  if (directlyAssigned) return true;
+  const deals = {};
+  sheetToObjects(getSheet(DEALS_SHEET, DEAL_COLUMNS)).forEach(function (d) {
+    if (!(d['DealID'] in deals)) deals[d['DealID']] = d;
+  });
+  const reps = {};
+  (allReps || sheetToObjects(getSheet(REPS_SHEET, REP_COLUMNS))).forEach(function (r) {
+    const u = normUsername(r['Username']);
+    if (!(u in reps)) reps[u] = r;
+  });
+  return { assigned: assigned, deals: deals, reps: reps };
+}
 
-  const dealsSheet = getSheet(DEALS_SHEET, DEAL_COLUMNS);
-  const deal = sheetToObjects(dealsSheet).find(function (d) { return d['DealID'] === dealId; });
-  if (!deal) return false;
-  const rep = findRepByUsername(session.u);
+// ctx (optional) is what loadAccessContext returns; with it nothing is read from the sheets. Without it the sheets are read, as before.
+function canAccessDeal(session, dealId, ctx) {
+  if (session.a || session.all) return true;
+  let deal, rep;
+  if (ctx) {
+    if (ctx.assigned[dealId + '::' + session.u]) return true;
+    deal = ctx.deals[dealId];
+    if (!deal) return false;
+    rep = ctx.reps[session.u];
+  } else {
+    const sheet = getSheet(ASSIGNMENTS_SHEET, ASSIGNMENT_COLUMNS);
+    const assignments = sheetToObjects(sheet);
+    const directlyAssigned = assignments.some(function (row) {
+      return row['DealID'] === dealId && normUsername(row['Username']) === session.u;
+    });
+    if (directlyAssigned) return true;
+
+    deal = findDealById(dealId);
+    if (!deal) return false;
+    rep = findRepByUsername(session.u);
+  }
   if (deal['AssetCategory']) {
     const categories = repCategoryList(rep);
     if (categories.indexOf(normalizeText(deal['AssetCategory'])) !== -1) return true;
@@ -1701,20 +1729,30 @@ function dealDraftHtml(d, dealTypes) {
 // autoFeedCheckLocked, all of which treat that the same as a direct
 // Assignments row. With no category, it's a one-off Source='bulk' grant
 // for just this deal.
-function applyDealAssignMode(dealId, assetCategory, assignMode, now) {
-  if (assignMode !== 'all' && assignMode !== 'unassigned') return 0;
+// The two sheets applyDealAssignMode works on, read once. A caller that applies the mode to many deals (adminGiveUnassignedRepsOpenPool)
+// loads this once and passes it to every call, which then keeps these rows up to date as it writes, instead of re-reading both sheets
+// for every deal.
+function loadAssignModeData() {
   const repsSheet = getSheet(REPS_SHEET, REP_COLUMNS);
-  let eligibleReps = sheetToObjects(repsSheet).filter(function (r) {
+  const assignmentsSheet = getSheet(ASSIGNMENTS_SHEET, ASSIGNMENT_COLUMNS);
+  return { repsSheet: repsSheet, reps: sheetToObjects(repsSheet), assignmentsSheet: assignmentsSheet, assignments: sheetToObjects(assignmentsSheet) };
+}
+
+function applyDealAssignMode(dealId, assetCategory, assignMode, now, data) {
+  if (assignMode !== 'all' && assignMode !== 'unassigned') return 0;
+  data = data || loadAssignModeData();
+  const repsSheet = data.repsSheet;
+  let eligibleReps = data.reps.filter(function (r) {
     const active = !isFalse(r['Active']);
     const isAdmin = isTrue(r['IsAdmin']);
     const allAccess = isTrue(r['AllAccess']);
     return active && !isAdmin && !allAccess;
   });
 
-  const assignmentsSheet = getSheet(ASSIGNMENTS_SHEET, ASSIGNMENT_COLUMNS);
+  const assignmentsSheet = data.assignmentsSheet;
   if (assignMode === 'unassigned') {
     const manuallyAssignedUsernames = {};
-    sheetToObjects(assignmentsSheet).forEach(function (a) {
+    data.assignments.forEach(function (a) {
       if (a['Source'] === 'manual') manuallyAssignedUsernames[normUsername(a['Username'])] = true;
     });
     eligibleReps = eligibleReps.filter(function (r) {
@@ -1732,6 +1770,7 @@ function applyDealAssignMode(dealId, assetCategory, assignMode, now) {
       if (existing.indexOf(category) === -1) {
         const updated = splitCommaList(r['CategoryAccess']).concat([assetCategory]).join(', ');
         repsSheet.getRange(r._row, repCol('CategoryAccess')).setValue(updated);
+        r['CategoryAccess'] = updated;   // keep the shared rows in step with the sheet, so the next deal sees the new access
       }
     });
     return eligibleReps.length;
@@ -1744,15 +1783,17 @@ function applyDealAssignMode(dealId, assetCategory, assignMode, now) {
   // a duplicate Assignments row per rep per call, inflating their "#
   // deals" count and duplicating chips in the UI.
   const alreadyAssignedUsernames = {};
-  sheetToObjects(assignmentsSheet).forEach(function (a) {
+  data.assignments.forEach(function (a) {
     if (a['DealID'] === dealId) alreadyAssignedUsernames[normUsername(a['Username'])] = true;
   });
   const toAssign = eligibleReps.filter(function (r) {
     return !alreadyAssignedUsernames[normUsername(r['Username'])];
   });
-  appendRowsByHeaders(assignmentsSheet, toAssign.map(function (r) {
+  const newRows = toAssign.map(function (r) {
     return { 'DealID': dealId, 'Username': normUsername(r['Username']), 'AssignedAt': now, 'Source': 'bulk' };
-  }));
+  });
+  appendRowsByHeaders(assignmentsSheet, newRows);
+  newRows.forEach(function (row) { data.assignments.push(row); });
   return toAssign.length;
 }
 
@@ -1797,8 +1838,9 @@ function adminGiveUnassignedRepsOpenPool(body) {
   const now = new Date().toISOString();
   let totalAssignments = 0;
   let dealsTouched = 0;
+  const data = openDeals.length ? loadAssignModeData() : null;   // the Reps and Assignments sheets are read once for the whole sweep
   openDeals.forEach(function (d) {
-    const count = applyDealAssignMode(d['DealID'], d['AssetCategory'], 'unassigned', now);
+    const count = applyDealAssignMode(d['DealID'], d['AssetCategory'], 'unassigned', now, data);
     if (count > 0) { totalAssignments += count; dealsTouched++; }
   });
   return { ok: true, dealsConsidered: openDeals.length, dealsTouched: dealsTouched, totalAssignments: totalAssignments };
@@ -1993,20 +2035,34 @@ function adminCheckAllDealsLive(body) {
 // otherwise go on showing stale live-looking content forever. Safe to run
 // repeatedly: re-archiving an already-archived page is a harmless no-op
 // overwrite.
+// All the "no longer available" pages go up in a few commits (50 pages each), not one commit and one GitHub Pages build per deal. If a batch
+// fails, that batch is retried one deal at a time, so a single bad page is still reported by name and the rest still go up.
+const ARCHIVE_PAGES_PER_COMMIT = 50;
+
 function adminArchiveAllDeadDealPages() {
   const deals = sheetToObjects(getSheet(DEALS_SHEET, DEAL_COLUMNS)).filter(function (d) {
     return (d['Status'] === 'Dead' || d['Status'] === 'Sold') && d['PublicPageUrl'];
   });
   let archivedCount = 0;
   const errors = [];
-  deals.forEach(function (d) {
+  for (let i = 0; i < deals.length; i += ARCHIVE_PAGES_PER_COMMIT) {
+    const batch = deals.slice(i, i + ARCHIVE_PAGES_PER_COMMIT);
     try {
-      publishDealPageToGithub(d['DealID'], generateDeadDealPlaceholderHtml(d));
-      archivedCount++;
-    } catch (err) {
-      errors.push((d['DealCode'] || d['Address'] || d['DealID']) + ': ' + String(err));
+      githubCommitFiles(batch.map(function (d) {
+        return { path: 'deals/' + encodeURIComponent(d['DealID']) + '.html', text: generateDeadDealPlaceholderHtml(d) };
+      }), 'Archive ' + batch.length + ' dead or sold deal page(s)', { inlineText: true });
+      archivedCount += batch.length;
+    } catch (batchErr) {
+      batch.forEach(function (d) {
+        try {
+          publishDealPageToGithub(d['DealID'], generateDeadDealPlaceholderHtml(d));
+          archivedCount++;
+        } catch (err) {
+          errors.push((d['DealCode'] || d['Address'] || d['DealID']) + ': ' + String(err));
+        }
+      });
     }
-  });
+  }
   return { ok: true, archivedCount: archivedCount, errors: errors };
 }
 
@@ -2270,7 +2326,10 @@ function githubSettings() {
 // uploaded first (they do not touch the branch), so a failure there changes
 // nothing; if someone else pushed in the meantime the branch move is
 // retried on top of the newest commit.
-function githubCommitFiles(files, message) {
+// options.inlineText: text files go into the tree directly instead of one blob upload each. Many small pages then cost the same number of
+// calls as one. Photos (bytes) are always uploaded as blobs.
+function githubCommitFiles(files, message, options) {
+  const inlineText = !!(options && options.inlineText);
   const g = githubSettings();
   const base = 'https://api.github.com/repos/' + g.repo;
   const call = function (method, path, payload) {
@@ -2282,6 +2341,7 @@ function githubCommitFiles(files, message) {
     return JSON.parse(res.getContentText());
   };
   const entries = files.map(function (f) {
+    if (inlineText && !f.bytes) return { path: f.path, mode: '100644', type: 'blob', content: String(f.text) };
     const content = f.bytes ? Utilities.base64Encode(f.bytes) : Utilities.base64Encode(f.text, Utilities.Charset.UTF_8);
     const blob = call('post', '/git/blobs', { content: content, encoding: 'base64' });
     return { path: f.path, mode: '100644', type: 'blob', sha: blob.sha };
@@ -4405,8 +4465,9 @@ function importBuyerLeads(body, session) {
   // pick deals they can actually see; re-checked server-side rather than
   // trusting whatever the dropdown sent, since body.dealIds is client-supplied.
   const requestedDealIds = body.dealIds || (body.dealId ? [body.dealId] : []);
+  const accessCtx = (session.a || session.all || requestedDealIds.length < 2) ? undefined : loadAccessContext();   // one read for the whole list
   const pendingDealId = requestedDealIds
-    .filter(function (id) { return id && (session.a || canAccessDeal(session, id)); })
+    .filter(function (id) { return id && (session.a || canAccessDeal(session, id, accessCtx)); })
     .join(', ');
 
   // Same idea as pendingDealId above, but for tagging the batch with what
@@ -5076,7 +5137,9 @@ function adminGiveBuyerLeadToRep(body) {
 // never drifts out of sync with the real access rules (direct assignment,
 // AllAccess, category access, Target Market area match).
 function activeRepUsernamesWithDealAccess(dealId) {
-  const reps = sheetToObjects(getSheet(REPS_SHEET, REP_COLUMNS)).filter(function (r) {
+  const allReps = sheetToObjects(getSheet(REPS_SHEET, REP_COLUMNS));
+  const ctx = loadAccessContext(allReps);   // the three sheets are read once, not once per rep
+  const reps = allReps.filter(function (r) {
     const active = !isFalse(r['Active']);
     const isAdmin = isTrue(r['IsAdmin']);
     return active && !isAdmin;
@@ -5084,7 +5147,7 @@ function activeRepUsernamesWithDealAccess(dealId) {
   return reps
     .filter(function (r) {
       const allAccess = isTrue(r['AllAccess']);
-      return canAccessDeal({ u: normUsername(r['Username']), a: false, all: allAccess }, dealId);
+      return canAccessDeal({ u: normUsername(r['Username']), a: false, all: allAccess }, dealId, ctx);
     })
     .map(function (r) { return normUsername(r['Username']); });
 }
@@ -7066,8 +7129,9 @@ function adminNotifyBuyerMatchesBulk(body, session) {
 // deal data they could fabricate in the request body.
 function repNotifyBuyerMatchesBulk(body, session) {
   const results = Array.isArray(body.results) ? body.results : [];
+  const accessCtx = (session.a || session.all || results.length < 2) ? undefined : loadAccessContext();   // one read for the whole list
   const dealsWithMatches = results.filter(function (r) {
-    return r && r.deal && r.deal.DealID && canAccessDeal(session, r.deal.DealID) && Array.isArray(r.matches) && r.matches.length > 0;
+    return r && r.deal && r.deal.DealID && canAccessDeal(session, r.deal.DealID, accessCtx) && Array.isArray(r.matches) && r.matches.length > 0;
   });
   notifyAdminOfBuyerMatchesBulk(dealsWithMatches, session);
   return { ok: true };
