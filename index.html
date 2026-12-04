@@ -353,6 +353,14 @@
   .pub-card.type .pub-icon { margin: 0 auto; width: 72px; height: 72px; }
   .pub-card.type .pub-icon svg { width: 44px; height: 44px; }
 
+  /* photo cards */
+  .pub-card.has-photo { padding: 0; overflow: hidden; text-align: left; }
+  .pub-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface-muted); }
+  .pub-card.has-photo h3 { margin: 18px 22px 6px; }
+  .pub-card.has-photo p { margin-left: 22px; margin-right: 22px; }
+  .pub-card.has-photo ul { margin: 10px 22px 0; padding-left: 18px; }
+  .pub-card.has-photo > :last-child { margin-bottom: 24px; }
+
   /* steps */
   .pub-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
   @media (max-width: 900px) { .pub-steps { grid-template-columns: repeat(2, 1fr); } }
@@ -557,23 +565,23 @@
       <h2 id="pub-services-title">The kinds of properties we bring to buyers</h2>
       <p class="pub-lead">We find off-market and wholesale real estate opportunities across the United States and share them with the people who want them.</p>
       <div class="pub-grid g4">
-        <div class="pub-card type">
-          <div class="pub-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#1e6b4a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 15 16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M13 27v-8h6v8"/></svg></div>
+        <div class="pub-card type has-photo">
+          <img class="pub-photo" src="img/single-family-1200.jpg" srcset="img/single-family-1200.jpg 1200w, img/single-family-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="A two-story single-family home with a front porch and green shutters on a quiet street at golden hour">
           <h3>Single-family homes</h3>
           <p>Fix-and-flip, rental and buy-and-hold opportunities.</p>
         </div>
-        <div class="pub-card type">
-          <div class="pub-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#1e6b4a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="4" width="20" height="24" rx="1"/><path d="M11 9h2M19 9h2M11 14h2M19 14h2M11 19h2M19 19h2"/><path d="M14 28v-5h4v5"/></svg></div>
+        <div class="pub-card type has-photo">
+          <img class="pub-photo" src="img/multifamily-1200.jpg" srcset="img/multifamily-1200.jpg 1200w, img/multifamily-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="A modern three-story multifamily apartment building with balconies and landscaped courtyard">
           <h3>Multifamily</h3>
           <p>Duplexes through larger apartment buildings.</p>
         </div>
-        <div class="pub-card type">
-          <div class="pub-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#1e6b4a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 4 9 14h4l-5 8h16l-5-8h4z"/><path d="M16 22v6M4 28h24"/></svg></div>
+        <div class="pub-card type has-photo">
+          <img class="pub-photo" src="img/land-1200.jpg" srcset="img/land-1200.jpg 1200w, img/land-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="Open grassy acreage with mature oak trees and a gravel road at golden hour">
           <h3>Land</h3>
           <p>Acreage and development land in markets nationwide.</p>
         </div>
-        <div class="pub-card type">
-          <div class="pub-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#1e6b4a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 9h22v14H5z"/><path d="M5 16h22M16 9v14"/><path d="M16 3v3"/></svg></div>
+        <div class="pub-card type has-photo">
+          <img class="pub-photo" src="img/lots-1200.jpg" srcset="img/lots-1200.jpg 1200w, img/lots-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="A level, cleared residential infill lot between two homes with survey stakes, ready to build">
           <h3>Lots</h3>
           <p>Infill and build-ready lots for builders and developers.</p>
         </div>
@@ -587,19 +595,19 @@
       <h2 id="pub-who-title">Built for buyers, builders and deal makers</h2>
       <p class="pub-lead">Whether you are looking for your next project or you have a contract to sell, we have a place for you.</p>
       <div class="pub-grid g3">
-        <div class="pub-card">
-          <div class="pub-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#1e6b4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9"/></svg></div>
+        <div class="pub-card has-photo">
+          <img class="pub-photo" src="img/buyers-1200.jpg" srcset="img/buyers-1200.jpg 1200w, img/buyers-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="House keys with a small wooden house keychain on a green folder beside a closed laptop in a sunlit room">
           <h3>Buyers and investors</h3>
           <p>Create a free account and tell us your buy box. You get a private feed of deals matched to:</p>
           <ul><li>Location</li><li>Strategy</li><li>Asset class</li><li>Financing</li></ul>
         </div>
-        <div class="pub-card">
-          <div class="pub-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#1e6b4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26h24"/><path d="M7 26V12l9-6 9 6v14"/><path d="M12 26v-7h8v7"/></svg></div>
+        <div class="pub-card has-photo">
+          <img class="pub-photo" src="img/builders-1200.jpg" srcset="img/builders-1200.jpg 1200w, img/builders-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="A row of new wood-framed homes under construction in a new subdivision at golden hour">
           <h3>Builders and developers</h3>
           <p>Get matched with lots, land and infill opportunities that fit the projects you build, so you can spend less time searching and more time building.</p>
         </div>
-        <div class="pub-card">
-          <div class="pub-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#1e6b4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h8l3 3 3-3h8"/><path d="M5 16l5-6h12l5 6"/><path d="M8 22l4 4M24 22l-4 4"/></svg></div>
+        <div class="pub-card has-photo">
+          <img class="pub-photo" src="img/wholesalers-1200.jpg" srcset="img/wholesalers-1200.jpg 1200w, img/wholesalers-2400.jpg 2400w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 340px" width="1200" height="805" loading="lazy" decoding="async" alt="Aerial view of a tree-lined suburban neighborhood of single-family homes at golden hour">
           <h3>Wholesalers and realtors</h3>
           <p>Our disposition team helps sell your contracts and listings to our network of buyers. Have a property under contract? <a href="https://sendmyseller.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Submit it through SendMySeller</a>.</p>
         </div>
