@@ -265,6 +265,14 @@
       "title": "Rule changes update three places together",
       "why": "rules/site_rules.json, docs/HOW_IT_WORKS.md and the code/check that enforces it, in one commit; rebuild the PDF with python3 tools/build_docs.py.",
       "where": "this repo"
+    },
+    {
+      "id": "PROC-6",
+      "group": "Process",
+      "check": "process",
+      "title": "Review code in the ponytail order, and never cut functionality",
+      "why": "When reviewing or changing code (especially backend/Code.gs), follow the review order from the ponytail project (https://github.com/DietrichGebert/ponytail, MIT, a lazy-senior-developer review style): is it correct, is it safe, does it hold under real load, is risky code tested, is it fast, and only last, is every line needed. Every finding needs a concrete case (this input leads to this wrong result), the smallest fix that works, and what happens if it is skipped. Lean never means cutting validation, error handling, security, accessibility or any existing site function. Findings are listed first; code changes only when the owner asks. Ponytail is a reference for the method only: its plugin is not installed, so it cannot change how the site runs.",
+      "where": "all code reviews; reference https://github.com/DietrichGebert/ponytail"
     }
   ],
   "allowed_public_phones": [

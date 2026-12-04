@@ -81,7 +81,8 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 4. Run syncs and anything that writes to the live site only when the owner asks (PROC-3). `./run.sh off` is the master stop switch.
 5. When `backend/Code.gs` changes, tell the owner it needs an Apps Script redeploy (PROC-4).
 6. When a rule changes, update `rules/site_rules.json`, this file and the code or check together, then rebuild the PDF with `python3 tools/build_docs.py` (PROC-5).
-7. After a sync, run `python3 tools/live_check.py --expect-active N` (N = live listings on the source profile). The first live check after a re-listing found two live deals still marked Dead and descriptions that still named the source: both are the kind of drift this check exists to catch.
+7. Review and change code in the ponytail order (PROC-6): correct, safe, holds under load, tested, fast, and only last lean. The method comes from https://github.com/DietrichGebert/ponytail and is a reference only: nothing from it is installed or runs on the site. A finding needs a concrete failing case and the smallest fix; never cut validation, error handling, security, accessibility or existing functionality to make code shorter. Findings are listed first and code changes only when the owner asks.
+8. After a sync, run `python3 tools/live_check.py --expect-active N` (N = live listings on the source profile). The first live check after a re-listing found two live deals still marked Dead and descriptions that still named the source: both are the kind of drift this check exists to catch.
 
 ## 8. The harness
 
@@ -102,4 +103,4 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 
 ## 10. Rule index
 
-The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-4, SEC-1 to SEC-4, PROC-1 to PROC-5.
+The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-4, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-4, SEC-1 to SEC-4, PROC-1 to PROC-6.

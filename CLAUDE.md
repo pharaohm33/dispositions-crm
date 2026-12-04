@@ -15,6 +15,8 @@ It must print `0 failed`. Fix the cause; never weaken a check just to pass unles
 
 After a sync into the live site run `python3 tools/live_check.py --expect-active N` (needs the admin password in the environment variable `SMB_ADMIN_PASSWORD`; never print or store it).
 
+Reviewing code: use the ponytail order (PROC-6, https://github.com/DietrichGebert/ponytail as a method reference only): correct, safe, holds under load, tested, fast, lean last. Findings need a concrete failing case; list them first, change code only when asked; never cut validation, error handling, security, accessibility or existing functions.
+
 Hard rules in one place:
 
 - This repo is public. No secrets, no passwords, no tokens in any file. Never name the source marketplace on a public page or link to it.
