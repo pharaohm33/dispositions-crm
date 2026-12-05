@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NC-17 (Land) — 0.53-Acre Coastal Residential Lot in Washington, NC | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e8;
+    --paper-deep:#efe7d9;
+    --ink:#22201c;
+    --ink-soft:#5b554c;
+    --rule:#d8cdb9;
+    --accent:#7a4a2b;
+    --accent-deep:#5d3720;
+    --band:#2b2620;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  a{color:var(--accent-deep);}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 24px;
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .brand span{color:var(--accent);}
+  .topbar-meta{
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:56px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:0.76rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,4.6vw,3.35rem);
+    margin:0 0 18px;
+    max-width:22ch;
+  }
+  .hero-sub{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    max-width:62ch;
+    margin:0 0 26px;
+  }
+  .location-line{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px 18px;
+    font-size:0.95rem;
+    color:var(--ink);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding:14px 0;
+    margin-bottom:0;
+  }
+  .location-line .dot{color:var(--rule);}
+  .address-note{
+    font-weight:600;
+    color:var(--accent-deep);
+  }
+
+  /* ---------- Price block ---------- */
+  .price-block{
+    padding-top:34px;
+    padding-bottom:34px;
+  }
+  .price-card{
+    background:var(--paper-deep);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:30px 32px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:22px 40px;
+  }
+  .price-label{
+    font-size:0.74rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .price-figure{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(2.4rem,5.5vw,3.6rem);
+    font-weight:600;
+    line-height:1;
+    color:var(--accent-deep);
+    margin:0;
+  }
+  .price-figure small{
+    font-size:0.9rem;
+    font-family:"Inter",sans-serif;
+    font-weight:500;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:block;
+    margin-top:10px;
+  }
+  .price-side{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    max-width:34ch;
+  }
+  .price-side strong{color:var(--ink);}
+  .assignment-tag{
+    display:inline-block;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--paper);
+    background:var(--accent);
+    padding:6px 12px;
+    border-radius:2px;
+    margin-bottom:12px;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-section{
+    padding-top:8px;
+    padding-bottom:44px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:10px;
+    margin-bottom:20px;
+  }
+  .section-head h2{
+    font-size:1.35rem;
+    margin:0;
+  }
+  .section-head .count{
+    font-size:0.76rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    flex:0 0 auto;
+    margin:0;
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:82vw;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--rule);
+    background:var(--paper-deep);
+  }
+  .gallery::-webkit-scrollbar{height:8px;}
+  .gallery::-webkit-scrollbar-track{background:var(--paper-deep);border-radius:4px;}
+  .gallery::-webkit-scrollbar-thumb{background:var(--rule);border-radius:4px;}
+
+  /* ---------- Overview ---------- */
+  .overview{
+    padding-top:8px;
+    padding-bottom:44px;
+  }
+  .overview p{
+    max-width:70ch;
+    margin:0 0 18px;
+    font-size:1.02rem;
+  }
+  .overview p:last-child{margin-bottom:0;}
+
+  /* ---------- Highlights ---------- */
+  .highlights{
+    padding-top:8px;
+    padding-bottom:44px;
+  }
+  .highlight-grid{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:0 40px;
+  }
+  .highlight-grid li{
+    position:relative;
+    padding:12px 0 12px 26px;
+    border-bottom:1px solid var(--rule);
+    font-size:0.98rem;
+  }
+  .highlight-grid li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:20px;
+    width:9px;
+    height:9px;
+    background:var(--accent);
+    border-radius:50%;
+  }
+
+  /* ---------- Terms table ---------- */
+  .terms{
+    padding-top:8px;
+    padding-bottom:44px;
+  }
+  .terms-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.97rem;
+  }
+  .terms-table th,
+  .terms-table td{
+    text-align:left;
+    padding:14px 16px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  .terms-table th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-size:0.8rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:var(--paper-deep);
+  }
+  .terms-table tr:first-child th,
+  .terms-table tr:first-child td{
+    border-top:1px solid var(--rule);
+  }
+  .terms-table td{color:var(--ink);}
+
+  /* ---------- Buyer notes ---------- */
+  .buyer-notes{
+    padding-top:8px;
+    padding-bottom:44px;
+  }
+  .note-card{
+    border-left:3px solid var(--accent);
+    background:var(--paper-deep);
+    padding:22px 26px;
+    border-radius:0 3px 3px 0;
+  }
+  .note-card p{
+    margin:0;
+    font-size:0.98rem;
+    color:var(--ink);
+    max-width:72ch;
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:var(--band);
+    color:var(--paper);
+    padding-top:56px;
+    padding-bottom:56px;
+  }
+  .cta-band h2{
+    color:var(--paper);
+    font-size:clamp(1.7rem,3.6vw,2.5rem);
+    margin:0 0 14px;
+    max-width:24ch;
+  }
+  .cta-band p{
+    color:#d9d0c2;
+    max-width:60ch;
+    margin:0 0 28px;
+    font-size:1rem;
+  }
+  .cta-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px 28px;
+    align-items:center;
+  }
+  .cta-phone{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(1.5rem,3.4vw,2.1rem);
+    font-weight:600;
+    color:var(--paper);
+    text-decoration:none;
+    border-bottom:2px solid var(--accent);
+    padding-bottom:2px;
+  }
+  .cta-phone:hover{color:#f0c9a8;}
+  .cta-email{
+    color:#e7ddcd;
+    text-decoration:none;
+    font-size:1rem;
+    border-bottom:1px solid #6b6153;
+    padding-bottom:2px;
+  }
+  .cta-email:hover{color:#fff;}
+  .cta-company{
+    margin-top:26px;
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#a99e8c;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer{
+    background:var(--paper-deep);
+    border-top:1px solid var(--rule);
+    padding-top:34px;
+    padding-bottom:40px;
+  }
+  .footer p{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    max-width:80ch;
+    margin:0 0 12px;
+    line-height:1.65;
+  }
+  .footer p:last-child{margin-bottom:0;}
+  .footer strong{color:var(--ink);}
+
+  @media (max-width:640px){
+    .hero{padding-top:38px;}
+    .price-card{padding:24px 22px;}
+    .gallery img{height:220px;}
+    .terms-table th{width:44%;}
+    .terms-table th,.terms-table td{padding:12px 10px;font-size:0.9rem;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=267d2ac8-5c9f-472d-8804-ab93867f61d6&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F267d2ac8-5c9f-472d-8804-ab93867f61d6.html">Request the Address</a></div></noscript>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo <span>LLC</span></div>
+    <div class="topbar-meta">Deal NC-17 &middot; Land &middot; Beaufort County, NC</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Coastal Residential Land &middot; Cypress Shores on the Pamlico</p>
+      <h1>A 0.53-acre coastal residential lot minutes from historic downtown Washington, NC</h1>
+      <p class="hero-sub">
+        Vacant residential land opportunity in the waterfront community of Cypress Shores on the Pamlico,
+        just minutes from historic downtown Washington, North Carolina. Surrounded by established
+        residences and coastal scenery, this parcel offers potential for custom-home construction,
+        a vacation retreat or long-term land investment.
+      </p>
+      <div class="location-line">
+        <span>Washington, NC 27889</span>
+        <span class="dot">&bull;</span>
+        <span>Beaufort County</span>
+        <span class="dot">&bull;</span>
+        <span class="address-note">Address available upon request</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE -->
+  <section class="price-block">
+    <div class="wrap">
+      <div class="price-card">
+        <div>
+          <span class="assignment-tag">Assignment of Contract</span>
+          <p class="price-label">Asking Price</p>
+          <p class="price-figure">$45,000<small>0.53 acres &middot; 23,087 SF</small></p>
+        </div>
+        <div class="price-side">
+          <p style="margin:0 0 8px;"><strong>Cash buyers preferred.</strong> Quick closing available.</p>
+          <p style="margin:0;">This is an assignment of contract offered by Suede Buffalo LLC &mdash; not a direct sale by the property owner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Photo Gallery</h2>
+        <span class="count">8 Photos</span>
+      </div>
+      <div class="gallery">
+        <figure><img src="/deals/267d2ac8-5c9f-472d-8804-ab93867f61d6/photos/1.webp" alt="Coastal residential lot in Cypress Shores on the Pamlico, Washington, NC" decoding="async" fetchpriority="high" width="800" height="600"></figure>
+        <figure><img src="/deals/267d2ac8-5c9f-472d-8804-ab93867f61d6/photos/2.webp" alt="Vacant land parcel surrounded by established residences, Beaufort County, NC" decoding="async" loading="lazy" width="800" height="450"></figure>
+        <figure><img src="/deals/267d2ac8-5c9f-472d-8804-ab93867f61d6/photos/3.webp" alt="Coastal scenery near the Pamlico River, Washington, NC" decoding="async" loading="lazy" width="800" height="450"></figure>
+        <figure><img src="/deals/267d2ac8-5c9f-472d-8804-ab93867f61d6/photos/4.webp" alt="Wooded residential lot in the Cypress Shores community" decoding="async" loading="lazy" width="800" height="450"></figure>
+        <figure><img src="/deals/267d2ac8-5c9f-472d-8804-ab93867f61d6/photos/5.webp" alt="Buildable coastal lot view, Washington, NC" decoding="async" loading="lazy" width="738" height="345"></figure>
+        <figure><img src="/deals/267d2ac8-5c9f-472d-8804-ab93867f61d6/photos/6.webp" alt="Neighborhood setting near the Pamlico River" decoding="async" loading="lazy" width="711" height="431"></figure>
+        <figure><img src="/deals/267d2ac8-5c9f-472d-8804-ab93867f61d6/photos/7.webp" alt="Land parcel in Beaufort County, North Carolina" decoding="async" loading="lazy" width="519" height="385"></figure>
+        <figure><img src="/deals/267d2ac8-5c9f-472d-8804-ab93867f61d6/photos/8.webp" alt="Coastal residential land opportunity, Cypress Shores on the Pamlico" decoding="async" loading="lazy" width="554" height="554"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="overview">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Property Overview</h2>
+      </div>
+      <p>
+        Vacant residential land opportunity in the waterfront community of Cypress Shores on the Pamlico,
+        just minutes from historic downtown Washington, North Carolina. Surrounded by established
+        residences and coastal scenery, this parcel offers potential for custom-home construction,
+        a vacation retreat or long-term land investment.
+      </p>
+      <p>
+        The lot sits in Beaufort County, NC, in an established waterfront community with proximity to the
+        Pamlico River and community marina and recreational amenities. It is approximately 10 minutes from
+        downtown Washington. A nearby 0.61-acre waterfront lot sold for $49,000 in January 2026.
+      </p>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="highlights">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Property Highlights</h2>
+      </div>
+      <ul class="highlight-grid">
+        <li>0.53 acres / 23,087 SF</li>
+        <li>Beaufort County, NC</li>
+        <li>Established waterfront community</li>
+        <li>Proximity to the Pamlico River</li>
+        <li>Community marina and recreational amenities</li>
+        <li>Custom residential construction potential</li>
+        <li>Approximately 10 minutes from downtown Washington</li>
+        <li>Nearby 0.61-acre waterfront lot sold for $49,000 in January 2026</li>
+        <li>FEMA Flood Zone AE</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section class="terms">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Deal Terms</h2>
+      </div>
+      <table class="terms-table">
+        <tbody>
+          <tr>
+            <th scope="row">Deal Type</th>
+            <td>Assignment of Contract &mdash; land</td>
+          </tr>
+          <tr>
+            <th scope="row">Asset Type</th>
+            <td>Land</td>
+          </tr>
+          <tr>
+            <th scope="row">Asking Price</th>
+            <td>$45,000</td>
+          </tr>
+          <tr>
+            <th scope="row">Lot Size</th>
+            <td>0.53 acres / 23,087 SF</td>
+          </tr>
+          <tr>
+            <th scope="row">Location</th>
+            <td>Washington, NC 27889 &middot; Beaufort County &middot; Cypress Shores on the Pamlico</td>
+          </tr>
+          <tr>
+            <th scope="row">Address</th>
+            <td>Available upon request</td>
+          </tr>
+          <tr>
+            <th scope="row">Flood Zone</th>
+            <td>FEMA Flood Zone AE</td>
+          </tr>
+          <tr>
+            <th scope="row">Financing</th>
+            <td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td>
+          </tr>
+          <tr>
+            <th scope="row">Closing</th>
+            <td>Cash buyers preferred. Quick closing available.</td>
+          </tr>
+          <tr>
+            <th scope="row">Deal Code</th>
+            <td>NC-17 (Land)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BUYER NOTES -->
+  <section class="buyer-notes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Buyer Notes</h2>
+      </div>
+      <div class="note-card">
+        <p>
+          Buyer to independently verify utilities, septic suitability, waterfront frontage, HOA restrictions
+          and buildability.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Serious buyers &mdash; reach out today.</h2>
+    <p>
+      This is an assignment of contract. Contact Suede Buffalo LLC for the full address, additional details,
+      and to move forward on this 0.53-acre coastal residential lot in Washington, NC.
+    </p>
+    <div class="cta-actions">
+      <a class="cta-phone" href="tel:520-633-6437">520-633-6437</a>
+      <a class="cta-email" href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+    <div class="cta-company">Suede Buffalo LLC</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>
+      <strong>Assignment of contract disclosure:</strong> This offering is an assignment of contract by
+      Suede Buffalo LLC. Suede Buffalo LLC is not the owner of record; the transaction assigns the
+      underlying purchase contract. The property owner's contract is credited as the basis of this offering.
+    </p>
+    <p>
+      <strong>Disclaimer:</strong> Figures and details presented on this page have not been independently
+      verified by Suede Buffalo LLC. Buyer to independently verify utilities, septic suitability, waterfront
+      frontage, HOA restrictions and buildability, along with all lot dimensions, flood zone designation,
+      and comparable sales. Address available upon request.
+    </p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
