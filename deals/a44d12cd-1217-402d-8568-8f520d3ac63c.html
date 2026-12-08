@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NC-18 (SFH) — Point Harbor, NC | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e8;
+    --paper-2:#efe8db;
+    --ink:#241f1a;
+    --ink-soft:#5a5148;
+    --rule:#d8cdba;
+    --accent:#7a4a2b;
+    --accent-soft:#a9764f;
+    --band:#241f1a;
+    --band-ink:#f6f1e8;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  h1,h2,h3,h4{
+    font-family:'Playfair Display',Georgia,serif;
+    font-weight:600;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  p{margin:0 0 1em;}
+  a{color:var(--accent);}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .masthead .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 24px;
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  .brand{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .brand span{color:var(--accent);}
+  .deal-code{
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:56px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,5.2vw,3.5rem);
+    max-width:20ch;
+  }
+  .hero .lede{
+    margin-top:22px;
+    max-width:62ch;
+    font-size:1.06rem;
+    color:var(--ink-soft);
+  }
+  .loc-line{
+    margin-top:26px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px 18px;
+    font-size:0.9rem;
+    color:var(--ink-soft);
+  }
+  .loc-line .dot{color:var(--rule);}
+  .addr-note{
+    display:inline-block;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--accent);
+    border:1px solid var(--accent-soft);
+    border-radius:2px;
+    padding:5px 10px;
+  }
+
+  /* ---------- Price block ---------- */
+  .price-block{
+    margin-top:36px;
+    margin-bottom:0;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:28px 28px 24px;
+  }
+  .price-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:22px 28px;
+  }
+  .price-cell .label{
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .price-cell .value{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:clamp(1.35rem,3vw,1.9rem);
+    font-weight:600;
+    line-height:1.1;
+  }
+  .price-cell.primary .value{color:var(--accent);}
+  .price-cell .sub{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-section{
+    padding-top:44px;
+    padding-bottom:0;
+  }
+  .section-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:6px 20px;
+    margin-bottom:16px;
+  }
+  .section-head h2{
+    font-size:1.35rem;
+  }
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+    width:min(78vw,420px);
+  }
+  .gallery img{
+    display:block;
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .more-photos{
+    display:inline-block;
+    margin-top:6px;
+    font-size:0.82rem;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border-bottom:1px solid var(--accent-soft);
+    padding-bottom:2px;
+  }
+  .more-photos:hover{border-bottom-color:var(--accent);}
+
+  /* ---------- Generic section ---------- */
+  section.block{
+    padding-top:52px;
+    padding-bottom:0;
+  }
+  section.block h2{
+    font-size:clamp(1.5rem,3.4vw,2.1rem);
+    margin-bottom:18px;
+  }
+  .prose{
+    max-width:68ch;
+    color:var(--ink-soft);
+  }
+  .prose strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- Snapshot table ---------- */
+  .snapshot{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.94rem;
+  }
+  .snapshot tr{border-bottom:1px solid var(--rule);}
+  .snapshot tr:first-child{border-top:1px solid var(--rule);}
+  .snapshot th{
+    text-align:left;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    padding:13px 18px 13px 0;
+    width:38%;
+    vertical-align:top;
+  }
+  .snapshot td{
+    padding:13px 0;
+    vertical-align:top;
+  }
+
+  /* ---------- Bullet lists ---------- */
+  ul.clean{
+    list-style:none;
+    padding:0;
+    margin:0;
+    max-width:70ch;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:26px;
+    margin-bottom:12px;
+    color:var(--ink-soft);
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:9px;
+    height:1px;
+    background:var(--accent);
+  }
+
+  /* ---------- Exit strategies ---------- */
+  .strategies{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+  }
+  .strategy{
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:22px;
+    background:var(--paper-2);
+  }
+  .strategy h3{
+    font-size:1.1rem;
+    margin-bottom:8px;
+  }
+  .strategy p{
+    margin:0;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Deal terms ---------- */
+  .terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.95rem;
+  }
+  .terms tr{border-bottom:1px solid var(--rule);}
+  .terms tr:first-child{border-top:1px solid var(--rule);}
+  .terms th{
+    text-align:left;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    padding:14px 18px 14px 0;
+    width:38%;
+    vertical-align:top;
+  }
+  .terms td{padding:14px 0;vertical-align:top;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    margin-top:64px;
+    margin-bottom:0;
+    background:var(--band);
+    color:var(--band-ink);
+    padding:56px 0;
+  }
+  .cta-band h2{
+    font-size:clamp(1.7rem,4vw,2.6rem);
+    max-width:24ch;
+    color:var(--band-ink);
+  }
+  .cta-band p{
+    margin-top:16px;
+    max-width:60ch;
+    color:#d9cfc0;
+  }
+  .cta-contacts{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 40px;
+    align-items:baseline;
+  }
+  .cta-contacts a{
+    color:var(--band-ink);
+    text-decoration:none;
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:clamp(1.2rem,3vw,1.6rem);
+    border-bottom:1px solid rgba(246,241,232,0.4);
+    padding-bottom:2px;
+  }
+  .cta-contacts a:hover{border-bottom-color:var(--band-ink);}
+  .cta-contacts .who{
+    font-family:'Inter',sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#b8ab98;
+    display:block;
+    margin-bottom:6px;
+  }
+
+  /* ---------- Disclosure ---------- */
+  .disclosure{
+    padding-top:44px;
+    padding-bottom:56px;
+  }
+  .disclosure h2{
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .disclosure p{
+    font-size:0.82rem;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:80ch;
+  }
+
+  @media (max-width:640px){
+    .gallery img{height:220px;}
+    .price-block{padding:22px 20px 18px;}
+    .snapshot th,.terms th{width:44%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=a44d12cd-1217-402d-8568-8f520d3ac63c&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fa44d12cd-1217-402d-8568-8f520d3ac63c.html">Request the Address</a></div></noscript>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo <span>LLC</span></div>
+    <div class="deal-code">Deal NC-18 (SFH) &middot; Assignment of Contract</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Single Family &middot; Fix and Flip &middot; Buy and Hold</div>
+      <h1>Sound Views in Zone X, Ten Minutes from the Outer Banks</h1>
+      <p class="lede">Coastal property with water views usually comes with a flood zone and an insurance bill that kills the deal. Not this one. This 4 bed, 3 bath ranch in Point Harbor, NC has sound views, sits steps from the water, and is in Flood Zone X.</p>
+      <div class="loc-line">
+        <span>Point Harbor, NC 27964</span>
+        <span class="dot">&bull;</span>
+        <span>Currituck County</span>
+        <span class="dot">&bull;</span>
+        <span class="addr-note">Address available upon request</span>
+      </div>
+
+      <!-- PRICE BLOCK -->
+      <div class="price-block">
+        <div class="price-grid">
+          <div class="price-cell primary">
+            <div class="label">Asking Price</div>
+            <div class="value">$265,609</div>
+          </div>
+          <div class="price-cell">
+            <div class="label">ARV</div>
+            <div class="value">$549,246</div>
+            <div class="sub">Estimated retail value, based on 4 nearby Point Harbor sold comps</div>
+          </div>
+          <div class="price-cell">
+            <div class="label">Spread</div>
+            <div class="value">$283,637</div>
+          </div>
+          <div class="price-cell">
+            <div class="label">Discount to ARV</div>
+            <div class="value">52%</div>
+          </div>
+          <div class="price-cell">
+            <div class="label">Estimated Rent</div>
+            <div class="value">$2,980&ndash;$3,640</div>
+            <div class="sub">Per month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Photo Gallery</h2>
+        <a class="more-photos" href="https://drive.google.com/drive/folders/1p2AOe9Unb8mOVYN_k5XgiU6bYLfHhj6C" target="_blank" rel="noopener">View full photo set</a>
+      </div>
+      <div class="gallery">
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/1.webp" alt="Point Harbor property photo 1" decoding="async" fetchpriority="high" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/2.webp" alt="Point Harbor property photo 2" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/3.webp" alt="Point Harbor property photo 3" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/4.webp" alt="Point Harbor property photo 4" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/5.webp" alt="Point Harbor property photo 5" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/6.webp" alt="Point Harbor property photo 6" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/7.webp" alt="Point Harbor property photo 7" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/8.webp" alt="Point Harbor property photo 8" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/9.webp" alt="Point Harbor property photo 9" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/10.webp" alt="Point Harbor property photo 10" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/11.webp" alt="Point Harbor property photo 11" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/12.webp" alt="Point Harbor property photo 12" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/13.webp" alt="Point Harbor property photo 13" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/14.webp" alt="Point Harbor property photo 14" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/15.webp" alt="Point Harbor property photo 15" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/16.webp" alt="Point Harbor property photo 16" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/17.webp" alt="Point Harbor property photo 17" decoding="async" loading="lazy" width="475" height="600"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/18.webp" alt="Point Harbor property photo 18" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/19.webp" alt="Point Harbor property photo 19" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/20.webp" alt="Point Harbor property photo 20" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/21.webp" alt="Point Harbor property photo 21" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/22.webp" alt="Point Harbor property photo 22" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/23.webp" alt="Point Harbor property photo 23" decoding="async" loading="lazy" width="800" height="500"></figure>
+        <figure><img src="/deals/a44d12cd-1217-402d-8568-8f520d3ac63c/photos/24.webp" alt="Point Harbor property photo 24" decoding="async" loading="lazy" width="800" height="500"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="block">
+    <div class="wrap">
+      <h2>The Opportunity</h2>
+      <div class="prose">
+        <p>It&rsquo;s 1,950 sqft on one level at the end of a quiet street, about 10 minutes from Kitty Hawk and the Outer Banks. It needs work, and that&rsquo;s where your profit comes from. Estimated retail value is $549,246. Your price is $265,609. That leaves $283,637 on the table for the buyer who moves first.</p>
+        <p>This is an <strong>assignment of contract</strong>. Suede Buffalo LLC is marketing and assigning its contract rights only &mdash; it is not the owner of record and is not acting as a licensed real estate agent or broker in North Carolina.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SNAPSHOT -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Property Snapshot</h2>
+      <table class="snapshot">
+        <tbody>
+          <tr><th>Location</th><td>Point Harbor, NC 27964, Currituck County</td></tr>
+          <tr><th>Type</th><td>Single Family Residence, ranch style</td></tr>
+          <tr><th>Beds / Baths</th><td>4 bed / 3 bath</td></tr>
+          <tr><th>Size</th><td>1,950 sqft, single story</td></tr>
+          <tr><th>Lot</th><td>0.26 acre</td></tr>
+          <tr><th>Year Built</th><td>1970</td></tr>
+          <tr><th>Exterior</th><td>Masonry exterior</td></tr>
+          <tr><th>Roof</th><td>Composition shingle roof</td></tr>
+          <tr><th>HVAC</th><td>Central air, electric heat</td></tr>
+          <tr><th>Fireplace</th><td>Yes</td></tr>
+          <tr><th>Carport</th><td>Yes</td></tr>
+          <tr><th>Zoning</th><td>SFM</td></tr>
+          <tr><th>HOA</th><td>No HOA</td></tr>
+          <tr><th>Annual Property Taxes</th><td>Approx. $1,620</td></tr>
+          <tr><th>Flood Zone</th><td>Zone X, outside the Special Flood Hazard Area (FEMA FIRM panel 3720984600K, effective December 21, 2018)</td></tr>
+          <tr><th>Condition</th><td>Fixer, needs TLC</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- WHY THIS ONE MOVES -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Why This One Moves</h2>
+      <ul class="clean">
+        <li>Sound views in Zone X, so federal flood insurance is not required</li>
+        <li>Four bedrooms and three baths on one level &mdash; a layout retail buyers and renters both want</li>
+        <li>Masonry construction holds up well on the coast</li>
+        <li>Low taxes and no HOA keep holding costs down</li>
+        <li>Quiet end-of-street location with the water steps away</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Location</h2>
+      <ul class="clean">
+        <li>About 10 minutes to the Outer Banks and Kitty Hawk beaches, shops and restaurants</li>
+        <li>Less than a mile to Sound Park with a boat launch, tennis courts and a playground</li>
+        <li>Currituck County Schools</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXIT STRATEGIES -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Exit Strategies</h2>
+      <div class="strategies">
+        <div class="strategy">
+          <h3>Fix and Flip</h3>
+          <p>Renovate and resell toward the $549,246 retail value.</p>
+        </div>
+        <div class="strategy">
+          <h3>Buy and Hold</h3>
+          <p>Rent in the $2,980 to $3,640 per month range.</p>
+        </div>
+        <div class="strategy">
+          <h3>Coastal Rental</h3>
+          <p>Close to the Outer Banks, with short term rental potential subject to county rules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEAL TERMS -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Deal Terms</h2>
+      <table class="terms">
+        <tbody>
+          <tr><th>Deal Structure</th><td>Direct deal, no daisy chains</td></tr>
+          <tr><th>Financing</th><td>Cash or hard money</td></tr>
+          <tr><th>EMD</th><td>$10,000 nonrefundable</td></tr>
+          <tr><th>COE</th><td>On or before December 23, 2026</td></tr>
+          <tr><th>Title</th><td>Lowry Law Firm</td></tr>
+          <tr><th>TC Fee</th><td>$425 TC fee paid by buyer</td></tr>
+          <tr><th>Closing Costs</th><td>Buyer pays all closing costs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Don&rsquo;t Sleep on This</h2>
+      <p>Sound views, Zone X, four bedrooms, minutes from the Outer Banks and $283,637 in spread. Closing is December 23, so the clock is already running. Call or text now to set up your walkthrough or submit your offer.</p>
+      <div class="cta-contacts">
+        <div>
+          <span class="who">Call or Text</span>
+          <a href="tel:5206336437">520-633-6437</a>
+        </div>
+        <div>
+          <span class="who">Email</span>
+          <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCLOSURE -->
+  <section class="disclosure">
+    <div class="wrap">
+      <h2>Disclosure</h2>
+      <p>Suede Buffalo LLC holds an equitable interest in this property through a purchase contract and is marketing and assigning its contract rights only. Suede Buffalo LLC is not the owner of record and is not acting as a licensed real estate agent or broker in North Carolina. ARV and rent figures are estimates provided for informational purposes. Flood zone is reported as Zone X based on a FEMA map point lookup; lots can straddle zone lines, lenders may still require flood insurance, and buyers should verify with Currituck County, FEMA and their insurance carrier. Buyers must do their own due diligence and verify all information, including water and sewer and short term rental rules, before purchasing. Property is sold as is. Figures have not been independently verified by Suede Buffalo LLC.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
