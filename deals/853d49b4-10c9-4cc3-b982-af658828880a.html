@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL-9 (SFH) — St. Petersburg, FL 33712 | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e8;
+    --paper-2:#efe7d9;
+    --ink:#1f1b16;
+    --ink-soft:#4a423a;
+    --rule:#d8cdba;
+    --accent:#8a4b2a;
+    --accent-soft:#b06a3f;
+    --band:#221d18;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    margin:0;
+  }
+  a{color:var(--accent);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 20px;
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.05rem;
+    font-weight:700;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  .brand span{color:var(--accent);}
+  .topbar .meta{
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:0.74rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,4.6vw,3.35rem);
+    max-width:20ch;
+  }
+  .hero .lede{
+    margin-top:18px;
+    max-width:62ch;
+    font-size:1.06rem;
+    color:var(--ink-soft);
+  }
+  .location-line{
+    margin-top:22px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 18px;
+    align-items:baseline;
+    font-size:0.95rem;
+    color:var(--ink-soft);
+  }
+  .location-line .loc{
+    font-weight:600;
+    color:var(--ink);
+  }
+  .address-note{
+    display:inline-block;
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    color:var(--accent);
+    border:1px solid var(--accent-soft);
+    border-radius:999px;
+    padding:3px 12px;
+    background:#fbf6ee;
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:34px;
+    margin-bottom:10px;
+    border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .priceblock .wrap{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:0;
+    padding-top:0;
+    padding-bottom:0;
+  }
+  .pcell{
+    padding:22px 20px 22px 0;
+    border-right:1px solid var(--rule);
+  }
+  .pcell:last-child{border-right:none;}
+  .pcell .k{
+    font-size:0.7rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .pcell .v{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(1.35rem,2.6vw,1.85rem);
+    font-weight:700;
+    line-height:1.1;
+  }
+  .pcell .v small{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.72rem;
+    font-weight:500;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-top:6px;
+    text-transform:uppercase;
+  }
+  .pcell.primary .v{color:var(--accent);}
+
+  /* ---------- gallery ---------- */
+  .gallery-section{padding-top:34px;padding-bottom:6px;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:3px;
+    background:var(--paper-2);
+  }
+  .gallery figcaption{
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+
+  /* ---------- generic section ---------- */
+  section.block{padding-top:46px;padding-bottom:6px;}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:10px;
+    margin-bottom:24px;
+  }
+  .sec-head h2{
+    font-size:clamp(1.4rem,2.6vw,1.85rem);
+  }
+  .sec-head .num{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:0.85rem;
+    color:var(--accent);
+    letter-spacing:0.1em;
+  }
+  .prose p{margin:0 0 16px;max-width:70ch;}
+  .prose p:last-child{margin-bottom:0;}
+
+  /* ---------- snapshot grid ---------- */
+  .facts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:0 34px;
+  }
+  .fact{
+    padding:12px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .fact .k{
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  .fact .v{
+    font-size:1rem;
+    font-weight:500;
+    margin-top:3px;
+  }
+
+  /* ---------- tables ---------- */
+  .table-scroll{overflow-x:auto;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.94rem;
+  }
+  caption{
+    text-align:left;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    padding-bottom:10px;
+  }
+  th,td{
+    text-align:left;
+    padding:11px 14px 11px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  th{
+    font-size:0.7rem;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    border-bottom:1px solid var(--ink);
+    white-space:nowrap;
+  }
+  td.num,th.num{text-align:right;padding-right:0;white-space:nowrap;}
+  .terms td:first-child{
+    font-weight:600;
+    width:38%;
+    white-space:nowrap;
+  }
+  .table-note{
+    font-size:0.86rem;
+    color:var(--ink-soft);
+    margin-top:14px;
+    max-width:70ch;
+  }
+  .subhead{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.1rem;
+    font-weight:600;
+    margin:30px 0 12px;
+  }
+  .subhead:first-of-type{margin-top:0;}
+
+  /* ---------- lists ---------- */
+  ul.clean{
+    list-style:none;
+    margin:0;
+    padding:0;
+    max-width:72ch;
+  }
+  ul.clean li{
+    position:relative;
+    padding:10px 0 10px 26px;
+    border-bottom:1px solid var(--rule);
+  }
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:19px;
+    width:8px;
+    height:8px;
+    background:var(--accent);
+    transform:rotate(45deg);
+  }
+  .exit-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+  }
+  .exit-card{
+    border:1px solid var(--rule);
+    background:#fbf6ee;
+    padding:20px 20px 18px;
+    border-radius:3px;
+  }
+  .exit-card h3{
+    font-size:1.05rem;
+    margin-bottom:6px;
+  }
+  .exit-card p{
+    margin:0;
+    font-size:0.93rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- cta band ---------- */
+  .cta{
+    margin-top:56px;
+    background:var(--band);
+    color:#f3ece1;
+  }
+  .cta .wrap{
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta .eyebrow{color:#d99a6c;}
+  .cta h2{
+    font-size:clamp(1.7rem,3.6vw,2.6rem);
+    color:#f8f3ea;
+    max-width:24ch;
+  }
+  .cta p{
+    margin:16px 0 0;
+    max-width:60ch;
+    color:#cfc4b5;
+  }
+  .cta .contact{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+    align-items:baseline;
+  }
+  .cta .contact a{
+    color:#f8f3ea;
+    text-decoration:none;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:clamp(1.2rem,2.4vw,1.6rem);
+    font-weight:600;
+    border-bottom:1px solid #8a7a66;
+    padding-bottom:2px;
+  }
+  .cta .contact a:hover{border-bottom-color:#f8f3ea;}
+  .cta .contact .lbl{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#a99b89;
+    margin-bottom:4px;
+    border:none;
+    padding:0;
+  }
+
+  /* ---------- disclosure ---------- */
+  .disclosure{
+    background:var(--paper-2);
+    border-top:1px solid var(--rule);
+  }
+  .disclosure .wrap{
+    padding-top:34px;
+    padding-bottom:40px;
+  }
+  .disclosure h2{
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-family:"Inter",sans-serif;
+    font-weight:700;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .disclosure p{
+    font-size:0.84rem;
+    color:var(--ink-soft);
+    max-width:88ch;
+    margin:0 0 10px;
+  }
+  .disclosure p:last-child{margin-bottom:0;}
+
+  @media (max-width:760px){
+    .priceblock .wrap{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .pcell{
+      padding:18px 16px 18px 0;
+    }
+    .pcell:nth-child(2){border-right:none;}
+    .pcell:nth-child(1),.pcell:nth-child(2){border-bottom:1px solid var(--rule);}
+    .gallery img{height:220px;}
+    .terms td:first-child{white-space:normal;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=853d49b4-10c9-4cc3-b982-af658828880a&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F853d49b4-10c9-4cc3-b982-af658828880a.html">Request the Address</a></div></noscript>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo <span>LLC</span></div>
+    <div class="meta">Assignment of Contract &nbsp;·&nbsp; Deal FL-9 (SFH)</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">South St. Pete · Block Construction · 2019 Roof</div>
+      <h1>South St. Pete Block Home With a 2019 Roof and a $130K Spread</h1>
+      <p class="lede">A 1955 block 3 bed 2 bath in St. Petersburg 33712 on a 0.21 acre lot. The roof was done in 2019, the electrical and plumbing are in good shape, and it's in Flood Zone X. ARV is $450,000 plus. Your price is $319,990.</p>
+      <div class="location-line">
+        <span class="loc">St. Petersburg, FL 33712</span>
+        <span>Pinellas County</span>
+        <span>Single Family</span>
+        <span class="address-note">Address available upon request</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="priceblock">
+    <div class="wrap">
+      <div class="pcell primary">
+        <div class="k">Asking Price</div>
+        <div class="v">$325,990<small>Assignment price</small></div>
+      </div>
+      <div class="pcell">
+        <div class="k">ARV</div>
+        <div class="v">$450,000<small>Plus</small></div>
+      </div>
+      <div class="pcell">
+        <div class="k">Spread</div>
+        <div class="v">$130,010<small>29% discount to ARV</small></div>
+      </div>
+      <div class="pcell">
+        <div class="k">Rehab Estimate</div>
+        <div class="v">$23,000<small>Buyer to verify</small></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="gallery">
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/1.webp" alt="Photo of the St. Petersburg single family home — exterior view" decoding="async" fetchpriority="high" width="800" height="600"><figcaption>Photo 01</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/2.webp" alt="Photo of the St. Petersburg single family home — exterior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 02</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/3.webp" alt="Photo of the St. Petersburg single family home — exterior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 03</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/4.webp" alt="Photo of the St. Petersburg single family home — exterior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 04</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/5.webp" alt="Photo of the St. Petersburg single family home — exterior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 05</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/6.webp" alt="Photo of the St. Petersburg single family home — exterior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 06</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/7.webp" alt="Photo of the St. Petersburg single family home — exterior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 07</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/8.webp" alt="Photo of the St. Petersburg single family home — exterior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 08</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/9.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 09</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/10.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 10</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/11.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 11</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/12.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 12</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/13.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 13</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/14.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 14</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/15.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 15</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/16.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 16</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/17.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 17</figcaption></figure>
+        <figure><img src="/deals/853d49b4-10c9-4cc3-b982-af658828880a/photos/18.webp" alt="Photo of the St. Petersburg single family home — interior view" decoding="async" loading="lazy" width="450" height="600"><figcaption>Photo 18</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2>The Deal</h2></div>
+      <div class="prose">
+        <p>Block construction, Zone X and a newer roof in St. Pete is the combination investors look for. A tenant is in place now, and the property is delivered vacant at close with no holdback. We're dealing direct with the seller. Close by December 27 and the spread is yours.</p>
+        <p>This is an assignment of contract — Suede Buffalo LLC holds an equitable interest in the property and is assigning its contract rights. It is not a direct sale from the owner, and Suede Buffalo LLC is not acting as a licensed real estate agent or broker.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>The Numbers</h2></div>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><td>Asking Price</td><td class="num">$325,990</td></tr>
+            <tr><td>ARV</td><td class="num">$450,000 plus</td></tr>
+            <tr><td>Spread</td><td class="num">$130,010</td></tr>
+            <tr><td>Discount to ARV</td><td class="num">29 percent</td></tr>
+            <tr><td>Rehab Estimate</td><td class="num">$23,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2>Property Snapshot</h2></div>
+      <div class="facts">
+        <div class="fact"><div class="k">Location</div><div class="v">St. Petersburg, FL 33712</div></div>
+        <div class="fact"><div class="k">County</div><div class="v">Pinellas County</div></div>
+        <div class="fact"><div class="k">Property Type</div><div class="v">Single Family Residence</div></div>
+        <div class="fact"><div class="k">Beds / Baths</div><div class="v">3 bed · 2 bath</div></div>
+        <div class="fact"><div class="k">Living Area</div><div class="v">1,244 sqft per tax records</div></div>
+        <div class="fact"><div class="k">Lot Size</div><div class="v">0.21 acre (9,422 sqft)</div></div>
+        <div class="fact"><div class="k">Year Built</div><div class="v">1955</div></div>
+        <div class="fact"><div class="k">Construction</div><div class="v">Block construction</div></div>
+        <div class="fact"><div class="k">Flood Zone</div><div class="v">Zone X — not in a flood zone</div></div>
+        <div class="fact"><div class="k">Occupancy</div><div class="v">Currently tenant occupied; delivered vacant at close, no holdback</div></div>
+        <div class="fact"><div class="k">Deal Types</div><div class="v">Fix and Flip · Buy and Hold</div></div>
+        <div class="fact"><div class="k">Financing</div><div class="v">Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>Condition</h2></div>
+      <p class="table-note" style="margin-top:0;margin-bottom:18px;">Seller reported.</p>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><td>Roof</td><td>2019</td></tr>
+            <tr><td>HVAC</td><td>Newer window units, no central air reported</td></tr>
+            <tr><td>Electrical</td><td>Good condition</td></tr>
+            <tr><td>Plumbing</td><td>Good condition</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">05</span><h2>Comparable Sales</h2></div>
+
+      <h3 class="subhead">Comps</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Address</th><th>Sold</th><th>Date</th><th>Beds / Baths</th><th class="num">Sqft</th><th>Construction</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2411 Covina Way S, St Petersburg FL 33712</td><td>$450,000</td><td>07/06/2026</td><td>3 bed / 1 bath</td><td class="num">1,253</td><td>Block</td></tr>
+            <tr><td>2308 Fairway Avenue S, St Petersburg FL 33712</td><td>$380,000</td><td>03/12/2026</td><td>2 bed / 2 bath</td><td class="num">1,053</td><td>Block</td></tr>
+            <tr><td>2235 Anastasia Way S, St Petersburg FL 33712</td><td>$555,000</td><td>07/06/2026</td><td>3 bed / 2 bath</td><td class="num">1,406</td><td>Block</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Comp range: $380,000 to $555,000, all block construction in the same zip.</p>
+
+      <h3 class="subhead">As-Is Comps</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Address</th><th>Sold</th><th>Date</th><th>Beds / Baths</th><th class="num">Sqft</th><th>Built</th><th>Distance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4330 31st St S, St Petersburg FL 33712 <em>(best as-is comp)</em></td><td>$210,000</td><td>10/20/2026</td><td>1 bed / 2 bath</td><td class="num">1,218</td><td>1959</td><td>0.5 mi away</td></tr>
+            <tr><td>5327 Cordova Way S, St Petersburg FL 33712</td><td>$350,000</td><td>09/11/2026</td><td>3 bed / 2 bath</td><td class="num">1,592</td><td>1964</td><td>0.3 mi away</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">Renovated Comps</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Address</th><th>Sold</th><th>Date</th><th>Beds / Baths</th><th class="num">Sqft</th><th>Built</th><th>Distance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2411 Covina Way S, St Petersburg FL 33712 <em>(best renovated comp)</em></td><td>$450,000</td><td>07/06/2026</td><td>3 bed / 1 bath</td><td class="num">1,253</td><td>1950</td><td>0.4 mi away</td></tr>
+            <tr><td>2235 Anastasia Way S, St Petersburg FL 33712</td><td>$555,000</td><td>09/10/2026</td><td>3 bed / 2 bath</td><td class="num">1,406</td><td>1970</td><td>0.3 mi away</td></tr>
+            <tr><td>2918 46th Ave S, St Petersburg FL 33712</td><td>$450,000</td><td>01/21/2026</td><td>3 bed / 2 bath</td><td class="num">1,277</td><td>1972</td><td>0.4 mi away</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">The best comps are the closest match to the subject in size and age.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">06</span><h2>Why This One Moves</h2></div>
+      <ul class="clean">
+        <li>Block construction with a 2019 roof, so the big ticket items are already handled</li>
+        <li>Zone X in St. Pete keeps insurance in check for your end buyer</li>
+        <li>The subject has a second bath that the $450,000 Covina Way comp doesn't have</li>
+        <li>Delivered vacant, so there's no tenant to deal with after closing</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">07</span><h2>Exit Strategies</h2></div>
+      <div class="exit-grid">
+        <div class="exit-card">
+          <h3>Fix and Flip</h3>
+          <p>Update and resell toward the $450,000 plus ARV.</p>
+        </div>
+        <div class="exit-card">
+          <h3>Buy and Hold</h3>
+          <p>A block home in a strong St. Pete rental market.</p>
+        </div>
+        <div class="exit-card">
+          <h3>BRRRR</h3>
+          <p>Rehab, rent, refinance on the ARV and pull capital back out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">08</span><h2>Deal Terms</h2></div>
+      <div class="table-scroll">
+        <table class="terms">
+          <tbody>
+            <tr><td>Deal Structure</td><td>Direct deal, no daisy chains</td></tr>
+            <tr><td>Financing</td><td>Cash or hard money</td></tr>
+            <tr><td>EMD</td><td>$5,000 nonrefundable</td></tr>
+            <tr><td>COE</td><td>On or before December 27, 2026</td></tr>
+            <tr><td>Title</td><td>Albatross Title</td></tr>
+            <tr><td>Access</td><td>By appointment</td></tr>
+            <tr><td>TC Fee</td><td>$425 TC fee paid by buyer</td></tr>
+            <tr><td>Closing Costs</td><td>Buyer pays all closing costs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="eyebrow">Don't Sleep On This</div>
+    <h2>Block, Zone X, 2019 roof, vacant at close and $130,010 in spread in St. Pete.</h2>
+    <p>Call or text now to set up your walkthrough or submit your offer. Address available upon request.</p>
+    <div class="contact">
+      <a href="tel:520-633-6437"><span class="lbl">Call or Text</span>520-633-6437</a>
+      <a href="mailto:info@sendmybuyer.com"><span class="lbl">Email</span>info@sendmybuyer.com</a>
+    </div>
+  </div>
+</section>
+
+<footer class="disclosure">
+  <div class="wrap">
+    <h2>Disclosure</h2>
+    <p>Suede Buffalo LLC holds an equitable interest in this property and is assigning its contract rights. Suede Buffalo LLC is not acting as a licensed real estate agent or broker. ARV figures are estimates provided for informational purposes. Condition items are seller reported and have not been independently verified. Buyers must do their own due diligence and verify all information before purchasing. Property is sold as is. Flood zone is reported as Zone X; buyers should independently verify with Pinellas County and FEMA.</p>
+    <p>Figures on this page have not been independently verified by Suede Buffalo LLC.</p><script src="/rep-link.js" defer></script>
