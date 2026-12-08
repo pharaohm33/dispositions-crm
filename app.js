@@ -1166,6 +1166,58 @@ function renderRepDeals() {
   });
 }
 
+// The listing's own buyer-profit check (verdict words and the flip / rental math), copied word for word by the browser agent into the deal's
+// BuyerNumbers cell as JSON. ADMIN ONLY: the backend removes it from every non-admin response (applyAddressSecrecy), so this renders nothing
+// for anyone else; every block says so, so it is never mistaken for something a rep or buyer sees.
+function parseBuyerNumbers(d) {
+  if (!d || !d.BuyerNumbers) return null;
+  try {
+    const o = JSON.parse(d.BuyerNumbers);
+    return o && ((o.summary && o.flip) || o.listed) ? o : null;
+  } catch (e) { return null; }
+}
+const ADMIN_ONLY_PILL = '<span class="status-pill status-default" title="Only an admin sees this">Admin only</span>';
+// How long the deal has been on the source page, as that page says it; when the page does not say, the date the agent added the deal here.
+function buyerNumbersListedText(b) {
+  const l = b.listed || {};
+  if (l.text) return "Listed " + l.text + " on the source page" + (b.seen ? " (read " + b.seen + ")" : "");
+  return "Added to SendMyBuyer " + (b.seen || "") + " (the source page does not show how long it has been listed)";
+}
+function buyerNumbersRowText(row) { return row ? [row.label, row.note, row.value].filter(Boolean).join(" \u00b7 ") : ""; }
+function buyerNumbersLineHtml(d) {
+  const b = parseBuyerNumbers(d);
+  if (!b) return "";
+  const profit = ((b.flip || {}).rows || []).find(function (r) { return /^profit$/i.test(r.label); });
+  const cash = ((b.rental || {}).rows || []).find(function (r) { return /^cash flow$/i.test(r.label); });
+  const parts = [(b.headline || []).join(" \u00b7 ")];
+  if (profit) parts.push(buyerNumbersRowText(profit) + (b.flip.result ? " \u00b7 " + b.flip.result : ""));
+  if (cash) parts.push(buyerNumbersRowText(cash) + ((b.rental || {}).result ? " \u00b7 " + b.rental.result : ""));
+  if (b.exit_risk && b.exit_risk.level) parts.push("Exit risk " + b.exit_risk.level);
+  parts.push(buyerNumbersListedText(b));
+  return '<div class="small-muted buyer-numbers-line" style="margin-top:4px;">' + ADMIN_ONLY_PILL + " " + parts.filter(Boolean).map(esc).join(" &nbsp;|&nbsp; ") + "</div>";
+}
+function buyerNumbersTabHtml(title, tab) {
+  if (!tab || !(tab.rows || []).length) return "";
+  return '<div style="margin-top:8px;"><strong>' + esc(title) + "</strong>" +
+    tab.rows.map(function (r) {
+      return '<div style="display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--border, #ddd); padding:3px 0;"><span>' + esc(r.label) +
+        (r.note ? '<br><span class="small-muted">' + esc(r.note) + "</span>" : "") + "</span><span>" + esc(r.value) + "</span></div>";
+    }).join("") +
+    (tab.result ? "<div><strong>" + esc(tab.result) + "</strong></div>" : "") +
+    (tab.limit ? '<div class="small-muted">' + esc(tab.limit) + "</div>" : "") + "</div>";
+}
+function buyerNumbersPanelHtml(d) {
+  const b = parseBuyerNumbers(d);
+  if (!b) return "";
+  return '<div class="banner info buyer-numbers-panel" style="margin-top:12px;"><div><strong>' + (b.flip ? "Buyer profit check" : "Listing notes") + '</strong> ' + ADMIN_ONLY_PILL +
+    (b.seen && b.flip ? ' <span class="small-muted">copied ' + esc(b.seen) + "</span>" : "") + "</div>" +
+    '<div class="small-muted">' + esc(buyerNumbersListedText(b)) + "</div>" +
+    (b.headline || []).map(function (h) { return "<div><strong>" + esc(h) + "</strong></div>"; }).join("") +
+    buyerNumbersTabHtml("Flip", b.flip) + buyerNumbersTabHtml("Rental", b.rental) +
+    (b.exit_risk && b.exit_risk.level ? '<div style="margin-top:8px;"><strong>Exit risk</strong> ' + esc(b.exit_risk.level) + (b.exit_risk.note ? '<br><span class="small-muted">' + esc(b.exit_risk.note) + "</span>" : "") + "</div>" : "") +
+    "</div>";
+}
+
 function dealCardHtml(d) {
     // Deal Code stays visible here no matter what -- it's the one label
     // that also shows on this buyer's Buyer Leads / Pitches tab (which
@@ -1203,6 +1255,7 @@ function dealCardHtml(d) {
       countyLine +
       (dealTypeTags ? '<div style="margin-top:4px;">' + dealTypeTags + '</div>' : "") +
       (financialsLine ? '<div class="small-muted" style="margin-top:2px;">' + financialsLine + '</div>' : "") +
+      buyerNumbersLineHtml(d) +
       '<div class="meta">' + esc(d.AssetType || "") +
       ' <span class="status-pill ' + statusClass(d.Status) + '">' + esc(d.Status || "") + '</span>' +
       (d.addressGranted ? ' <span class="status-pill status-active-match">Address disclosed</span>' : "") + '</div>' +
@@ -1322,6 +1375,7 @@ async function openRepDealDetail(dealId) {
       (deal.AsIsValue ? '<div><strong>As-Is Value:</strong> ' + esc(formatAdminMoney(deal.AsIsValue)) + '</div>' : "") +
       (deal.AsIsValue ? '<div><strong>As-Is Equity:</strong> ' + formatAsIsEquity(deal.AsIsEquity) + '</div>' : "") +
       (deal.FinancingType ? '<div><strong>Financing Type:</strong> ' + esc(deal.FinancingType) + '</div>' : "") +
+      buyerNumbersPanelHtml(deal) +
       dealDescriptionWithLinkHtml(deal) +
       (deal.GeneralDriveLink ? '<div style="margin-top:8px;"><a href="' + esc(deal.GeneralDriveLink) + '" target="_blank" rel="noopener">Open Drive Folder</a></div>' : "") +
       addressRevealHtml(deal) +
@@ -3045,7 +3099,7 @@ function renderAdminDeals() {
     return '<tr class="clickable" data-deal-id="' + esc(d.DealID) + '">' +
       '<td>' + (d.DealCode ? esc(d.DealCode) : "&mdash;") + ((d.Locked === true || d.Locked === "TRUE") ? ' <span class="status-pill status-dead-match" title="Bulk sweeps skip this deal">Locked</span>' : "") +
         (matchingBuyers.length > 0 ? ' <span class="status-pill status-active-match" title="' + esc(matchingBuyers.map(function (r) { return r.name; }).join(", ")) + '">' + matchingBuyers.length + ' buyer' + (matchingBuyers.length === 1 ? "" : "s") + ' match</span>' : "") + '</td>' +
-      '<td>' + esc(d.Address) + (d.City ? ", " + esc(d.City) : "") + (dealTypeTagsHtml(d.DealTypes) ? '<div style="margin-top:4px;">' + dealTypeTagsHtml(d.DealTypes) + '</div>' : "") + '</td>' +
+      '<td>' + esc(d.Address) + (d.City ? ", " + esc(d.City) : "") + (dealTypeTagsHtml(d.DealTypes) ? '<div style="margin-top:4px;">' + dealTypeTagsHtml(d.DealTypes) + '</div>' : "") + buyerNumbersLineHtml(d) + '</td>' +
       '<td>' + esc(d.AssetType || "") + '</td>' +
       '<td>' + esc(d.Price ? formatAdminMoney(d.Price) : "") +
         (function () {
@@ -3329,6 +3383,7 @@ document.getElementById("regenerate-all-pages-btn").addEventListener("click", as
 });
 
 function openDealModal() {
+  document.getElementById("deal-buyer-numbers-input").value = "";
   document.getElementById("deal-code-input").value = "";
   document.getElementById("deal-address-input").value = "";
   document.getElementById("deal-city-input").value = "";
@@ -3408,6 +3463,7 @@ document.getElementById("deal-modal-save").addEventListener("click", async funct
     generalDriveLink: document.getElementById("deal-general-drive-input").value.trim(),
     sensitiveDriveLink: document.getElementById("deal-sensitive-drive-input").value.trim(),
     adminPrivateNotes: document.getElementById("deal-admin-notes-input").value.trim(),
+    buyerNumbers: document.getElementById("deal-buyer-numbers-input").value.trim(),
     sourceLink: document.getElementById("deal-source-link-input").value.trim(),
     picturesLink: document.getElementById("deal-pictureslink-input").value.trim(),
     companyName: document.getElementById("deal-companyname-input").value.trim(),
@@ -3558,6 +3614,7 @@ function renderAdminDealDetail(deal, allReps, assignedUsernames, buyers, fbReque
     '<div class="nav-row" style="justify-content:flex-end;">' +
       '<button class="btn secondary small" id="save-financials-btn">Save Financials</button>' +
     '</div>' +
+    buyerNumbersPanelHtml(deal) +
 
     '<div class="section-title">Deals They\'re Specifically Told To Work On</div>' +
     '<p class="small-muted">Team members with "all-deal access" can already see every deal and don\'t need to be listed here. Admin already has access to every deal regardless of this list — assigning yourself here is just a marker for the team that you\'re personally on this one too, reflected as "Admin" (plus however many other reps) in the deals table.</p>' +

@@ -26,6 +26,7 @@ A deal is one row in the Deals sheet. The fields that matter to the rules:
 
 - `DealID` (UUID), `DealCode` (for example `NC-14`: state plus a running number), `Status` (Active, Dead, Sold and others), `Address`, `Description`.
 - `SourceLink`: the link to the original listing. It is **admin-only data**. It is never shown on a public page (LEAK-1, LEAK-2).
+- `BuyerNumbers`: the listing's own buyer-profit check, copied word for word by the browser agent (verdict such as "Tight for flippers", the flip and rental math, exit risk), stored as JSON text. **Admin-only data**: `applyAddressSecrecy` removes it from every non-admin response, so reps and buyers never receive it. It also holds how long the deal has been on the source page as that page says it ("listed 6 days ago"), or when the page does not say, the date the agent added the deal (land has no verdict box, so it holds only this). Admin sees it on the deal card and in the deal detail, marked "Admin only". The deal-page builder never reads it (LEAK-5). The agent also passes a short summary of it to the Outreach Hub for choosing which deals to push.
 - `CompanyName`, `ContactPhone`, `ContactEmail`: what buyers see as the contact. Defaults are Suede Buffalo LLC's own details. They must never be a link (LEAK-4, LEAK-3).
 - `ArtifactPhotoPaths`, `PublicPageUrl`: the published photos and the public page `deals/<DealID>.html`.
 

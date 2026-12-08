@@ -35,6 +35,14 @@
       "where": "Deals sheet"
     },
     {
+      "id": "LEAK-5",
+      "group": "Source privacy",
+      "check": "offline",
+      "title": "The buyer-profit check is admin-only",
+      "why": "The listing's buyer-profit check (verdict words and the flip / rental math, column BuyerNumbers) is the owner's own research for choosing which deals to push. applyAddressSecrecy removes it from every non-admin response, the public deal page builder never reads it, and no public deal page carries it.",
+      "where": "backend/Code.gs (DEAL_COLUMNS, applyAddressSecrecy, generateDealPageHtml), deals/*.html"
+    },
+    {
       "id": "PHONE-1",
       "group": "Contact numbers",
       "check": "offline",

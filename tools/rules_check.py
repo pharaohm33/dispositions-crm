@@ -102,6 +102,28 @@ def backend_scrubs():
         ok("LEAK-3", "scrub helpers present and applied on create and edit")
 
 
+@rule("LEAK-5")
+def buyer_numbers_admin_only():
+    code = read("backend/Code.gs")
+    miss = []
+    cols = re.search(r"const DEAL_COLUMNS = \[.*?\];", code, re.S)
+    if not cols or "'BuyerNumbers'" not in cols.group(0):
+        miss.append("BuyerNumbers is not a Deals column")
+    sec = re.search(r"function applyAddressSecrecy\(.*?\n\}\n", code, re.S)
+    if not sec or "delete copy.BuyerNumbers" not in sec.group(0):
+        miss.append("applyAddressSecrecy does not delete BuyerNumbers")
+    page = re.search(r"function generateDealPageHtml\(.*?\n\}\n", code, re.S)
+    if page and "BuyerNumbers" in page.group(0):
+        miss.append("generateDealPageHtml reads BuyerNumbers")
+    leaked = [f for f in deal_pages() if re.search(r"flippers want|landlords want|Exit risk", read("deals/" + f))]
+    if leaked:
+        miss.append("buyer-profit words in public deal page(s): " + ", ".join(leaked[:8]))
+    if miss:
+        fail("LEAK-5", "; ".join(miss))
+    else:
+        ok("LEAK-5", "BuyerNumbers is stripped for non-admins and absent from the %d public deal pages" % len(deal_pages()))
+
+
 @rule("PHOTO-1")
 def photo_numbering():
     bad = []

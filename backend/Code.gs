@@ -35,7 +35,7 @@
  * otherwise sit in the browser's network tab regardless of what's rendered.
  * getMyPitches (buyer-leads calling list) never includes Address at all --
  * grants are deal-detail-only, not plumbed into the calling-list pitch view.
- * AdminPrivateNotes and SourceLink on a Deal get the same unconditional
+ * AdminPrivateNotes, SourceLink and BuyerNumbers (the listing's buyer-profit check, copied by the browser agent) on a Deal get the same unconditional
  * admin-only treatment as SensitiveDriveLink (no grant path for those).
  *
  * Buyer leads model: a buyer/LLC on the master calling list (BuyerLeads)
@@ -147,7 +147,10 @@ const DEAL_COLUMNS = ['DealID', 'DealCode', 'Address', 'City', 'State', 'Zip', '
   // resolveDealContactInfo) -- blank on any of these three falls back to
   // the DEFAULT_CONTACT_PHONE/DEFAULT_CONTACT_EMAIL/DEFAULT_COMPANY_NAME
   // Script Properties, for a deal running under a different entity/number.
-  'ContactPhone', 'ContactEmail', 'CompanyName'];
+  'ContactPhone', 'ContactEmail', 'CompanyName',
+  // The marketplace's own buyer-profit check, copied word for word (JSON text, see cleanBuyerNumbers). ADMIN-ONLY like AdminPrivateNotes and
+  // SourceLink: applyAddressSecrecy removes it for every other session, so reps and buyers never receive it.
+  'BuyerNumbers'];
 // Source distinguishes a deliberate, one-deal-at-a-time grant ('manual' --
 // the Access section's "Add Access" dropdown, or "Assign Myself") from one
 // written by the bulk-assign mechanism ('bulk' -- see applyDealAssignMode).
@@ -1514,6 +1517,23 @@ function loadAddressGrantsSet() {
   return set;
 }
 
+// The admin-only notes the agent copies from the listing (the buyer-profit check, and how long it has been listed or else the import date): accepted only as JSON text (or an object) that has the expected parts, and small
+// enough to sit in one cell. Anything else becomes '' so a bad value can never break a read of the Deals sheet. Admin-only (see DEAL_COLUMNS).
+const BUYER_NUMBERS_MAX_CHARS = 6000;
+function cleanBuyerNumbers(v) {
+  if (v === undefined || v === null || v === '') return '';
+  let o = v;
+  if (typeof v === 'string') {
+    try { o = JSON.parse(v); } catch (e) { return ''; }
+  }
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return '';
+  const hasNumbers = o.summary && typeof o.summary === 'object' && o.flip && typeof o.flip === 'object';
+  const hasListed = o.listed && typeof o.listed === 'object' && !Array.isArray(o.listed);   // land has no numbers box but still has how long it has been listed
+  if (!hasNumbers && !hasListed) return '';
+  const text = JSON.stringify(o);
+  return text.length <= BUYER_NUMBERS_MAX_CHARS ? text : '';
+}
+
 // Strips every admin-only field from a deal object for a non-admin session
 // -- SensitiveDriveLink, AdminPrivateNotes, and SourceLink unconditionally,
 // and Address unless this specific rep has been explicitly granted it for
@@ -1529,6 +1549,7 @@ function applyAddressSecrecy(deal, session, grants) {
   delete copy.SensitiveDriveLink;
   delete copy.AdminPrivateNotes;
   delete copy.SourceLink;
+  delete copy.BuyerNumbers;
   return copy;
 }
 
@@ -1585,7 +1606,7 @@ function adminAddDeal(body) {
       'Price': d.price || '', 'ARV': d.arv || '', 'RehabEstimate': d.rehabEstimate || '', 'AsIsValue': d.asIsValue || '',
       'Status': d.status || DEFAULT_STATUSES[0],
       'Description': scrubSource(d.description || ''), 'GeneralDriveLink': d.generalDriveLink || '', 'SensitiveDriveLink': d.sensitiveDriveLink || '',
-      'AdminPrivateNotes': d.adminPrivateNotes || '', 'SourceLink': d.sourceLink || '',
+      'AdminPrivateNotes': d.adminPrivateNotes || '', 'SourceLink': d.sourceLink || '', 'BuyerNumbers': cleanBuyerNumbers(d.buyerNumbers),
       'CreatedAt': now, 'UpdatedAt': now, 'DealTypes': dealTypes.join(', '), 'FinancingType': financingType,
       'ContactPhone': contactInfo.phone, 'ContactEmail': contactInfo.email, 'CompanyName': contactInfo.company
     });

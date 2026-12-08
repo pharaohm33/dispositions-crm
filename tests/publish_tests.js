@@ -248,6 +248,28 @@ resetSignup(); SHEET_ROWS = [{ DealID: 'old1', DealCode: 'IL-2', Status: 'Active
 adminAddDeal({ data: NEWDEAL });
 check('the duplicate check reads the sheet while the lock is held (so a second save cannot slip in between check and write)', LOCK_HELD_AT.read[0] === true && LOCK.acquired === 1 && LOCK.released === 1, LOCK_HELD_AT);
 
+// ---- the buyer-profit check is admin-only data: validated on save, never in what a non-admin receives ----
+var BN = { headline: ['Tight for flippers', 'Landlords would lose money'], flip: { rows: [{ label: 'Profit', note: '4.0% of ARV', value: '$13,321' }], result: 'Tight', limit: '' }, rental: {}, exit_risk: { level: 'Medium', note: '' }, summary: { flip_result: 'Tight' } };
+resetSignup(); adminAddDeal({ data: Object.assign({}, NEWDEAL, { buyerNumbers: JSON.stringify(BN) }) });
+check('buyer numbers sent as JSON text are saved as they came', APPENDED.length === 1 && JSON.stringify(JSON.parse(APPENDED[0].BuyerNumbers)) === JSON.stringify(BN), APPENDED[0]);
+resetSignup(); adminAddDeal({ data: Object.assign({}, NEWDEAL, { buyerNumbers: BN }) });
+check('an object is saved as JSON text too', APPENDED.length === 1 && typeof APPENDED[0].BuyerNumbers === 'string' && JSON.parse(APPENDED[0].BuyerNumbers).summary.flip_result === 'Tight', APPENDED[0]);
+['not json', '[1,2]', '{"summary":{}}', '{"flip":{}}', '{"listed":5}', '{"listed":[1]}', '"text"', 5, null, undefined, '', JSON.stringify({ summary: {}, flip: {}, junk: new Array(7000).join('x') })].forEach(function (bad, i) {
+  resetSignup(); var r = adminAddDeal({ data: Object.assign({}, NEWDEAL, { buyerNumbers: bad }) });
+  check('a bad buyer-numbers value (' + i + ') is stored as blank and the deal is still added', r.ok === true && APPENDED.length === 1 && APPENDED[0].BuyerNumbers === '', { i: i, got: APPENDED[0] && APPENDED[0].BuyerNumbers });
+});
+var LAND = { listed: { text: '6 days ago', days: 6, source: 'page' }, seen: '2026-12-08' };
+resetSignup(); adminAddDeal({ data: Object.assign({}, NEWDEAL, { buyerNumbers: JSON.stringify(LAND) }) });
+check('a land deal (no numbers box) still keeps how long it was listed', APPENDED.length === 1 && JSON.parse(APPENDED[0].BuyerNumbers).listed.text === '6 days ago', APPENDED[0]);
+resetSignup(); adminAddDeal({ data: Object.assign({}, NEWDEAL, { buyerNumbers: JSON.stringify({ listed: { source: 'import' }, seen: '2026-12-08' }) }) });
+check('and so does one whose page did not say (the import date)', APPENDED.length === 1 && JSON.parse(APPENDED[0].BuyerNumbers).listed.source === 'import', APPENDED[0]);
+var DEAL_ROW = { DealID: 'd1', DealCode: 'A-1', City: 'Lakeland', Address: '1 Main St', SourceLink: 'https://x/y', AdminPrivateNotes: 'n', SensitiveDriveLink: 'l', BuyerNumbers: JSON.stringify(BN) };
+var forRep = applyAddressSecrecy(DEAL_ROW, { u: 'sam@x.com' }, {});
+check('a rep never receives the buyer numbers (nor the other admin-only fields)', forRep.BuyerNumbers === undefined && forRep.SourceLink === undefined && forRep.AdminPrivateNotes === undefined && forRep.SensitiveDriveLink === undefined && forRep.DealCode === 'A-1' && forRep.City === 'Lakeland', forRep);
+var forRepGranted = applyAddressSecrecy(DEAL_ROW, { u: 'sam@x.com' }, { 'd1::sam@x.com': true });
+check('not even a rep who was granted the address receives them', forRepGranted.BuyerNumbers === undefined && forRepGranted.Address === '1 Main St', forRepGranted);
+check('the original row is left alone (admin still has it)', DEAL_ROW.BuyerNumbers.length > 10);
+
 resetSignup(); SHEET_ROWS = [{ DealID: 'd1', _row: 2, PublicPageUrl: 'https://x/d1.html' }];
 var rp1 = repSaveRepPage({ dealId: 'd1', fee: '5000', name: 'Sam', phone: '520-555-0100' }, { u: 'sam@x.com' });
 check('a rep\'s first save creates the page under the lock', rp1.ok === true && APPENDED.length === 1 && LOCK_HELD_AT.read[LOCK_HELD_AT.read.length - 1] === true && LOCK_HELD_AT.write[0] === true && LOCK.released === 1, { rp1: rp1 });
