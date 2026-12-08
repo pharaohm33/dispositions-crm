@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL-8 (SFH) — Azalea Park, Orlando, FL | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f3ec;
+    --paper-2:#efe8dc;
+    --ink:#1f1c17;
+    --ink-soft:#4a443b;
+    --rule:#d8cfc0;
+    --accent:#7a3b2e;
+    --accent-soft:#a8563f;
+    --band:#221e19;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+  }
+  a{color:var(--accent);}
+  a:hover{color:var(--accent-soft);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.05rem;
+    font-weight:700;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  .brand span{color:var(--accent);}
+  .topbar .contact-mini{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+  .topbar .contact-mini a{text-decoration:none;font-weight:600;}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:0.75rem;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,4.6vw,3.3rem);
+    margin:0 0 10px;
+  }
+  .hero .loc{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .hero .addr-note{
+    font-size:0.9rem;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin:0 0 26px;
+  }
+  .hero .lede{
+    max-width:62ch;
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    margin:0 0 4px;
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:26px 28px;
+    margin-top:30px;
+    margin-bottom:8px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:22px 28px;
+  }
+  .priceblock .cell .k{
+    display:block;
+    font-size:0.7rem;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .priceblock .cell .v{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.55rem;
+    font-weight:600;
+    line-height:1.1;
+  }
+  .priceblock .cell.primary .v{color:var(--accent);font-size:1.9rem;}
+  .priceblock .cell .sub{
+    display:block;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-section{padding-top:34px;padding-bottom:6px;}
+  .gallery-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .gallery-head h2{font-size:1.35rem;margin:0;}
+  .gallery-head .more{
+    font-size:0.85rem;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid var(--accent);
+    padding-bottom:1px;
+  }
+  .gallery{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    flex:0 0 auto;
+    margin:0;
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:82vw;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  @media (max-width:640px){
+    .gallery img{height:220px;}
+  }
+
+  /* ---------- generic section ---------- */
+  section.block{padding-top:44px;padding-bottom:6px;}
+  section.block h2{
+    font-size:clamp(1.5rem,2.6vw,2rem);
+    margin:0 0 6px;
+  }
+  .rule{
+    height:1px;
+    background:var(--rule);
+    border:0;
+    margin:0 0 22px;
+  }
+  .prose p{margin:0 0 14px;color:var(--ink-soft);}
+  .prose strong{color:var(--ink);}
+
+  /* ---------- highlights list ---------- */
+  ul.clean{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:12px 30px;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:20px;
+    color:var(--ink-soft);
+    font-size:0.97rem;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:7px;
+    height:7px;
+    background:var(--accent);
+    border-radius:50%;
+  }
+  ul.clean li strong{color:var(--ink);}
+
+  /* ---------- math cards ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    margin-top:6px;
+  }
+  .card{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:22px 24px;
+  }
+  .card h3{
+    font-size:1.15rem;
+    margin:0 0 12px;
+  }
+  .card ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .card ul li{
+    font-size:0.94rem;
+    color:var(--ink-soft);
+    padding:7px 0;
+    border-bottom:1px dashed var(--rule);
+  }
+  .card ul li:last-child{border-bottom:0;}
+  .card ul li strong{color:var(--ink);}
+
+  /* ---------- ways to win ---------- */
+  .plays{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:22px;
+    margin-top:6px;
+  }
+  .play{
+    border-top:2px solid var(--accent);
+    padding-top:14px;
+  }
+  .play h3{
+    font-size:1.1rem;
+    margin:0 0 8px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    font-size:0.95rem;
+  }
+  .play p{margin:0;font-size:0.95rem;color:var(--ink-soft);}
+
+  /* ---------- deal terms table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:0.97rem;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:14px 16px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--paper-2);
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  table.terms td{color:var(--ink-soft);}
+  table.terms td strong{color:var(--ink);}
+
+  /* ---------- disclosure ---------- */
+  .disclosure{
+    margin-top:34px;
+    padding:22px 24px;
+    border:1px solid var(--rule);
+    border-left:4px solid var(--accent);
+    background:var(--paper-2);
+    border-radius:3px;
+    font-size:0.88rem;
+    color:var(--ink-soft);
+  }
+  .disclosure p{margin:0 0 10px;}
+  .disclosure p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    background:var(--band);
+    color:#f3ede3;
+    margin-top:52px;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta .wrap{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:34px;
+    align-items:center;
+  }
+  @media (max-width:760px){
+    .cta .wrap{grid-template-columns:1fr;}
+  }
+  .cta h2{
+    font-size:clamp(1.6rem,3vw,2.3rem);
+    margin:0 0 12px;
+    color:#fbf7f0;
+  }
+  .cta p{
+    margin:0;
+    color:#cfc6b8;
+    font-size:0.98rem;
+    max-width:52ch;
+  }
+  .cta .contact-lines{
+    text-align:left;
+  }
+  .cta .contact-lines .label{
+    font-size:0.7rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#a99e8d;
+    margin:0 0 6px;
+  }
+  .cta .contact-lines a{
+    display:block;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:1.5rem;
+    color:#fbf7f0;
+    text-decoration:none;
+    margin-bottom:16px;
+    word-break:break-word;
+  }
+  .cta .contact-lines a:hover{color:#e6b9a5;}
+  .cta .firm{
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#a99e8d;
+    margin-top:6px;
+  }
+
+  footer.foot{
+    background:var(--band);
+    border-top:1px solid #3a342c;
+    color:#8f8677;
+    font-size:0.78rem;
+    padding-top:20px;
+    padding-bottom:26px;
+  }
+  footer.foot .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:10px;
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=b176035c-b68c-4b12-891c-051c049ab95a&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fb176035c-b68c-4b12-891c-051c049ab95a.html">Request the Address</a></div></noscript>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo <span>LLC</span></div>
+    <div class="contact-mini">
+      <a href="tel:520-633-6437">520-633-6437</a> &nbsp;·&nbsp;
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <p class="eyebrow">Assignment of Contract &nbsp;·&nbsp; FL-8 (SFH)</p>
+  <h1>Single-Family Fix-and-Flip in Azalea Park</h1>
+  <p class="loc">Orlando, FL 32807 &nbsp;·&nbsp; Orange County &nbsp;·&nbsp; Azalea Park, East Orlando</p>
+  <p class="addr-note">Address available upon request.</p>
+  <p class="lede">A 3 bed / 2 bath, ~1,291 sqft single-family residence in Orlando's Azalea Park corridor — one of the most consistent cashflow and appreciation markets inside the 408 beltway. Brand new roof, ultra-low taxes, and a dated interior ready for a cosmetic flip, BRRRR refi, buy-and-hold, or STR play.</p>
+
+  <div class="priceblock">
+    <div class="cell primary">
+      <span class="k">Starting Price</span>
+      <span class="v">$250,000</span>
+      <span class="sub">Cash</span>
+    </div>
+    <div class="cell">
+      <span class="k">ARV</span>
+      <span class="v">$335,000</span>
+      <span class="sub">Conservative band</span>
+    </div>
+    <div class="cell">
+      <span class="k">Rehab Estimate</span>
+      <span class="v">$45,000</span>
+      <span class="sub">Range $35,000 – $55,000</span>
+    </div>
+    <div class="cell">
+      <span class="k">EMD</span>
+      <span class="v">$5,000</span>
+    </div>
+    <div class="cell">
+      <span class="k">Close of Escrow</span>
+      <span class="v">12/22/2026</span>
+      <span class="sub">Fast close — 14 days</span>
+    </div>
+  </div>
+</header>
+
+<section class="gallery-section wrap">
+  <div class="gallery-head">
+    <h2>Photo Gallery</h2>
+    <a class="more" href="https://drive.google.com/drive/folders/1RrqmPS51Wm9ctI8AGZr_DsJ8H1HgEeqz" target="_blank" rel="noopener">View full photo set</a>
+  </div>
+  <div class="gallery">
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/1.webp" alt="Property photo 1" decoding="async" fetchpriority="high" width="800" height="559"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/2.webp" alt="Property photo 2" decoding="async" loading="lazy" width="454" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/3.webp" alt="Property photo 3" decoding="async" loading="lazy" width="460" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/4.webp" alt="Property photo 4" decoding="async" loading="lazy" width="441" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/5.webp" alt="Property photo 5" decoding="async" loading="lazy" width="443" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/6.webp" alt="Property photo 6" decoding="async" loading="lazy" width="436" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/7.webp" alt="Property photo 7" decoding="async" loading="lazy" width="443" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/8.webp" alt="Property photo 8" decoding="async" loading="lazy" width="442" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/9.webp" alt="Property photo 9" decoding="async" loading="lazy" width="441" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/10.webp" alt="Property photo 10" decoding="async" loading="lazy" width="440" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/11.webp" alt="Property photo 11" decoding="async" loading="lazy" width="458" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/12.webp" alt="Property photo 12" decoding="async" loading="lazy" width="449" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/13.webp" alt="Property photo 13" decoding="async" loading="lazy" width="460" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/14.webp" alt="Property photo 14" decoding="async" loading="lazy" width="444" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/15.webp" alt="Property photo 15" decoding="async" loading="lazy" width="447" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/16.webp" alt="Property photo 16" decoding="async" loading="lazy" width="449" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/17.webp" alt="Property photo 17" decoding="async" loading="lazy" width="460" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/18.webp" alt="Property photo 18" decoding="async" loading="lazy" width="460" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/19.webp" alt="Property photo 19" decoding="async" loading="lazy" width="446" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/20.webp" alt="Property photo 20" decoding="async" loading="lazy" width="452" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/21.webp" alt="Property photo 21" decoding="async" loading="lazy" width="430" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/22.webp" alt="Property photo 22" decoding="async" loading="lazy" width="435" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/23.webp" alt="Property photo 23" decoding="async" loading="lazy" width="457" height="600"></figure>
+    <figure><img src="/deals/b176035c-b68c-4b12-891c-051c049ab95a/photos/24.webp" alt="Property photo 24" decoding="async" loading="lazy" width="438" height="600"></figure>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2>Property Overview</h2>
+  <hr class="rule">
+  <ul class="clean">
+    <li><strong>Type:</strong> Single Family Residence</li>
+    <li><strong>Size:</strong> 3 bed / 2 bath, ~1,291 sqft</li>
+    <li><strong>Neighborhood:</strong> Azalea Park</li>
+    <li><strong>Location:</strong> Orlando, FL 32807 — address available upon request</li>
+    <li><strong>County:</strong> Orange County</li>
+    <li><strong>Annual Taxes:</strong> ~$675/year (extremely low)</li>
+    <li><strong>School District:</strong> Orange County Public Schools</li>
+    <li><strong>Deal Types:</strong> Fix and Flip, Buy and Hold</li>
+    <li><strong>Financing:</strong> Investment Loan (e.g., Hard Money, Bridge, DSCR, New Construction Loan)</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Property Highlights</h2>
+  <hr class="rule">
+  <ul class="clean">
+    <li><strong>$250,000 acquisition</strong> in Orlando's Azalea Park corridor — one of the most consistent cashflow and appreciation markets inside the 408 beltway.</li>
+    <li><strong>Brand new roof (2 years old)</strong> — the single largest CapEx line item is already handled.</li>
+    <li><strong>Ultra-low property tax base (~$675/year)</strong> keeps carrying costs minimal during rehab and hold.</li>
+    <li>Electric water heater in place and functional.</li>
+    <li>No known plumbing issues.</li>
+    <li>No known electrical/wiring issues.</li>
+    <li>HVAC old but working — buyer can budget replacement during rehab for a clean exit.</li>
+    <li><strong>Dated interior</strong> — classic Florida vintage finishes, perfect candidate for a cosmetic flip.</li>
+    <li>Direct Orlando metro access: 15 min to Downtown Orlando, 25 min to UCF, 25 min to MCO Airport, 35 min to Disney corridor.</li>
+    <li>Azalea Park is actively appreciating — nearby Homes.com AVM on subject at $332,738 ($242/sqft).</li>
+    <li>Multiple exit strategies: cosmetic flip, BRRRR refi, buy-and-hold cashflow, STR in Orlando tourism market.</li>
+    <li>Motivated seller — fast cash close required by 12/22/2026.</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Repairs Needed</h2>
+  <hr class="rule">
+  <ul class="clean">
+    <li>Full interior cosmetic renovation (paint, flooring, fixtures).</li>
+    <li>Kitchen cosmetic update.</li>
+    <li>Bathroom cosmetic updates.</li>
+    <li>HVAC replacement recommended during rehab (currently functional but aged).</li>
+    <li>Standard 1950s–70s era refresh scope.</li>
+    <li><strong>Estimated Repair Costs:</strong> $35,000 – $55,000.</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>ARV &amp; Underwriting</h2>
+  <hr class="rule">
+  <div class="prose">
+    <p><strong>ARV — $320,000+</strong> based on comps and AVMs.</p>
+    <p>Homes.com AVM on subject: <strong>$332,738 ($242/sqft)</strong>.</p>
+    <p>Conservative ARV band: <strong>$335K</strong> — cosmetic updates bring this to the full retail Azalea Park comp set.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Fix-and-Flip Math</h3>
+      <ul>
+        <li>All-in <strong>~$305K</strong> (purchase + rehab + holding/closing/sale)</li>
+        <li>Exit at $325K mid-ARV = <strong>$20K gross spread</strong></li>
+        <li>Push ARV with quality finishes to $340K+ = <strong>$35K+ net profit</strong></li>
+        <li>90–120 day cycle target</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>BRRRR Math</h3>
+      <ul>
+        <li>All-in <strong>~$290K</strong> (purchase + rehab)</li>
+        <li>Refi at 75% LTV on $325K stabilized BPO = <strong>$243K cash-out</strong></li>
+        <li>Recovers <strong>84% of capital</strong></li>
+        <li>Buyer keeps a cashflowing Orlando metro rental with minimal cash left in</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>STR Potential</h3>
+      <ul>
+        <li>Inside the Orlando tourism drive market</li>
+        <li>35 min to Disney corridor, 25 min to Universal, 25 min to MCO</li>
+        <li>Furnished 3BR STR in Orlando corridor runs <strong>$125–$200/night</strong></li>
+        <li>Verify Orange County STR permitting for the address</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2>Ways to Win</h2>
+  <hr class="rule">
+  <div class="plays">
+    <div class="play">
+      <h3>Cosmetic Flip to Retail (Primary Play)</h3>
+      <p>Standard cosmetic refresh — paint, flooring, kitchen/bath updates, HVAC replace. Exit to a retail Azalea Park buyer at $325K–$340K. 90-day cycle, clean margin.</p>
+    </div>
+    <div class="play">
+      <h3>Owner-Occupant + Sweat Equity</h3>
+      <p>Perfect for an owner-occupant willing to live in the dated interior while updating over time. Brand new roof + low taxes + Orlando metro growth = strong entry for a primary residence.</p>
+    </div>
+    <div class="play">
+      <h3>STR / Airbnb Play</h3>
+      <p>Orlando tourism drive market. 3BR with proximity to Disney, Universal, and MCO supports STR revenue. Verify permitting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2>Location Fundamentals</h2>
+  <hr class="rule">
+  <ul class="clean">
+    <li>Azalea Park, East Orlando</li>
+    <li>15 min to Downtown Orlando</li>
+    <li>25 min to University of Central Florida (60,000+ students, major rental demand driver)</li>
+    <li>25 min to Orlando International Airport (MCO)</li>
+    <li>35 min to Disney corridor</li>
+    <li>Direct access to SR-408, SR-50, I-4</li>
+    <li>Orange County Public Schools</li>
+    <li>Established Florida rental corridor with strong long-term fundamentals</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Deal Terms</h2>
+  <hr class="rule">
+  <table class="terms">
+    <tbody>
+      <tr><th>Starting Price</th><td><strong>$250,000 CASH</strong></td></tr>
+      <tr><th>EMD</th><td>$5,000</td></tr>
+      <tr><th>Close of Escrow</th><td>12/22/2026 (fast close — 14 days)</td></tr>
+      <tr><th>Financing</th><td>Cash or Hard Money only — POF required</td></tr>
+      <tr><th>Structure</th><td>Direct assignment — clean title path</td></tr>
+      <tr><th>Buyer Responsibility</th><td>Buyer to verify all information independently</td></tr>
+    </tbody>
+  </table>
+
+  <div class="disclosure">
+    <p><strong>Super motivated seller</strong> — needs to close by 12/22. First qualified buyer with verified funds and ability to close on timeline locks it.</p>
+    <p>Remember, you miss 100% of the shots you don't take. Submit that offer today!</p>
+    <p>This is an assignment of contract offered by Suede Buffalo LLC, not a direct sale by the property owner. The underlying owner's contract is being assigned; please direct all inquiries to Suede Buffalo LLC using the contact details below.</p>
+    <p>Figures presented on this page have not been independently verified by Suede Buffalo LLC. Buyers are responsible for verifying all information independently.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Ready to lock this one down?</h2>
+      <p>First qualified buyer with verified funds and ability to close on the 12/22/2026 timeline takes it. Reach out for the full address and to submit your offer.</p>
+    </div>
+    <div class="contact-lines">
+      <p class="label">Call or Text</p>
+      <a href="tel:520-633-6437">520-633-6437</a>
+      <p class="label">Email</p>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      <p class="firm">Suede Buffalo LLC</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Suede Buffalo LLC &nbsp;·&nbsp; FL-8 (SFH) &nbsp;·&nbsp; Orlando, FL 32807</span>
+    <span>Assignment of contract. All figures to be independently verified by buyer.</span>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
