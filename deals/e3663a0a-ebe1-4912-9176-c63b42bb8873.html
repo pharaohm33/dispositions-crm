@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fern Rock Philadelphia Rowhome — 3 Bed 1 Bath Major Rehab | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-2:#efe7d8;
+    --ink:#241f1a;
+    --ink-soft:#5b5248;
+    --line:#d8ccb8;
+    --accent:#7a4a2b;
+    --accent-soft:#b98a5e;
+    --band:#2a211a;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  a{color:var(--accent);}
+  .eyebrow{
+    font-family:"Inter",sans-serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 10px;
+  }
+  /* ---------- Header ---------- */
+  .site-head{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .site-head .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding-top:18px;
+    padding-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:0.01em;
+  }
+  .brand span{color:var(--accent);}
+  .head-contact{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .head-contact a{text-decoration:none;font-weight:600;color:var(--ink);}
+  .head-contact a:hover{color:var(--accent);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:52px;padding-bottom:8px;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    gap:44px;
+    align-items:start;
+  }
+  .hero h1{
+    font-size:clamp(30px,4.4vw,46px);
+    margin:0 0 14px;
+  }
+  .hero .loc{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+    font-weight:500;
+  }
+  .hero .addr-note{
+    font-size:14px;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 20px;
+  }
+  .hero .lede{
+    font-size:16.5px;
+    color:var(--ink-soft);
+    margin:0;
+    max-width:56ch;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:22px;
+  }
+  .tag{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--ink-soft);
+    background:var(--paper-2);
+  }
+  .price-block{
+    background:#fffdf8;
+    border:1px solid var(--line);
+    border-top:4px solid var(--accent);
+    padding:26px 26px 22px;
+    box-shadow:0 1px 0 rgba(0,0,0,0.02);
+  }
+  .price-block .label{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 4px;
+  }
+  .price-block .price{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:44px;
+    font-weight:700;
+    line-height:1;
+    margin:0 0 18px;
+    color:var(--ink);
+  }
+  .price-block dl{
+    margin:0;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:9px 14px;
+    font-size:14.5px;
+  }
+  .price-block dt{color:var(--ink-soft);}
+  .price-block dd{
+    margin:0;
+    font-weight:600;
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .price-block .divider{
+    grid-column:1 / -1;
+    height:1px;
+    background:var(--line);
+    margin:6px 0;
+  }
+  .assign-note{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+  .assign-note strong{color:var(--ink);}
+
+  /* ---------- Gallery ---------- */
+  .gallery-sec{padding-top:40px;padding-bottom:8px;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:12px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+    width:min(78vw,520px);
+  }
+  .gallery img{
+    display:block;
+    width:100%;
+    height:340px;
+    object-fit:cover;
+    border:1px solid var(--line);
+    background:var(--paper-2);
+  }
+  .gallery figcaption{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:8px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding-top:46px;padding-bottom:6px;}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+    margin-bottom:26px;
+  }
+  .sec-head h2{
+    font-size:clamp(22px,2.8vw,30px);
+    margin:0;
+  }
+  .sec-head .num{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:14px;
+    color:var(--accent-soft);
+    font-weight:600;
+    letter-spacing:0.08em;
+  }
+
+  /* Property facts */
+  .facts-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:0 40px;
+  }
+  .facts-grid dl{
+    margin:0;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:11px 16px;
+    font-size:15px;
+  }
+  .facts-grid dt{color:var(--ink-soft);}
+  .facts-grid dd{
+    margin:0;
+    font-weight:600;
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .facts-grid .full{
+    grid-column:1 / -1;
+    height:1px;
+    background:var(--line);
+    margin:4px 0;
+  }
+
+  /* Condition */
+  .cond-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:0 40px;
+  }
+  .cond-grid dl{
+    margin:0;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:11px 16px;
+    font-size:15px;
+  }
+  .cond-grid dt{color:var(--ink-soft);}
+  .cond-grid dd{margin:0;font-weight:600;text-align:right;}
+  .callout{
+    margin-top:26px;
+    background:var(--paper-2);
+    border-left:4px solid var(--accent);
+    padding:16px 20px;
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  /* Terms table */
+  .terms-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15px;
+  }
+  .terms-table th,
+  .terms-table td{
+    text-align:left;
+    padding:14px 16px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .terms-table th{
+    width:34%;
+    font-weight:600;
+    color:var(--ink-soft);
+    background:var(--paper-2);
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .terms-table td{font-weight:500;}
+  .terms-table tr:last-child th,
+  .terms-table tr:last-child td{border-bottom:none;}
+
+  /* Comps */
+  .comps-sub{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:19px;
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .comps-sub + .comps-sub{margin-top:34px;}
+  .comps-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14.5px;
+  }
+  .comps-table th{
+    text-align:left;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:700;
+    padding:0 12px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  .comps-table td{
+    padding:13px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .comps-table td.num{
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+    font-weight:600;
+  }
+  .comps-table .note{
+    display:block;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:500;
+    margin-top:3px;
+  }
+  .badge{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:3px;
+    background:var(--accent);
+    color:#fff;
+    white-space:nowrap;
+  }
+  .badge.support{background:var(--accent-soft);}
+  .badge.asis{background:transparent;border:1px solid var(--line);color:var(--ink-soft);}
+  .comps-note{
+    margin-top:22px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  /* CTA band */
+  .cta{
+    margin-top:56px;
+    margin-bottom:0;
+    background:var(--band);
+    color:#f3ece0;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta .wrap{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .cta h2{
+    color:#faf5ec;
+    font-size:clamp(24px,3.2vw,34px);
+    margin:0 0 12px;
+  }
+  .cta p{
+    margin:0;
+    color:#cfc3b2;
+    font-size:15.5px;
+    max-width:52ch;
+  }
+  .cta .contact-card{
+    border:1px solid rgba(243,236,224,0.22);
+    padding:24px 26px;
+  }
+  .cta .contact-card .label{
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent-soft);
+    font-weight:700;
+    margin:0 0 12px;
+  }
+  .cta .contact-card a{
+    display:block;
+    color:#faf5ec;
+    text-decoration:none;
+    font-family:"Fraunces",Georgia,serif;
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:8px;
+    word-break:break-word;
+  }
+  .cta .contact-card a:hover{color:var(--accent-soft);}
+  .cta .contact-card .co{
+    font-size:13.5px;
+    color:#cfc3b2;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid rgba(243,236,224,0.18);
+  }
+
+  /* Footer */
+  .site-foot{
+    background:var(--paper-2);
+    border-top:1px solid var(--line);
+    padding-top:30px;
+    padding-bottom:34px;
+  }
+  .site-foot p{
+    margin:0 0 10px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.6;
+    max-width:80ch;
+  }
+  .site-foot p:last-child{margin-bottom:0;}
+  .site-foot .co-line{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:14px;
+  }
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;gap:30px;}
+    .facts-grid,.cond-grid{grid-template-columns:1fr;gap:0;}
+    .facts-grid dl + dl,
+    .cond-grid dl + dl{margin-top:22px;padding-top:22px;border-top:1px solid var(--line);}
+    .cta .wrap{grid-template-columns:1fr;gap:28px;}
+    .gallery img{height:260px;}
+    .terms-table th{width:40%;}
+  }
+  @media (max-width:560px){
+    .wrap{padding-left:18px;padding-right:18px;}
+    .price-block .price{font-size:36px;}
+    .comps-table{font-size:13px;}
+    .comps-table th,.comps-table td{padding-left:8px;padding-right:8px;}
+    .terms-table th,.terms-table td{padding:12px 10px;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=e3663a0a-ebe1-4912-9176-c63b42bb8873&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fe3663a0a-ebe1-4912-9176-c63b42bb8873.html">Request the Address</a></div></noscript>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo <span>LLC</span></div>
+    <div class="head-contact">
+      <a href="tel:520-633-6437">520-633-6437</a>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Assignment of Contract &middot; PA-3 (Condo)</p>
+          <h1>Fern Rock Philadelphia Rowhome — 3 Bed, 1 Bath, Major Rehab</h1>
+          <p class="loc">Fern Rock, Philadelphia, Philadelphia County, PA 19141</p>
+          <p class="addr-note">Address available upon request.</p>
+          <p class="lede">Full rehab upside in Fern Rock with renovated comps from $250,000 and up. A two-story interior rowhome on a 900 sqft lot, built 1915, offered as an assignment of contract — message us to set up a walkthrough or submit your offer.</p>
+          <div class="tags">
+            <span class="tag">Townhouse</span>
+            <span class="tag">Fix and Flip</span>
+            <span class="tag">Buy and Hold</span>
+            <span class="tag">Major Rehab</span>
+          </div>
+        </div>
+
+        <aside class="price-block">
+          <p class="label">Asking Price</p>
+          <p class="price">$95,000</p>
+          <dl>
+            <dt>ARV</dt>
+            <dd>$227,000</dd>
+            <dt>Estimated Repairs</dt>
+            <dd>$34,000 – $61,500</dd>
+            <dt>Estimated Market Rent</dt>
+            <dd>$1,638 / mo</dd>
+            <div class="divider"></div>
+            <dt>Annual Taxes</dt>
+            <dd>$2,045</dd>
+            <dt>Financing</dt>
+            <dd>Investment Loan</dd>
+          </dl>
+          <div class="assign-note">
+            <strong>Assignment of contract.</strong> This is an assignment of contract, not a direct sale. Suede Buffalo LLC is not the underlying seller or owner.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery-sec">
+    <div class="wrap">
+      <div class="gallery">
+        <figure>
+          <img src="/deals/e3663a0a-ebe1-4912-9176-c63b42bb8873/photos/1.webp" alt="Fern Rock Philadelphia rowhome — exterior view" decoding="async" fetchpriority="high" width="288" height="384">
+          <figcaption>Fern Rock rowhome</figcaption>
+        </figure>
+        <figure>
+          <img src="/deals/e3663a0a-ebe1-4912-9176-c63b42bb8873/photos/2.webp" alt="Fern Rock Philadelphia rowhome — interior view" decoding="async" loading="lazy" width="400" height="250">
+          <figcaption>Interior</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPERTY -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <h2>The Property</h2>
+      </div>
+      <div class="facts-grid">
+        <dl>
+          <dt>Asset Type</dt>
+          <dd>Townhouse</dd>
+          <dt>Style</dt>
+          <dd>2-story interior rowhome</dd>
+          <dt>Bedrooms</dt>
+          <dd>3</dd>
+          <dt>Bathrooms</dt>
+          <dd>1</dd>
+          <dt>Living Area</dt>
+          <dd>1,044 sqft</dd>
+          <dt>Lot Size</dt>
+          <dd>900 sqft (15 × 60)</dd>
+        </dl>
+        <dl>
+          <dt>Year Built</dt>
+          <dd>1915</dd>
+          <dt>Construction</dt>
+          <dd>Masonry</dd>
+          <dt>Frontage</dt>
+          <dd>Porch front</dd>
+          <dt>Basement</dt>
+          <dd>Unfinished</dd>
+          <dt>Exterior Features</dt>
+          <dd>Rear entrance &amp; patio</dd>
+          <dt>Zoning</dt>
+          <dd>RSA5</dd>
+          <dt>Utilities</dt>
+          <dd>Public water &amp; sewer</dd>
+          <dt>Annual Taxes</dt>
+          <dd>$2,045</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDITION -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <h2>Condition</h2>
+      </div>
+      <div class="cond-grid">
+        <dl>
+          <dt>Roof</dt>
+          <dd>Unknown</dd>
+          <dt>HVAC</dt>
+          <dd>No central air; gas hot water heat</dd>
+          <dt>Foundation</dt>
+          <dd>Concrete perimeter</dd>
+        </dl>
+        <dl>
+          <dt>Electrical</dt>
+          <dd>Unknown</dd>
+          <dt>Plumbing</dt>
+          <dd>Unknown; gas water heater</dd>
+          <dt>Overall</dt>
+          <dd>Major rehab needed</dd>
+        </dl>
+      </div>
+      <div class="callout">Major rehab needed — full rehab upside in Fern Rock.</div>
+    </div>
+  </section>
+
+  <!-- THE NUMBERS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03</span>
+        <h2>The Numbers</h2>
+      </div>
+      <div class="facts-grid">
+        <dl>
+          <dt>Asking Price</dt>
+          <dd>$95,000</dd>
+          <dt>ARV</dt>
+          <dd>$227,000</dd>
+          <dt>ARV Range (LiftGPT)</dt>
+          <dd>$199,000 – $254,000</dd>
+        </dl>
+        <dl>
+          <dt>Estimated Repairs</dt>
+          <dd>$34,000 – $61,500</dd>
+          <dt>Estimated Market Rent</dt>
+          <dd>$1,638 per month</dd>
+          <dt>Annual Taxes</dt>
+          <dd>$2,045</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">04</span>
+        <h2>Comparable Sales</h2>
+      </div>
+
+      <h3 class="comps-sub">ARV Comps — Renovated, Recorded Deed Sales</h3>
+      <table class="comps-table">
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Sold</th>
+            <th>Beds</th>
+            <th>Sqft</th>
+            <th>Built</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1916 W Nedro Ave</td>
+            <td class="num">$250,000<span class="note">Jul 2026</span></td>
+            <td>3</td>
+            <td>1,238</td>
+            <td>1915</td>
+            <td><span class="badge">Best Comp</span></td>
+          </tr>
+          <tr>
+            <td>6430 N Smedley St</td>
+            <td class="num">$257,000<span class="note">May 2026</span></td>
+            <td>3</td>
+            <td>1,260</td>
+            <td>1925</td>
+            <td><span class="badge">Best Comp</span></td>
+          </tr>
+          <tr>
+            <td>6637 N Bouvier St</td>
+            <td class="num">$285,000<span class="note">Mar 2026</span></td>
+            <td>3</td>
+            <td>1,262</td>
+            <td>1925</td>
+            <td><span class="badge">Best Comp</span></td>
+          </tr>
+          <tr>
+            <td>6547 N Bouvier St</td>
+            <td class="num">$295,000<span class="note">Mar 2026</span></td>
+            <td>4</td>
+            <td>1,246</td>
+            <td>1925</td>
+            <td><span class="badge support">Supporting</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="comps-sub">As-Is Comps — Unrenovated Sales</h3>
+      <table class="comps-table">
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Sold</th>
+            <th>Beds</th>
+            <th>Sqft</th>
+            <th>Built</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>6241 N Gratz St</td>
+            <td class="num">$90,000<span class="note">Feb 2026</span></td>
+            <td>3</td>
+            <td>1,024</td>
+            <td>1925</td>
+            <td><span class="badge asis">As-Is</span></td>
+          </tr>
+          <tr>
+            <td>6317 N Gratz St</td>
+            <td class="num">$90,000<span class="note">May 2026</span></td>
+            <td>3</td>
+            <td>956</td>
+            <td>1915</td>
+            <td><span class="badge asis">As-Is</span><span class="note">Sealed and structurally compromised</span></td>
+          </tr>
+          <tr>
+            <td>6213 N Gratz St</td>
+            <td class="num">$120,000<span class="note">May 2026</span></td>
+            <td>3</td>
+            <td>1,024</td>
+            <td>1925</td>
+            <td><span class="badge asis">As-Is</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="comps-note">The ARV of $227,000 is conservative — below every renovated sale above.</p>
+    </div>
+  </section>
+
+  <!-- DEAL TERMS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">05</span>
+        <h2>Deal Terms</h2>
+      </div>
+      <table class="terms-table">
+        <tbody>
+          <tr>
+            <th>Deal Type</th>
+            <td>Assignment of Contract</td>
+          </tr>
+          <tr>
+            <th>Strategy</th>
+            <td>Fix and Flip, Buy and Hold</td>
+          </tr>
+          <tr>
+            <th>Financing</th>
+            <td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td>
+          </tr>
+          <tr>
+            <th>Asking Price</th>
+            <td>$95,000</td>
+          </tr>
+          <tr>
+            <th>ARV</th>
+            <td>$227,000 (LiftGPT, range $199,000 to $254,000)</td>
+          </tr>
+          <tr>
+            <th>Estimated Repairs</th>
+            <td>$34,000 to $61,500</td>
+          </tr>
+          <tr>
+            <th>Estimated Market Rent</th>
+            <td>$1,638 per month</td>
+          </tr>
+          <tr>
+            <th>Earnest Money Deposit</th>
+            <td>$5,000 — nonrefundable once signed</td>
+          </tr>
+          <tr>
+            <th>Closing</th>
+            <td>On or before December 28, 2026</td>
+          </tr>
+          <tr>
+            <th>Offer Deadline</th>
+            <td>December 18, 2026</td>
+          </tr>
+          <tr>
+            <th>Showings</th>
+            <td>By appointment — message us to schedule</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Full rehab upside in Fern Rock.</h2>
+      <p>Renovated comps from $250,000 and up. Message us to set up a walkthrough or submit your offer. This is an assignment of contract — the full property address is provided once you reach out.</p>
+    </div>
+    <div class="contact-card">
+      <p class="label">Contact</p>
+      <a href="tel:520-633-6437">520-633-6437</a>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      <div class="co">Suede Buffalo LLC</div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="co-line">Suede Buffalo LLC</p>
+    <p>This offering is an assignment of contract, not a direct sale of real property. Suede Buffalo LLC is not the underlying seller or owner of the property and does not hold title. The buyer will be contracting for the assignment of the existing purchase contract.</p>
+    <p>Figures, estimates, comparable sales, ARV, repair estimates, and market rent shown are provided for informational purposes and have not been independently verified by Suede Buffalo LLC. Buyers should perform their own due diligence, inspections, and verification of all numbers prior to submitting an offer.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
