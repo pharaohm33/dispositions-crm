@@ -1,1 +1,534 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deal No Longer Available</title><style>body{font-family:Arial,sans-serif;max-width:560px;margin:80px auto;padding:0 20px;color:#222;text-align:center;}h1{font-size:1.4rem;}.cta{display:inline-block;margin-top:20px;padding:12px 28px;background:#1a73e8;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;}</style></head><body><h1>This deal is no longer available.</h1><p>PA-2 (Comm) has closed or is no longer active.</p><a class="cta" href="https://sendmybuyer.com">See more deals</a><script src="/rep-link.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50-Door Downtown Commercial &amp; Apartment Building — Shamokin, PA | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-2:#efe9dd;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfbf;
+    --accent:#8a5a2b;
+    --accent-deep:#5f3d1c;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.serif{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+  }
+  h1{font-size:clamp(2rem,4.6vw,3.15rem);margin:0 0 14px;}
+  h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 18px;}
+  h3{font-size:1.15rem;margin:0 0 8px;}
+  p{margin:0 0 14px;}
+  a{color:var(--accent-deep);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 24px;
+    align-items:baseline;
+    justify-content:space-between;
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+  .brand small{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .topbar .contact{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+  .topbar .contact a{text-decoration:none;border-bottom:1px solid var(--rule);}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:52px;padding-bottom:34px;}
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 16px;
+  }
+  .lede{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:62ch;
+  }
+  .location-line{
+    font-size:0.95rem;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .address-note{
+    display:inline-block;
+    margin-top:12px;
+    padding:7px 14px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:30px;
+    margin-bottom:8px;
+    border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--rule);
+    padding-top:22px;
+    padding-bottom:22px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:22px 30px;
+  }
+  .stat .label{
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .stat .value{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.75rem;
+    line-height:1.1;
+  }
+  .stat .value.big{font-size:2.35rem;}
+  .stat .sub{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-section{padding-top:26px;padding-bottom:10px;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery img{
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    height:290px;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+    scroll-snap-align:start;
+  }
+  .gallery-hint{
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- generic section ---------- */
+  section.block{padding-top:46px;padding-bottom:46px;}
+  .rule-top{border-top:1px solid var(--rule);}
+
+  /* ---------- terms table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.95rem;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:12px 14px 12px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  table.terms td{font-weight:500;}
+
+  /* ---------- two column ---------- */
+  .cols{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:34px 46px;
+  }
+  ul.clean{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:11px;
+    color:var(--ink-soft);
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:8px;
+    height:1px;
+    background:var(--accent);
+  }
+  ul.clean li strong{color:var(--ink);}
+
+  .note{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    border-left:2px solid var(--accent);
+    padding-left:16px;
+    margin-top:22px;
+  }
+
+  /* ---------- cta band ---------- */
+  .cta{
+    background:var(--ink);
+    color:#f3ede2;
+    padding-top:56px;
+    padding-bottom:56px;
+  }
+  .cta h2{color:#fff;}
+  .cta p{color:#cfc6b8;}
+  .cta .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px 34px;
+    margin-top:26px;
+    border-top:1px solid rgba(255,255,255,0.18);
+    padding-top:26px;
+  }
+  .cta .contact-grid .label{
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#a89c8a;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .cta .contact-grid a{
+    color:#fff;
+    text-decoration:none;
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.35rem;
+    border-bottom:1px solid rgba(255,255,255,0.35);
+  }
+  .cta .contact-grid .plain{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.35rem;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--paper-2);
+    border-top:1px solid var(--rule);
+    padding-top:34px;
+    padding-bottom:44px;
+    font-size:0.82rem;
+    color:var(--ink-soft);
+  }
+  footer p{margin-bottom:10px;max-width:80ch;}
+  footer .fine{font-size:0.78rem;}
+
+  @media (max-width:640px){
+    .hero{padding-top:36px;}
+    .gallery img{height:220px;width:min(84vw,340px);}
+    table.terms th{width:44%;font-size:0.74rem;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=1781e5d7-d4d3-4d11-90d1-3a814be69ec1&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F1781e5d7-d4d3-4d11-90d1-3a814be69ec1.html">Request the Address</a></div></noscript>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      Suede Buffalo LLC
+      <small>Assignment of Contract</small>
+    </div>
+    <div class="contact">
+      <a href="tel:5206336437">520-633-6437</a> &nbsp;·&nbsp;
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <p class="eyebrow">Commercial · Fix and Flip · Buy and Hold · Deal PA-2 (Comm)</p>
+  <h1>50 Doors for $800K Down</h1>
+  <p class="lede">
+    A five-story masonry building in the center of downtown Shamokin: 49 one-bedroom/one-bath
+    apartments over a full ground-floor commercial space (former Dollar General), delivered
+    vacant and broom-clean, ready for your contractor to walk.
+  </p>
+  <p class="location-line">
+    Shamokin, PA 17872 &nbsp;·&nbsp; Northumberland County &nbsp;·&nbsp; Near Independence Street
+  </p>
+  <p class="address-note">Address available upon request</p>
+
+  <div class="priceblock">
+    <div class="stat">
+      <div class="label">Price</div>
+      <div class="value big">$1,400,000</div>
+      <div class="sub">Assignment of contract</div>
+    </div>
+    <div class="stat">
+      <div class="label">ARV</div>
+      <div class="value">$8,000,000</div>
+    </div>
+    <div class="stat">
+      <div class="label">Rehab Estimate</div>
+      <div class="value">$1,550,000</div>
+    </div>
+    <div class="stat">
+      <div class="label">Financing</div>
+      <div class="value">Seller Financing</div>
+    </div>
+  </div>
+</header>
+
+<section class="gallery-section wrap">
+  <div class="gallery">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/1.webp" alt="Five-story masonry building in downtown Shamokin, PA" decoding="async" fetchpriority="high">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/2.webp" alt="Exterior view of the commercial and apartment building" decoding="async" loading="lazy">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/3.webp" alt="Ground-floor commercial space, former Dollar General" decoding="async" loading="lazy">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/4.webp" alt="Interior of the ground-floor commercial space" decoding="async" loading="lazy">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/5.webp" alt="Apartment unit interior" decoding="async" loading="lazy">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/6.webp" alt="Apartment unit interior with original details" decoding="async" loading="lazy">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/7.webp" alt="Original iron stairwell" decoding="async" loading="lazy">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/8.webp" alt="Hallway and common area" decoding="async" loading="lazy">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/9.webp" alt="Building corridor" decoding="async" loading="lazy">
+    <img src="/deals/1781e5d7-d4d3-4d11-90d1-3a814be69ec1/photos/10.webp" alt="Downtown Shamokin street view near the property" decoding="async" loading="lazy">
+  </div>
+  <p class="gallery-hint">Scroll for more photos</p>
+</section>
+
+<section class="block rule-top wrap">
+  <h2>Deal Terms</h2>
+  <table class="terms">
+    <tr>
+      <th>Deal Type</th>
+      <td>Assignment of contract — Fix and Flip, Buy and Hold</td>
+    </tr>
+    <tr>
+      <th>Asset Type</th>
+      <td>Commercial</td>
+    </tr>
+    <tr>
+      <th>Location</th>
+      <td>Shamokin, PA 17872 · Northumberland County</td>
+    </tr>
+    <tr>
+      <th>Price</th>
+      <td>$1,400,000</td>
+    </tr>
+    <tr>
+      <th>ARV</th>
+      <td>$8,000,000</td>
+    </tr>
+    <tr>
+      <th>Rehab Estimate</th>
+      <td>$1,550,000</td>
+    </tr>
+    <tr>
+      <th>Financing</th>
+      <td>Seller Financing</td>
+    </tr>
+    <tr>
+      <th>Address</th>
+      <td>Available upon request</td>
+    </tr>
+  </table>
+  <p class="note">
+    This is an assignment of contract. Suede Buffalo LLC is assigning its contract position;
+    all inquiries go through Suede Buffalo LLC. The underlying owner is not a point of contact.
+  </p>
+</section>
+
+<section class="block rule-top wrap">
+  <h2>The Property</h2>
+  <div class="cols">
+    <div>
+      <h3>Building &amp; Layout</h3>
+      <ul class="clean">
+        <li><strong>Five-story masonry building</strong> in the center of downtown</li>
+        <li><strong>49 one-bedroom/one-bath apartments</strong> over a full ground-floor commercial space (former Dollar General)</li>
+        <li>Delivered <strong>vacant and broom-clean</strong>, ready for your contractor to walk</li>
+        <li><strong>35,100 SF</strong> building</li>
+        <li><strong>7,850 SF</strong> lot, approx. <strong>7,500 SF</strong> per floor</li>
+        <li>49 × 1BR/1BA + full-floor commercial</li>
+        <li>Zoning: <strong>CB (Central Business)</strong></li>
+        <li>APN: <strong>017-01-009-238</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Systems &amp; Utilities</h3>
+      <ul class="clean">
+        <li>Units <strong>separately metered</strong>; owner pays water only</li>
+        <li><strong>Sprinkler system in place</strong> (needs pressure test, est. $5K)</li>
+        <li><strong>Central boiler plant</strong></li>
+        <li><strong>Original iron stairwells</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block rule-top wrap">
+  <h2>Price &amp; Terms</h2>
+  <table class="terms">
+    <tr>
+      <th>Price</th>
+      <td>$1,825,000 ($36K/door, $51/SF)</td>
+    </tr>
+    <tr>
+      <th>Cash at Closing</th>
+      <td>$825,000</td>
+    </tr>
+    <tr>
+      <th>Seller Financing</th>
+      <td>$1,000,000</td>
+    </tr>
+    <tr>
+      <th>Rate, Term &amp; Payment Timing</th>
+      <td>Negotiable; seller is open to interest-only or deferred payments through renovation and lease-up</td>
+    </tr>
+  </table>
+</section>
+
+<section class="block rule-top wrap">
+  <h2>The Numbers</h2>
+  <p class="note" style="margin-top:0;margin-bottom:22px;">
+    Pro forma estimates — verify independently.
+  </p>
+  <table class="terms">
+    <tr>
+      <th>Rehab Estimate</th>
+      <td>$1,500,000 (approx. $25K/unit + common areas + contingency)</td>
+    </tr>
+    <tr>
+      <th>All-In</th>
+      <td>$3,325,000 ($66.5K/door, $95/SF)</td>
+    </tr>
+    <tr>
+      <th>Market Rent, Renovated 1BR</th>
+      <td>$900–$1,000/mo</td>
+    </tr>
+    <tr>
+      <th>Stabilized NOI at $1,000 Rent</th>
+      <td>Approx. $345K (10.4% yield on cost, est. value ~$4.2M)</td>
+    </tr>
+    <tr>
+      <th>Veteran Housing (HUD-VASH) at Est. $1,300 Rent</th>
+      <td>Approx. $465K NOI (14.0% yield on cost, est. value ~$5.6M)</td>
+    </tr>
+  </table>
+</section>
+
+<section class="block rule-top wrap">
+  <h2>Demand &amp; Location</h2>
+  <ul class="clean">
+    <li><strong>Shamokin Housing Authority is on the same street:</strong> 225 Housing Choice Vouchers; waiting list reopened March 2026 after being closed since 2019</li>
+    <li><strong>$2.675M federally funded Independence Street Streetscape Project</strong> underway on this corridor, completion due fall 2027</li>
+    <li>City has voiced interest in a <strong>restaurant for the ground floor</strong></li>
+    <li>The building's age and character may merit <strong>National Register evaluation</strong>; a 20% credit on qualified rehab expenditures could approach $300,000 against a $1.5M scope</li>
+    <li><strong>Possible incentives to investigate:</strong> historic tax credit, RACP, LERTA, Main Street Matters, PHFA funds, project-based vouchers (none guaranteed, none priced in)</li>
+  </ul>
+  <p class="note">
+    Full investment packet, interior photos, and walkthrough video available on request.
+  </p>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Interested in this assignment?</h2>
+    <p>
+      Reach out to Suede Buffalo LLC for the full address, the investment packet, interior photos,
+      and the walkthrough video. This is an assignment of contract — all inquiries are handled
+      directly by Suede Buffalo LLC.
+    </p>
+    <div class="contact-grid">
+      <div>
+        <div class="label">Phone</div>
+        <a href="tel:5206336437">520-633-6437</a>
+      </div>
+      <div>
+        <div class="label">Email</div>
+        <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      </div>
+      <div>
+        <div class="label">Company</div>
+        <div class="plain">Suede Buffalo LLC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <strong>Disclosure:</strong> This is an assignment of contract. Suede Buffalo LLC is assigning
+      its contract position on this property; the underlying owner's contract is the basis of the
+      assignment. Suede Buffalo LLC is not the owner of record.
+    </p>
+    <p>
+      Buyer to verify all information. Rehab and income figures are estimates, not guarantees.
+      Figures have not been independently verified by Suede Buffalo LLC.
+    </p>
+    <p class="fine">
+      Suede Buffalo LLC · 520-633-6437 · info@sendmybuyer.com
+    </p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
