@@ -1,1 +1,656 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deal No Longer Available</title><style>body{font-family:Arial,sans-serif;max-width:560px;margin:80px auto;padding:0 20px;color:#222;text-align:center;}h1{font-size:1.4rem;}.cta{display:inline-block;margin-top:20px;padding:12px 28px;background:#1a73e8;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;}</style></head><body><h1>This deal is no longer available.</h1><p>NJ-3 (Land) has closed or is no longer active.</p><a class="cta" href="https://sendmybuyer.com">See more deals</a><script src="/rep-link.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NJ-3 (Land) — 4,320 SF Raw Land, Manchester Township, NJ — Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-2:#efe9dd;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfbf;
+    --accent:#7a5c34;
+    --accent-deep:#3d2f1c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.18;
+    margin:0;
+  }
+  p{margin:0 0 1em;}
+  a{color:var(--accent-deep);}
+
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    align-items:baseline;
+    justify-content:space-between;
+    padding-top:16px;
+    padding-bottom:16px;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .brand small{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .topbar .contactline{
+    font-size:13px;
+    letter-spacing:0.02em;
+    color:var(--ink-soft);
+  }
+  .topbar .contactline a{text-decoration:none;border-bottom:1px solid var(--rule);}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(30px,5.2vw,46px);
+    max-width:20ch;
+  }
+  .hero .subhead{
+    font-family:"Playfair Display",Georgia,serif;
+    font-style:italic;
+    font-size:clamp(17px,2.2vw,20px);
+    color:var(--ink-soft);
+    margin-top:14px;
+    max-width:52ch;
+  }
+  .locline{
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid var(--rule);
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 26px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .locline strong{color:var(--ink);font-weight:600;}
+  .addrnote{
+    margin-top:14px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:30px;
+    margin-bottom:6px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-left:5px solid var(--accent);
+    padding:26px 28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px 40px;
+    align-items:flex-end;
+  }
+  .priceblock .plabel{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .priceblock .pvalue{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(34px,6vw,52px);
+    font-weight:700;
+    line-height:1;
+    letter-spacing:-0.02em;
+  }
+  .priceblock .pmeta{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    max-width:34ch;
+    padding-bottom:4px;
+  }
+  .priceblock .pmeta strong{color:var(--ink);}
+
+  /* ---------- gallery ---------- */
+  .gallery{padding-top:34px;padding-bottom:6px;}
+  .gallery h2{
+    font-size:13px;
+    font-family:"Inter",sans-serif;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  .scroller{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:12px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .scroller figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+  }
+  .scroller img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:78vw;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .scroller figcaption{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:7px;
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- sections ---------- */
+  section.block{padding-top:40px;padding-bottom:6px;}
+  section.block > .wrap > h2{
+    font-size:clamp(22px,3.2vw,28px);
+    margin-bottom:6px;
+  }
+  .rule{
+    height:1px;
+    background:var(--rule);
+    border:0;
+    margin:14px 0 22px;
+  }
+  .lede{
+    font-size:16.5px;
+    color:var(--ink-soft);
+    max-width:66ch;
+  }
+
+  /* ---------- fact grid ---------- */
+  .facts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    margin-top:6px;
+  }
+  .facts div{
+    background:var(--paper);
+    padding:16px 18px;
+  }
+  .facts dt{
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:5px;
+  }
+  .facts dd{
+    margin:0;
+    font-size:15px;
+    color:var(--ink);
+    line-height:1.45;
+  }
+
+  /* ---------- lists ---------- */
+  ul.clean{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:22px;
+    margin-bottom:11px;
+    color:var(--ink-soft);
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:9px;
+    height:1px;
+    background:var(--accent);
+  }
+  ul.clean li strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- scenarios ---------- */
+  .scenarios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;
+    margin-top:6px;
+  }
+  .scenario{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    padding:22px 22px 18px;
+  }
+  .scenario .num{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    color:var(--accent);
+    display:block;
+    margin-bottom:8px;
+  }
+  .scenario h3{
+    font-size:19px;
+    margin-bottom:10px;
+  }
+  .scenario p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-bottom:0;
+  }
+
+  /* ---------- terms table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:15px;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    vertical-align:top;
+    padding:14px 16px;
+    border-bottom:1px solid var(--rule);
+  }
+  table.terms th{
+    width:34%;
+    font-family:"Inter",sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    padding-left:0;
+  }
+  table.terms td{padding-right:0;color:var(--ink);}
+  table.terms tr:first-child th,
+  table.terms tr:first-child td{border-top:1px solid var(--rule);}
+
+  .callout{
+    margin-top:26px;
+    border-left:4px solid var(--accent);
+    background:var(--paper-2);
+    padding:20px 24px;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .callout strong{color:var(--ink);}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    margin-top:56px;
+    background:var(--accent-deep);
+    color:#f3ede2;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta h2{
+    color:#fbf7ef;
+    font-size:clamp(24px,3.6vw,32px);
+    margin-bottom:12px;
+  }
+  .cta p{
+    color:#d9cfbe;
+    max-width:60ch;
+    font-size:15.5px;
+  }
+  .cta .contactgrid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 44px;
+    margin-top:26px;
+    padding-top:24px;
+    border-top:1px solid rgba(243,237,226,0.22);
+  }
+  .cta .contactgrid div span{
+    display:block;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#b9a888;
+    margin-bottom:5px;
+  }
+  .cta .contactgrid a{
+    color:#fbf7ef;
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:21px;
+    text-decoration:none;
+    border-bottom:1px solid rgba(243,237,226,0.35);
+  }
+  .cta .contactgrid .firm{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:21px;
+    color:#fbf7ef;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--paper);
+    border-top:1px solid var(--rule);
+    padding-top:30px;
+    padding-bottom:44px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.65;
+  }
+  footer p{margin-bottom:10px;max-width:80ch;}
+
+  @media (max-width:640px){
+    .scroller img{height:220px;}
+    .priceblock{padding:22px 20px;}
+    table.terms th{width:42%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=49f1c5ac-62cc-44a6-a6a5-dd4502727306&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F49f1c5ac-62cc-44a6-a6a5-dd4502727306.html">Request the Address</a></div></noscript>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      Suede Buffalo LLC
+      <small>Assignment of Contract</small>
+    </div>
+    <div class="contactline">
+      <a href="tel:520-633-6437">520-633-6437</a> &nbsp;·&nbsp;
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap hero">
+  <div class="eyebrow">NJ-3 (Land) &nbsp;·&nbsp; Ocean County, New Jersey</div>
+  <h1>4,320 SF Raw Land in Manchester Township</h1>
+  <p class="subhead">A speculative Pinelands land hold with assemblage upside — offered by assignment of contract.</p>
+
+  <div class="locline">
+    <span><strong>Location:</strong> Manchester Township, NJ</span>
+    <span><strong>County:</strong> Ocean County</span>
+    <span><strong>Asset type:</strong> Land</span>
+    <span><strong>Deal type:</strong> Land</span>
+  </div>
+  <p class="addrnote">Address available upon request — reach out and we will send the full property address.</p>
+
+  <div class="priceblock">
+    <div>
+      <div class="plabel">Asking Price</div>
+      <div class="pvalue">$11,000</div>
+    </div>
+    <div class="pmeta">
+      <strong>Cash purchase.</strong> Direct assignment with a clean title path. One of the lowest-basis land plays available right now.
+    </div>
+  </div>
+</div>
+
+<div class="wrap gallery">
+  <h2>Photo Gallery</h2>
+  <div class="scroller">
+    <figure>
+      <img src="/deals/49f1c5ac-62cc-44a6-a6a5-dd4502727306/photos/1.webp" alt="Raw land parcel in Manchester Township, Ocean County, New Jersey" decoding="async" fetchpriority="high">
+      <figcaption>Manchester Township, NJ — 4,320 SF vacant lot</figcaption>
+    </figure>
+    <figure>
+      <img src="/deals/49f1c5ac-62cc-44a6-a6a5-dd4502727306/photos/2.webp" alt="Vacant land parcel in the WTR-40 watershed residential zone, Manchester Township, NJ" decoding="async" loading="lazy">
+      <figcaption>WTR-40 watershed residential zone</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Property Overview</h2>
+    <hr class="rule">
+    <dl class="facts">
+      <div>
+        <dt>Type</dt>
+        <dd>Raw Land / Vacant Lot</dd>
+      </div>
+      <div>
+        <dt>Lot Size</dt>
+        <dd>4,320 SF</dd>
+      </div>
+      <div>
+        <dt>Block / Lot</dt>
+        <dd>B-99.131 / L-20</dd>
+      </div>
+      <div>
+        <dt>Zoning</dt>
+        <dd>WTR-40 (Watershed Residential, 40,000 SF minimum)</dd>
+      </div>
+      <div>
+        <dt>Frontage</dt>
+        <dd>Unimproved roadway</dd>
+      </div>
+      <div>
+        <dt>Jurisdiction</dt>
+        <dd>NJ Pinelands Commission oversight</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Manchester Township, NJ — address available upon request</dd>
+      </div>
+      <div>
+        <dt>Acquisition Price</dt>
+        <dd>$11,000</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Property Highlights</h2>
+    <hr class="rule">
+    <ul class="clean">
+      <li><strong>$11,000 acquisition</strong> — one of the lowest-basis land plays available right now.</li>
+      <li><strong>Assemblage opportunity:</strong> the Township has adjacent lots (#16 and #21–24) potentially available for purchase, creating a direct path to meeting the WTR-40 minimum area requirement. The Township Clerk has been notified of the potential assemblage inquiry — initial outreach is already on their radar.</li>
+      <li><strong>Land banking at scale:</strong> at a $11K entry, the downside is capped while giving a buyer long-term optionality on Manchester Township.</li>
+      <li>Manchester Township land has appreciated steadily over the past decade as developable inventory shrinks; holding costs are minimal (low taxes on raw land).</li>
+      <li>Potential future exits via assemblage, variance relief, conservation sale, or long-hold appreciation.</li>
+      <li>Perfect add-on parcel for a buyer who already owns adjacent property in the area.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Zoning and Development Path</h2>
+    <hr class="rule">
+    <p class="lede">Full transparency: this lot is undersized for the WTR-40 zone as it currently sits. To pursue residential development, the path forward requires:</p>
+    <ul class="clean">
+      <li><strong>Lot area assemblage:</strong> acquire adjacent Township lots (#16 and #21–24) to meet the 40,000 SF minimum.</li>
+      <li><strong>Variance relief</strong> from the Township Zoning Board of Adjustment for paved frontage and the 195 LF minimum lot frontage width.</li>
+      <li><strong>NJ Pinelands Commission prior approval</strong> for any development proposal.</li>
+    </ul>
+    <div class="callout">
+      This is positioned as a <strong>speculative land hold with assemblage upside</strong> — not a build-ready parcel. The $11K price reflects this reality and creates the opportunity.
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Value Scenarios</h2>
+    <hr class="rule">
+    <div class="scenarios">
+      <div class="scenario">
+        <span class="num">01</span>
+        <h3>Assemblage Play (Primary Upside)</h3>
+        <p>Acquire the subject lot at $11K. Pursue Township purchase of adjacent lots (#16 and #21–24) at likely favorable Township pricing. Assemble to meet the WTR-40 minimum. Pursue variance relief plus Pinelands Commission approval. Fully assembled, variance-approved Pinelands buildable parcels trade at a significantly higher basis than the sum of their unassembled parts.</p>
+      </div>
+      <div class="scenario">
+        <span class="num">02</span>
+        <h3>Land Bank / Long-Hold Appreciation</h3>
+        <p>NJ Pinelands land has historically appreciated as inventory tightens and development pressure increases in surrounding South Jersey corridors. A $11K entry with minimal holding costs equals an asymmetric upside play.</p>
+      </div>
+      <div class="scenario">
+        <span class="num">03</span>
+        <h3>Conservation Exit</h3>
+        <p>NJ Pinelands and conservation organizations periodically acquire land in Pinelands jurisdiction for preservation. Small Pinelands parcels have been acquired at premiums by conservation entities. Verify with NJ Pinelands Preservation Alliance and local land trusts.</p>
+      </div>
+      <div class="scenario">
+        <span class="num">04</span>
+        <h3>Adjacent Owner Opportunity</h3>
+        <p>If you already own property adjacent to or near Block 99.131, this is an obvious tuck-in acquisition that could unlock your existing parcel's development or expand your buildable footprint.</p>
+      </div>
+      <div class="scenario">
+        <span class="num">05</span>
+        <h3>Recreational / Hunting / Buffer Use</h3>
+        <p>Pinelands land has value for recreational use, hunting, forest management, or as a buffer parcel adjacent to your residence. Low-basis entry supports non-development use cases.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Deal Terms</h2>
+    <hr class="rule">
+    <table class="terms">
+      <tbody>
+        <tr>
+          <th>Asking Price</th>
+          <td>$11,000</td>
+        </tr>
+        <tr>
+          <th>Transaction Type</th>
+          <td>Assignment of contract — this is an assignment, not a direct sale. Buyer contracts with Suede Buffalo LLC; the underlying property owner's contract is assigned.</td>
+        </tr>
+        <tr>
+          <th>Purchase Method</th>
+          <td>Cash purchase</td>
+        </tr>
+        <tr>
+          <th>Title Path</th>
+          <td>Direct assignment — clean title path</td>
+        </tr>
+        <tr>
+          <th>Financing</th>
+          <td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td>
+        </tr>
+        <tr>
+          <th>EMD</th>
+          <td>To be specified</td>
+        </tr>
+        <tr>
+          <th>COE</th>
+          <td>To be specified</td>
+        </tr>
+        <tr>
+          <th>Buyer Diligence</th>
+          <td>Buyer to verify all zoning information, Township lot availability, Pinelands Commission requirements, and tax status independently.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Ideal Buyer</h2>
+    <hr class="rule">
+    <ul class="clean">
+      <li>NJ land bankers building Pinelands speculative portfolios</li>
+      <li>Adjacent property owners in the immediate Roosevelt Blvd / Block 99.131 area</li>
+      <li>Developers with Pinelands Commission experience pursuing assemblage plays</li>
+      <li>Land speculators comfortable with multi-year hold horizons</li>
+      <li>Conservation-focused buyers (land trust acquisitions, buffer plays)</li>
+      <li>South Jersey hunting / recreational land buyers</li>
+      <li>Investor-collectors building raw land positions at ultra-low basis</li>
+    </ul>
+    <div class="callout">
+      The $11,000 entry is what makes this work. For the right buyer with the right hold horizon, this is a low-basis position with capped downside and long-term optionality in Manchester Township.
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Interested in NJ-3 (Land)?</h2>
+    <p>This is an assignment of contract offered by Suede Buffalo LLC. Reach out for the full property address, the assignment paperwork, and to discuss terms. Buyer to verify all zoning information, Township lot availability, Pinelands Commission requirements, and tax status independently.</p>
+    <div class="contactgrid">
+      <div>
+        <span>Phone</span>
+        <a href="tel:520-633-6437">520-633-6437</a>
+      </div>
+      <div>
+        <span>Email</span>
+        <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      </div>
+      <div>
+        <span>Company</span>
+        <div class="firm">Suede Buffalo LLC</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Assignment of contract disclosure:</strong> This offering is an assignment of contract. Suede Buffalo LLC is assigning its contractual interest in the underlying property owner's contract; the buyer contracts with Suede Buffalo LLC, not directly with the underlying property owner.</p>
+    <p><strong>Disclaimer:</strong> All figures, zoning details, lot availability, and development-path information presented on this page have not been independently verified by Suede Buffalo LLC. Buyer to verify all zoning information, Township lot availability, Pinelands Commission requirements, and tax status independently. Nothing on this page constitutes legal, tax, or investment advice.</p>
+    <p>NJ-3 (Land) &nbsp;·&nbsp; Manchester Township, NJ &nbsp;·&nbsp; Ocean County &nbsp;·&nbsp; Suede Buffalo LLC &nbsp;·&nbsp; 520-633-6437 &nbsp;·&nbsp; info@sendmybuyer.com</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
