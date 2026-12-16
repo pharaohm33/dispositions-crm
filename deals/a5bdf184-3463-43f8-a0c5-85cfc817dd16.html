@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballwin, MO Ranch on 1.37 Acres — Assignment of Contract | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f3ec;
+    --paper-2:#efe9df;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfc0;
+    --accent:#8a5a2b;
+    --accent-deep:#6d4520;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  h1,h2,h3,.display{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    margin:0;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--accent);
+  }
+  /* ---------- header ---------- */
+  header.site{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .site-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:baseline;
+    justify-content:space-between;
+    padding-top:22px;
+    padding-bottom:22px;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:.01em;
+  }
+  .brand span{color:var(--accent);}
+  .site-meta{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  /* ---------- hero ---------- */
+  .hero{
+    margin-top:56px;
+    margin-bottom:0;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,54px);
+    margin-top:14px;
+  }
+  .hero .loc{
+    margin-top:18px;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .hero .loc strong{color:var(--ink);font-weight:600;}
+  .addr-note{
+    margin-top:10px;
+    font-size:13.5px;
+    font-style:italic;
+    color:var(--accent-deep);
+  }
+  .lede{
+    margin-top:22px;
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:56ch;
+  }
+  .tags{
+    margin-top:24px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    font-size:11.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:6px 12px;
+    border:1px solid var(--rule);
+    border-radius:999px;
+    color:var(--ink-soft);
+    background:var(--paper-2);
+  }
+  /* ---------- price block ---------- */
+  .price-block{
+    background:#fffdf9;
+    border:1px solid var(--rule);
+    border-top:3px solid var(--accent);
+    padding:30px 28px 26px;
+  }
+  .price-block .label{
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--accent);
+  }
+  .price{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(38px,5vw,50px);
+    font-weight:700;
+    line-height:1.05;
+    margin-top:8px;
+  }
+  .price-sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .price-rows{
+    margin-top:22px;
+    border-top:1px solid var(--rule);
+  }
+  .price-row{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:11px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:14px;
+  }
+  .price-row:last-child{border-bottom:none;}
+  .price-row .k{color:var(--ink-soft);}
+  .price-row .v{font-weight:600;text-align:right;}
+  .price-cta{
+    margin-top:22px;
+    display:block;
+    text-align:center;
+    background:var(--accent);
+    color:#fffdf9;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:14px 18px;
+    border-radius:2px;
+  }
+  .price-cta:hover{background:var(--accent-deep);}
+  .price-cta + .price-cta{
+    margin-top:10px;
+    background:transparent;
+    color:var(--accent-deep);
+    border:1px solid var(--accent);
+  }
+  .price-cta + .price-cta:hover{background:var(--paper-2);}
+  /* ---------- gallery ---------- */
+  .gallery-section{
+    margin-top:64px;
+    margin-bottom:0;
+  }
+  .section-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:12px;
+    margin-bottom:24px;
+  }
+  .section-head h2{
+    font-size:clamp(24px,3vw,32px);
+  }
+  .section-head .hint{
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery::-webkit-scrollbar{height:8px;}
+  .gallery::-webkit-scrollbar-track{background:var(--paper-2);}
+  .gallery::-webkit-scrollbar-thumb{background:var(--rule);border-radius:4px;}
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:78vw;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .gallery-note{
+    margin-top:6px;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  /* ---------- prose sections ---------- */
+  .section{
+    margin-top:64px;
+    margin-bottom:0;
+  }
+  .section p{
+    max-width:70ch;
+    color:var(--ink-soft);
+  }
+  .section p + p{margin-top:14px;}
+  .section h3{
+    font-size:20px;
+    margin-top:34px;
+    margin-bottom:10px;
+  }
+  .feature-list{
+    list-style:none;
+    padding:0;
+    margin:22px 0 0;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 40px;
+  }
+  .feature-list li{
+    padding:11px 0 11px 22px;
+    border-bottom:1px solid var(--rule);
+    position:relative;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .feature-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:19px;
+    width:8px;
+    height:8px;
+    background:var(--accent);
+    border-radius:50%;
+  }
+  .feature-list li strong{color:var(--ink);font-weight:600;}
+  /* ---------- tables ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14.5px;
+    background:#fffdf9;
+    border:1px solid var(--rule);
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-size:13px;
+    color:var(--ink-soft);
+    padding-bottom:10px;
+  }
+  th,td{
+    text-align:left;
+    padding:13px 16px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  thead th{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--accent);
+    background:var(--paper-2);
+    border-bottom:1px solid var(--rule);
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  .terms-table th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--paper-2);
+    font-size:13px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  .terms-table td{color:var(--ink-soft);}
+  .terms-table td strong{color:var(--ink);}
+  .comps-table td:first-child{font-weight:600;color:var(--ink);}
+  .comps-table td.num{white-space:nowrap;}
+  .table-scroll{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .table-scroll table{min-width:640px;}
+  /* ---------- disclosure ---------- */
+  .disclosure{
+    margin-top:64px;
+    margin-bottom:0;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    padding:28px 30px;
+  }
+  .disclosure h2{
+    font-size:20px;
+    margin-bottom:12px;
+  }
+  .disclosure p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    max-width:78ch;
+  }
+  .disclosure p + p{margin-top:10px;}
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    margin-top:72px;
+    margin-bottom:0;
+    background:var(--ink);
+    color:#f7f3ec;
+  }
+  .cta-inner{
+    padding-top:56px;
+    padding-bottom:56px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .cta-band .eyebrow{color:#d9b98c;}
+  .cta-band h2{
+    font-size:clamp(28px,4vw,40px);
+    margin-top:12px;
+  }
+  .cta-band p{
+    color:#cfc7ba;
+    font-size:15px;
+    margin-top:14px;
+    max-width:52ch;
+  }
+  .cta-contacts{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .cta-link{
+    display:block;
+    text-decoration:none;
+    color:#f7f3ec;
+    border:1px solid rgba(247,243,236,.28);
+    padding:16px 20px;
+    border-radius:2px;
+    transition:background .15s ease;
+  }
+  .cta-link:hover{background:rgba(247,243,236,.08);}
+  .cta-link .k{
+    display:block;
+    font-size:10.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#d9b98c;
+    margin-bottom:4px;
+  }
+  .cta-link .v{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:20px;
+    font-weight:600;
+  }
+  /* ---------- footer ---------- */
+  footer.site{
+    background:var(--ink);
+    border-top:1px solid rgba(247,243,236,.14);
+    color:#9d958a;
+    font-size:12.5px;
+  }
+  .footer-inner{
+    padding-top:22px;
+    padding-bottom:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:space-between;
+  }
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:34px;}
+    .cta-inner{grid-template-columns:1fr;gap:28px;}
+    .feature-list{grid-template-columns:1fr;}
+    .gallery img{height:230px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:18px;padding-right:18px;}
+    .hero{margin-top:38px;}
+    .section,.gallery-section,.disclosure{margin-top:48px;}
+    .cta-band{margin-top:52px;}
+    .disclosure{padding:22px 20px;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=a5bdf184-3463-43f8-a0c5-85cfc817dd16&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fa5bdf184-3463-43f8-a0c5-85cfc817dd16.html">Request the Address</a></div></noscript>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <div class="brand">Suede Buffalo <span>LLC</span></div>
+    <div class="site-meta">Assignment of Contract &middot; MO-2 (SFH)</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Ballwin, Missouri &middot; Single Family</div>
+          <h1>A Ranch on an Oversized 1.37-Acre Lot</h1>
+          <div class="loc">
+            <strong>Ballwin, MO 63021</strong> &middot; St. Louis County &middot; Rockwood School District
+          </div>
+          <div class="addr-note">Address available upon request.</div>
+          <p class="lede">
+            A 1951 single-family ranch on a wooded, private 1.37-acre premium lot. Medium renovation
+            to reach top ARV, with nearby large-lot sales supporting a higher value than the typical
+            small-lot sales in Ballwin. Offered as an assignment of contract.
+          </p>
+          <div class="tags">
+            <span class="tag">Buy and Hold</span>
+            <span class="tag">Assignment of Contract</span>
+            <span class="tag">1.37 Acres</span>
+            <span class="tag">Rockwood School District</span>
+          </div>
+        </div>
+
+        <aside class="price-block">
+          <div class="label">Asking Price</div>
+          <div class="price">$220,000</div>
+          <div class="price-sub">Assignment of contract &middot; close January 3, 2027</div>
+          <div class="price-rows">
+            <div class="price-row"><span class="k">ARV</span><span class="v">$340,000</span></div>
+            <div class="price-row"><span class="k">Rehab Estimate</span><span class="v">$34,000</span></div>
+            <div class="price-row"><span class="k">Earnest Money Deposit</span><span class="v">$5,000, non-refundable</span></div>
+            <div class="price-row"><span class="k">Closing</span><span class="v">January 3, 2027</span></div>
+            <div class="price-row"><span class="k">Title Company</span><span class="v">Accurate Title</span></div>
+          </div>
+          <a class="price-cta" href="tel:5206336437">Call 520-633-6437</a>
+          <a class="price-cta" href="mailto:info@sendmybuyer.com">Email info@sendmybuyer.com</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Exterior Gallery</h2>
+        <div class="hint">Scroll for more</div>
+      </div>
+      <div class="gallery">
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/1.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" fetchpriority="high" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/2.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/3.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/4.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/5.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/6.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/7.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/8.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/9.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/10.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/11.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/12.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/13.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/14.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/15.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/16.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/17.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/18.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/19.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+        <figure><img src="/deals/a5bdf184-3463-43f8-a0c5-85cfc817dd16/photos/20.webp" alt="Exterior view of the Ballwin, MO ranch home on its oversized lot" decoding="async" loading="lazy" width="800" height="600"></figure>
+      </div>
+      <p class="gallery-note">Exterior photos only. Interior access on request.</p>
+    </div>
+  </section>
+
+  <!-- PROPERTY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The Property</h2>
+      </div>
+      <p>
+        A single-family ranch built in 1951, offering 2 bedrooms, 1 bath, and 864 square feet of
+        living space. The home sits on an oversized premium lot of 1.37 acres — about 59,500 square
+        feet — wooded and private. It includes an attached garage, vinyl siding, and is located in
+        the Rockwood School District.
+      </p>
+      <ul class="feature-list">
+        <li><strong>2 bedrooms</strong>, 1 bath</li>
+        <li><strong>864 sqft</strong> single-family ranch</li>
+        <li>Built <strong>1951</strong></li>
+        <li><strong>1.37 acres</strong> (about 59,500 sqft), wooded and private</li>
+        <li><strong>Attached garage</strong></li>
+        <li><strong>Vinyl siding</strong></li>
+        <li><strong>Rockwood School District</strong></li>
+        <li>Exterior photos only; interior access on request</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- OPPORTUNITY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The Opportunity</h2>
+      </div>
+      <p>
+        An oversized premium lot in Ballwin. Nearby sales on large lots sold well above the typical
+        small-lot sales. A medium renovation is needed to reach top ARV. Close January 3, 2027.
+      </p>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The Numbers</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="terms-table">
+          <tbody>
+            <tr><th>Asking Price</th><td><strong>$220,000</strong></td></tr>
+            <tr><th>ARV</th><td><strong>$340,000</strong></td></tr>
+            <tr><th>Rehab Estimate</th><td>$34,000</td></tr>
+            <tr><th>Deal Type</th><td>Buy and Hold</td></tr>
+            <tr><th>Financing Type</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>ARV Comps</h2>
+        <div class="hint">MLS sold &middot; oversized lots</div>
+      </div>
+      <p>
+        Nearby sales on large lots support a higher value than the typical small-lot sales in
+        Ballwin. This house sits on 1.37 acres.
+      </p>
+      <div class="table-scroll" style="margin-top:22px;">
+        <table class="comps-table">
+          <thead>
+            <tr>
+              <th>Comparable</th>
+              <th>Sold</th>
+              <th>Beds / Baths</th>
+              <th>Sqft</th>
+              <th>Built</th>
+              <th>Lot</th>
+              <th>Condition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Near Oak Hill Dr, Ballwin</td>
+              <td class="num">$380,000 &middot; Jun 2026</td>
+              <td>3 bed / 2 bath</td>
+              <td class="num">1,274</td>
+              <td class="num">1960</td>
+              <td class="num">1.17 acre</td>
+              <td>As-is</td>
+            </tr>
+            <tr>
+              <td>Near Ries Rd, Ballwin</td>
+              <td class="num">$352,000 &middot; Nov 2026</td>
+              <td>1 bed / 1 bath</td>
+              <td class="num">909</td>
+              <td class="num">1928</td>
+              <td class="num">1.92 acre</td>
+              <td>Partly updated; marketed to remodel or build new</td>
+            </tr>
+            <tr>
+              <td>Near Brookside Ln, Ballwin</td>
+              <td class="num">$329,000 &middot; Sep 2026</td>
+              <td>2 bed / 1 bath</td>
+              <td class="num">1,136</td>
+              <td class="num">1954</td>
+              <td class="num">1.25 acre</td>
+              <td>Updated</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEAL TERMS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Deal Terms</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="terms-table">
+          <tbody>
+            <tr><th>Asking Price</th><td><strong>$220,000</strong></td></tr>
+            <tr><th>EMD</th><td><strong>$5,000</strong>, non-refundable</td></tr>
+            <tr><th>Title Company</th><td>Accurate Title</td></tr>
+            <tr><th>Closing</th><td>January 3, 2027</td></tr>
+            <tr><th>Transaction Type</th><td>Assignment of contract</td></tr>
+            <tr><th>Deal Code</th><td>MO-2 (SFH)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCLOSURE -->
+  <section class="disclosure">
+    <div class="wrap">
+      <h2>Assignment of Contract Disclosure</h2>
+      <p>
+        This is an assignment of contract. Suede Buffalo LLC is assigning its contractual interest
+        in the purchase of this property; the buyer under this assignment contracts with Suede
+        Buffalo LLC, not with the underlying property owner. The underlying owner's contract
+        remains in place and is credited accordingly.
+      </p>
+      <p>
+        Figures, values, and estimates shown on this page have not been independently verified by
+        Suede Buffalo LLC and are presented for informational purposes only. Buyers are encouraged
+        to perform their own due diligence, inspections, and valuation analysis prior to submitting
+        an offer.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <div class="eyebrow">Set Up Access or Submit Your Offer</div>
+      <h2>Ready to Move on This Ballwin Deal?</h2>
+      <p>
+        Reach out to Suede Buffalo LLC to set up access or submit your offer. The full property
+        address is provided once you get in touch.
+      </p>
+    </div>
+    <div class="cta-contacts">
+      <a class="cta-link" href="tel:5206336437">
+        <span class="k">Call</span>
+        <span class="v">520-633-6437</span>
+      </a>
+      <a class="cta-link" href="mailto:info@sendmybuyer.com">
+        <span class="k">Email</span>
+        <span class="v">info@sendmybuyer.com</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap footer-inner">
+    <div>Suede Buffalo LLC &middot; Assignment of Contract &middot; MO-2 (SFH)</div>
+    <div>Ballwin, MO 63021 &middot; St. Louis County</div>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
