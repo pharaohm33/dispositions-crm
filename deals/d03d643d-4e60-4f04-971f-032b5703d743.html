@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopkinsville, KY — 4 Bed / 2 Bath Cape Cod Fix &amp; Flip Assignment | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-deep:#efe9dd;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfbf;
+    --accent:#7a4a2b;
+    --accent-deep:#5c3520;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  h1{font-size:clamp(2rem,5vw,3.1rem);margin:0 0 14px;}
+  h2{font-size:clamp(1.4rem,2.6vw,1.95rem);margin:0 0 18px;}
+  h3{font-size:1.12rem;margin:0 0 10px;}
+  p{margin:0 0 14px;}
+  a{color:var(--accent-deep);}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    border-bottom:1px solid var(--rule);
+    padding-top:26px;
+    padding-bottom:26px;
+  }
+  .masthead-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 24px;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .deal-code{
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:0.76rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .location-line{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .address-note{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-bottom:26px;
+  }
+  .lede{
+    font-size:1.06rem;
+    color:var(--ink-soft);
+    max-width:62ch;
+  }
+
+  /* ---------- price block ---------- */
+  .price-block{
+    margin-top:34px;
+    margin-bottom:34px;
+    background:var(--paper-deep);
+    border:1px solid var(--rule);
+    border-left:5px solid var(--accent);
+    padding:26px 28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px 40px;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  .price-main .label{
+    display:block;
+    font-size:0.74rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .price-main .amount{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(2.1rem,5vw,2.9rem);
+    font-weight:700;
+    line-height:1;
+    display:block;
+  }
+  .price-main .terms{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .price-side{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px 34px;
+  }
+  .price-side .stat .label{
+    display:block;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .price-side .stat .value{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.35rem;
+    font-weight:600;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-section{padding-top:10px;padding-bottom:34px;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:12px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery img{
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    height:280px;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-deep);
+    scroll-snap-align:start;
+  }
+  .gallery-hint{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- generic section ---------- */
+  .section{
+    padding-top:34px;
+    padding-bottom:34px;
+    border-top:1px solid var(--rule);
+  }
+  .section:first-of-type{border-top:none;}
+
+  /* ---------- two column detail grid ---------- */
+  .detail-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px 34px;
+  }
+  .detail-grid .item{
+    border-bottom:1px solid var(--rule);
+    padding-bottom:10px;
+  }
+  .detail-grid .k{
+    display:block;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:3px;
+  }
+  .detail-grid .v{
+    font-size:1rem;
+    font-weight:500;
+  }
+
+  /* ---------- lists ---------- */
+  ul.clean{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:22px;
+    margin-bottom:9px;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:9px;
+    height:1px;
+    background:var(--accent);
+  }
+  ol.steps{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+    counter-reset:step;
+  }
+  ol.steps li{
+    counter-increment:step;
+    position:relative;
+    padding-left:46px;
+    margin-bottom:22px;
+  }
+  ol.steps li::before{
+    content:counter(step);
+    position:absolute;
+    left:0;
+    top:0;
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--accent);
+    line-height:1.1;
+  }
+  ol.steps .step-title{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.1rem;
+    font-weight:600;
+    display:block;
+    margin-bottom:4px;
+  }
+
+  /* ---------- tables ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.98rem;
+  }
+  caption{
+    text-align:left;
+    font-size:0.74rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-bottom:10px;
+  }
+  th,td{
+    text-align:left;
+    padding:12px 14px 12px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  th{
+    width:44%;
+    font-weight:500;
+    color:var(--ink-soft);
+  }
+  td{font-weight:500;}
+  .table-note{
+    font-size:0.86rem;
+    color:var(--ink-soft);
+    margin-top:12px;
+  }
+
+  /* ---------- callout ---------- */
+  .callout{
+    background:var(--paper-deep);
+    border:1px solid var(--rule);
+    padding:22px 26px;
+    margin-top:22px;
+  }
+  .callout p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    margin-top:44px;
+    margin-bottom:0;
+    background:var(--ink);
+    color:#f3ede2;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta-band h2{color:#f7f2e8;}
+  .cta-band p{color:#cfc6b7;}
+  .cta-contacts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px 40px;
+    margin-top:26px;
+    align-items:center;
+  }
+  .cta-contacts a{
+    color:#f7f2e8;
+    text-decoration:none;
+    border-bottom:1px solid rgba(247,242,232,0.4);
+    padding-bottom:3px;
+    font-size:1.12rem;
+    font-weight:500;
+  }
+  .cta-contacts a:hover{border-bottom-color:#f7f2e8;}
+  .cta-company{
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#a89c89;
+    margin-top:26px;
+  }
+
+  /* ---------- footer ---------- */
+  .footer{
+    padding-top:30px;
+    padding-bottom:46px;
+    font-size:0.84rem;
+    color:var(--ink-soft);
+  }
+  .footer p{margin-bottom:10px;}
+
+  @media (max-width:600px){
+    .price-block{padding:22px 20px;}
+    .gallery img{height:220px;width:min(84vw,340px);}
+    th{width:46%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=d03d643d-4e60-4f04-971f-032b5703d743&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fd03d643d-4e60-4f04-971f-032b5703d743.html">Request the Address</a></div></noscript>
+
+<header class="wrap masthead">
+  <div class="masthead-row">
+    <span class="brand">Suede Buffalo LLC</span>
+    <span class="deal-code">Deal KY-1 (SFH)</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap hero">
+    <div class="eyebrow">Assignment of Contract &middot; Fix and Flip &middot; Buy and Hold</div>
+    <h1>4 Bed / 2 Bath Cape Cod in Hopkinsville, Kentucky</h1>
+    <p class="location-line">Hopkinsville, Christian County, KY 42240 &middot; Crestview subdivision</p>
+    <p class="address-note">Address available upon request.</p>
+    <p class="lede">A single-family Cape Cod residence, built in 1999, sitting on a 0.14-acre lot in the established Crestview subdivision. The heavy structural and mechanical work is already complete — new roof, new windows, new exterior doors, new rough-in plumbing and electrical, new electrical panel, a new staircase, a completely reframed second floor, and roughly 70% of the interior reframed down to studs. Only finish work remains. This is an assignment of contract, not a direct sale; the property is offered through Suede Buffalo LLC.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="price-block">
+      <div class="price-main">
+        <span class="label">Asking Price</span>
+        <span class="amount">$65,000</span>
+        <span class="terms">Cash or hard money only &middot; Proof of funds required</span>
+      </div>
+      <div class="price-side">
+        <div class="stat">
+          <span class="label">Exit ARV</span>
+          <span class="value">$140K&ndash;$170K</span>
+        </div>
+        <div class="stat">
+          <span class="label">Finish-Out Rehab</span>
+          <span class="value">$30K&ndash;$45K</span>
+        </div>
+        <div class="stat">
+          <span class="label">All-In</span>
+          <span class="value">~$100K&ndash;$115K</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap gallery-section">
+    <div class="gallery">
+      <img src="/deals/d03d643d-4e60-4f04-971f-032b5703d743/photos/1.webp" alt="Exterior view of the 4-bedroom Cape Cod residence in Hopkinsville, Kentucky" decoding="async" fetchpriority="high" width="800" height="556">
+      <img src="/deals/d03d643d-4e60-4f04-971f-032b5703d743/photos/2.webp" alt="Interior framing and reframed second floor of the Hopkinsville Cape Cod" decoding="async" loading="lazy" width="733" height="600">
+      <img src="/deals/d03d643d-4e60-4f04-971f-032b5703d743/photos/3.webp" alt="Active construction interior showing new rough-in work in Hopkinsville, KY" decoding="async" loading="lazy" width="774" height="600">
+      <img src="/deals/d03d643d-4e60-4f04-971f-032b5703d743/photos/4.webp" alt="Rear and lot view of the 0.14-acre Crestview subdivision property" decoding="async" loading="lazy" width="800" height="567">
+    </div>
+    <p class="gallery-hint">Scroll horizontally to view the photo set.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2>Property Overview</h2>
+    <div class="detail-grid">
+      <div class="item"><span class="k">Asset Type</span><span class="v">Single Family Residence, Cape Cod style</span></div>
+      <div class="item"><span class="k">Size</span><span class="v">4 bed / 2 bath, 1,100 sq ft</span></div>
+      <div class="item"><span class="k">Lot Size</span><span class="v">0.14 acres</span></div>
+      <div class="item"><span class="k">Year Built</span><span class="v">1999 (per public records)</span></div>
+      <div class="item"><span class="k">Subdivision</span><span class="v">Crestview</span></div>
+      <div class="item"><span class="k">County</span><span class="v">Christian County</span></div>
+      <div class="item"><span class="k">Water</span><span class="v">Public</span></div>
+      <div class="item"><span class="k">Annual Taxes</span><span class="v">$433 / year (extremely low)</span></div>
+      <div class="item"><span class="k">Occupancy</span><span class="v">Vacant &mdash; active construction site</span></div>
+      <div class="item"><span class="k">Deal Types</span><span class="v">Fix and Flip, Buy and Hold</span></div>
+      <div class="item"><span class="k">Financing</span><span class="v">Investment Loan (hard money, bridge, DSCR, new construction)</span></div>
+      <div class="item"><span class="k">Address</span><span class="v">Available upon request</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Major Structural &amp; Mechanical Work Already Completed</h2>
+    <ul class="clean">
+      <li>New roof</li>
+      <li>New windows</li>
+      <li>New exterior doors</li>
+      <li>Full rough-in plumbing (new)</li>
+      <li>Full rough-in electrical (new)</li>
+      <li>New electrical panel</li>
+      <li>Approximately 70% of interior reframed (down to studs)</li>
+      <li>New staircase &mdash; completely reframed second floor</li>
+    </ul>
+    <div class="callout">
+      <p>The seller is an investor who ran out of funds mid-renovation due to contractor overruns. All structural and mechanical heavy lifting is done &mdash; only finish work remains. Framing is clean and professional, and the site is a well-organized active construction site.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Finish Work Needed</h2>
+    <ul class="clean">
+      <li>HVAC installation</li>
+      <li>Sheetrock / drywall throughout</li>
+      <li>Flooring throughout</li>
+      <li>Interior paint</li>
+      <li>Trim, fixtures, finish work</li>
+      <li>Kitchen and bathroom finish</li>
+    </ul>
+    <p class="table-note">Estimated finish cost: $30,000 &ndash; $45,000.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2>Deal Math</h2>
+    <table>
+      <caption>Projected numbers</caption>
+      <tbody>
+        <tr><th>Starting Price</th><td>$65,000</td></tr>
+        <tr><th>Finish-Out Rehab</th><td>$30K &ndash; $45K</td></tr>
+        <tr><th>All-In</th><td>Approximately $100K &ndash; $115K</td></tr>
+        <tr><th>Exit ARV</th><td>$140K &ndash; $170K</td></tr>
+        <tr><th>Gross Spread</th><td>$25K &ndash; $70K</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section">
+    <h2>ARV Support</h2>
+    <ul class="clean">
+      <li>42240 median home price: $239,450</li>
+      <li>Hopkinsville 4BR updated comps trade $140K &ndash; $180K</li>
+      <li>Classic Cape Cod character plus established Crestview subdivision</li>
+      <li>Strong Fort Campbell military rental market</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2>Ways to Win</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-title">Finish and Flip</span>
+        Finish-out to retail. A 4BR Cape Cod in an established neighborhood with character appeal to owner-occupant buyers. 60&ndash;90 day cycle.
+      </li>
+      <li>
+        <span class="step-title">BRRRR + Military Rental</span>
+        Fort Campbell (15 min) drives consistent 4BR rental demand. Market rent $1,400 &ndash; $1,700 / mo. Refi recovers most of capital.
+      </li>
+      <li>
+        <span class="step-title">Section 8 Hold</span>
+        Christian County voucher demand strong. 4BR FMR supports mid-range cashflow.
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section">
+    <h2>Location Fundamentals</h2>
+    <ul class="clean">
+      <li>15 min to Fort Campbell (105,000+ military personnel and families)</li>
+      <li>Hopkinsville city center</li>
+      <li>Christian County seat</li>
+      <li>Direct I-24 access</li>
+      <li>Hopkinsville school district</li>
+      <li>Established Crestview subdivision &mdash; mature trees, similar homes</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2>Deal Terms</h2>
+    <table>
+      <caption>Assignment of contract</caption>
+      <tbody>
+        <tr><th>Asking</th><td>$65,000 CASH</td></tr>
+        <tr><th>EMD</th><td>$5,000</td></tr>
+        <tr><th>COE</th><td>01/05/2026</td></tr>
+        <tr><th>Financing</th><td>Cash or Hard Money Only &mdash; POF required</td></tr>
+        <tr><th>Structure</th><td>Direct assignment &mdash; clean title path</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">First qualified buyer with verified funds locks it.</p>
+  </section>
+
+</main>
+
+<section class="wrap cta-band">
+  <h2>Ready to Lock This Deal?</h2>
+  <p>This is an assignment of contract offered by Suede Buffalo LLC. Reach out with proof of funds and we will send the full property address and the assignment paperwork. First qualified buyer with verified funds locks it.</p>
+  <div class="cta-contacts">
+    <a href="tel:520-633-6437">520-633-6437</a>
+    <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+  </div>
+  <p class="cta-company">Suede Buffalo LLC</p>
+</section>
+
+<footer class="wrap footer">
+  <p>This offering is an assignment of contract. Suede Buffalo LLC is assigning its contractual interest in the property; the underlying contract with the property owner remains the source of the purchase terms. Suede Buffalo LLC is not the owner of record and does not represent the seller of record.</p>
+  <p>All figures, estimates, ARV projections, rehab costs, rents, and timelines shown on this page are provided for informational purposes and have not been independently verified by Suede Buffalo LLC. Buyers should perform their own due diligence, inspections, and verification of all numbers before committing funds.</p>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
