@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fayetteville, NC — 1995 Double-Wide Manufactured Home | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f3ec;
+    --paper-2:#efe8dc;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfc0;
+    --accent:#8a5a2b;
+    --accent-soft:#b98a55;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    margin:0;
+  }
+  p{margin:0 0 1em;}
+  a{color:var(--accent);}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    border-bottom:1px solid var(--rule);
+    padding-top:22px;
+    padding-bottom:22px;
+  }
+  .masthead-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 24px;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.05rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .brand small{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.68rem;
+    font-weight:500;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .deal-code{
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:44px;
+    padding-bottom:8px;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,5vw,3.1rem);
+    max-width:22ch;
+  }
+  .hero .location{
+    margin-top:16px;
+    font-size:1.02rem;
+    color:var(--ink-soft);
+  }
+  .hero .location strong{color:var(--ink);font-weight:600;}
+  .address-note{
+    margin-top:10px;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  /* ---------- Price block ---------- */
+  .price-block{
+    margin-top:34px;
+    margin-bottom:8px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:28px 28px 26px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:22px 28px;
+  }
+  .price-main .label,
+  .price-cell .label{
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .price-main .value{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(2.1rem,5vw,2.8rem);
+    font-weight:700;
+    line-height:1;
+    color:var(--ink);
+  }
+  .price-cell .value{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.5rem;
+    font-weight:600;
+    line-height:1.1;
+  }
+  .price-cell .sub{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-section{
+    padding-top:40px;
+    padding-bottom:8px;
+  }
+  .section-label{
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery img{
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    height:280px;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid var(--rule);
+    scroll-snap-align:start;
+    background:var(--paper-2);
+  }
+
+  /* ---------- Sections ---------- */
+  .section{
+    padding-top:52px;
+    padding-bottom:8px;
+  }
+  .section h2{
+    font-size:clamp(1.5rem,3.2vw,2rem);
+    margin-bottom:18px;
+  }
+  .lede{
+    font-size:1.06rem;
+    color:var(--ink-soft);
+    max-width:70ch;
+  }
+  .rule{
+    border:0;
+    border-top:1px solid var(--rule);
+    margin-top:52px;
+    margin-bottom:0;
+  }
+
+  /* ---------- Terms table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.96rem;
+  }
+  table.terms caption{
+    text-align:left;
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding-bottom:12px;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:13px 14px 13px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:38%;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:0.86rem;
+    letter-spacing:0.02em;
+  }
+  table.terms td{
+    font-weight:500;
+    color:var(--ink);
+  }
+  table.terms tr:last-child th,
+  table.terms tr:last-child td{border-bottom:0;}
+
+  /* ---------- Highlights list ---------- */
+  ul.highlights{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:12px 32px;
+  }
+  ul.highlights li{
+    position:relative;
+    padding-left:20px;
+    font-size:0.97rem;
+    color:var(--ink);
+  }
+  ul.highlights li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:8px;
+    height:1px;
+    background:var(--accent-soft);
+  }
+
+  /* ---------- Comps ---------- */
+  .comps-group{
+    margin-bottom:34px;
+  }
+  .comps-group h3{
+    font-size:1.12rem;
+    margin-bottom:4px;
+  }
+  .comps-group .comps-note{
+    font-size:0.86rem;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .comp{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:4px 20px;
+    padding:14px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .comp:last-child{border-bottom:0;}
+  .comp .comp-loc{
+    font-weight:600;
+    font-size:0.98rem;
+  }
+  .comp .comp-meta{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    grid-column:1 / -1;
+  }
+  .comp .comp-price{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.18rem;
+    font-weight:600;
+    white-space:nowrap;
+    text-align:right;
+  }
+  .comp .comp-date{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    text-align:right;
+    grid-column:2;
+  }
+
+  /* ---------- Disclosure ---------- */
+  .disclosure{
+    padding-top:44px;
+    padding-bottom:8px;
+  }
+  .disclosure-box{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:24px 26px;
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    line-height:1.65;
+  }
+  .disclosure-box p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    margin-top:56px;
+    background:var(--ink);
+    color:#f4efe6;
+    padding-top:56px;
+    padding-bottom:56px;
+  }
+  .cta-band h2{
+    color:#fbf7f0;
+    font-size:clamp(1.7rem,3.6vw,2.3rem);
+    max-width:24ch;
+  }
+  .cta-band p{
+    color:#cfc6b8;
+    max-width:56ch;
+    margin-top:14px;
+  }
+  .cta-contact{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+    align-items:baseline;
+  }
+  .cta-contact a{
+    color:#fbf7f0;
+    text-decoration:none;
+    border-bottom:1px solid var(--accent-soft);
+    padding-bottom:3px;
+    font-size:1.12rem;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  .cta-contact .cta-company{
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#a99e8d;
+    font-weight:600;
+  }
+  .cta-band .cta-fine{
+    margin-top:30px;
+    font-size:0.8rem;
+    color:#9c9284;
+    max-width:70ch;
+  }
+
+  @media (max-width:600px){
+    .price-block{padding:22px 20px;}
+    .comp{grid-template-columns:1fr;}
+    .comp .comp-price,
+    .comp .comp-date{text-align:left;grid-column:1;}
+    table.terms th{width:44%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=cb0b3ea3-1296-4267-98ae-2c262ad5fcaa&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fcb0b3ea3-1296-4267-98ae-2c262ad5fcaa.html">Request the Address</a></div></noscript>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="brand">
+      Suede Buffalo LLC
+      <small>Wholesale Assignment</small>
+    </div>
+    <div class="deal-code">Deal NC-19 (SFH)</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap hero">
+    <div class="eyebrow">Assignment of Contract &middot; Fix and Flip / Buy and Hold</div>
+    <h1>1995 Double-Wide Manufactured Home in Shaw Heights</h1>
+    <p class="location">
+      <strong>Fayetteville, NC</strong> &middot; Cumberland County &middot; Shaw Heights &middot; Flood Zone X
+    </p>
+    <p class="address-note">Address available upon request.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="price-block">
+      <div class="price-main">
+        <div class="label">Asking Price</div>
+        <div class="value">$57,000</div>
+      </div>
+      <div class="price-cell">
+        <div class="label">ARV</div>
+        <div class="value">~$150,000</div>
+      </div>
+      <div class="price-cell">
+        <div class="label">Estimated Repairs</div>
+        <div class="value">~$30,000</div>
+        <div class="sub">$25K&ndash;$40K range</div>
+      </div>
+      <div class="price-cell">
+        <div class="label">Prior Rent</div>
+        <div class="value">$1,500/mo</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap gallery-section">
+    <div class="section-label">Photo Gallery</div>
+    <div class="gallery">
+      <img src="/deals/cb0b3ea3-1296-4267-98ae-2c262ad5fcaa/photos/1.webp" alt="Exterior view of the manufactured home in Fayetteville, NC" decoding="async" fetchpriority="high" width="800" height="580">
+      <img src="/deals/cb0b3ea3-1296-4267-98ae-2c262ad5fcaa/photos/2.webp" alt="Interior room of the manufactured home in Fayetteville, NC" decoding="async" loading="lazy" width="768" height="558">
+      <img src="/deals/cb0b3ea3-1296-4267-98ae-2c262ad5fcaa/photos/3.webp" alt="Interior view of the manufactured home in Fayetteville, NC" decoding="async" loading="lazy" width="768" height="558">
+      <img src="/deals/cb0b3ea3-1296-4267-98ae-2c262ad5fcaa/photos/4.webp" alt="Interior view of the manufactured home in Fayetteville, NC" decoding="async" loading="lazy" width="800" height="581">
+      <img src="/deals/cb0b3ea3-1296-4267-98ae-2c262ad5fcaa/photos/5.webp" alt="Interior view of the manufactured home in Fayetteville, NC" decoding="async" loading="lazy" width="800" height="579">
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>The Opportunity</h2>
+    <p class="lede">
+      A 1995 three-bedroom, two-bath double-wide manufactured home in Fayetteville, NC, located in Shaw Heights
+      in Flood Zone X with public water and septic. Previously rented for $1,500/mo, making this a strong
+      cash-flowing landlord play or a light-to-medium rehab flip.
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <h2>Deal Terms</h2>
+    <table class="terms">
+      <caption>Property &amp; Transaction Details</caption>
+      <tbody>
+        <tr><th>Deal Type</th><td>Assignment of contract</td></tr>
+        <tr><th>Strategy</th><td>Fix and Flip, Buy and Hold</td></tr>
+        <tr><th>Asset Type</th><td>Manufactured / Mobile</td></tr>
+        <tr><th>Asking Price</th><td>$57,000</td></tr>
+        <tr><th>ARV</th><td>~$150,000</td></tr>
+        <tr><th>Estimated Repairs</th><td>~$30,000 ($25K&ndash;$40K range)</td></tr>
+        <tr><th>Financing Type</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+        <tr><th>Beds / Baths</th><td>3 Bed / 2 Bath</td></tr>
+        <tr><th>Living Area</th><td>1,512 Sq Ft</td></tr>
+        <tr><th>Lot Size</th><td>13,068 Sq Ft Lot (0.30 Acre)</td></tr>
+        <tr><th>Year Built</th><td>1995</td></tr>
+        <tr><th>Location</th><td>Fayetteville, NC &middot; Cumberland County &middot; Shaw Heights</td></tr>
+        <tr><th>Flood Zone</th><td>Flood Zone X</td></tr>
+        <tr><th>Utilities</th><td>Public water &amp; septic</td></tr>
+        <tr><th>Occupancy</th><td>Vacant at closing &middot; Access by appointment</td></tr>
+        <tr><th>Prior Rent</th><td>Previously rented for $1,500/mo</td></tr>
+        <tr><th>Address</th><td>Available upon request</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section">
+    <h2>Property Highlights</h2>
+    <ul class="highlights">
+      <li>Asking Price: $57,000</li>
+      <li>ARV: ~$150,000</li>
+      <li>Estimated Repairs: ~$30,000 ($25K&ndash;$40K range)</li>
+      <li>3 Bed / 2 Bath</li>
+      <li>1,512 Sq Ft</li>
+      <li>13,068 Sq Ft Lot (0.30 Acre)</li>
+      <li>Built 1995</li>
+      <li>Vacant at closing &middot; Access by appointment</li>
+      <li>Roof was replaced (ceiling damage from previous roof leak remains)</li>
+      <li>HVAC in working condition</li>
+      <li>Previously rented for $1,500/mo</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2>Comparable Sales</h2>
+
+    <div class="comps-group">
+      <h3>Best Renovated / Updated Comps</h3>
+      <p class="comps-note">Built within 10 years &amp; 250 sq ft of the subject property.</p>
+
+      <div class="comp">
+        <div class="comp-loc">April Dr, Fayetteville, NC 28314</div>
+        <div class="comp-price">Sold $165,000</div>
+        <div class="comp-date">6/3/2026</div>
+        <div class="comp-meta">3/2 &middot; 1,619 sq ft &middot; built 1996 &middot; Renovated</div>
+      </div>
+
+      <div class="comp">
+        <div class="comp-loc">Pasture Ln, Fayetteville, NC 28312</div>
+        <div class="comp-price">Sold $182,000</div>
+        <div class="comp-date">7/20/2026</div>
+        <div class="comp-meta">3/2 &middot; 1,512 sq ft &middot; built 1993 &middot; Renovated</div>
+      </div>
+
+      <div class="comp">
+        <div class="comp-loc">April Dr, Fayetteville, NC 28314</div>
+        <div class="comp-price">Sold $155,000</div>
+        <div class="comp-date">2/5/2026</div>
+        <div class="comp-meta">3/2 &middot; 1,330 sq ft &middot; built 1996 &middot; Partially updated</div>
+      </div>
+
+      <div class="comp">
+        <div class="comp-loc">Pinecrest Dr, Fayetteville, NC 28306</div>
+        <div class="comp-price">Sold $130,000</div>
+        <div class="comp-date">12/26/2025</div>
+        <div class="comp-meta">3/2 &middot; 1,436 sq ft &middot; built 1986 &middot; Partially updated</div>
+      </div>
+    </div>
+
+    <div class="comps-group">
+      <h3>Supporting ARV Comps</h3>
+
+      <div class="comp">
+        <div class="comp-loc">Richardson Ave, Fayetteville, NC 28314</div>
+        <div class="comp-price">Sold $135,000</div>
+        <div class="comp-date">10/26/2026</div>
+        <div class="comp-meta">3/2.5 &middot; 1,736 sq ft &middot; built 1984 &middot; Updated, new roof</div>
+      </div>
+
+      <div class="comp">
+        <div class="comp-loc">Ohmer Dr, Fayetteville, NC 28314</div>
+        <div class="comp-price">Sold $130,000</div>
+        <div class="comp-date">5/29/2026</div>
+        <div class="comp-meta">3/2 &middot; 1,248 sq ft &middot; built 1985 &middot; Updated</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap disclosure">
+    <div class="disclosure-box">
+      <p>
+        This is an assignment of contract offered by Suede Buffalo LLC. Suede Buffalo LLC is not the owner of
+        record; the transaction is an assignment of the underlying purchase contract, and the underlying
+        property owner's contract is credited and remains in force. Interested buyers will be introduced to
+        the full address and property details upon reaching out.
+      </p>
+      <p>
+        Figures, comparable sales, repair estimates, and ARV shown on this page have not been independently
+        verified by Suede Buffalo LLC and are presented for informational purposes only. Buyers should
+        conduct their own due diligence, inspection, and verification of all numbers prior to contracting.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Ready to walk the property?</h2>
+    <p>
+      Call or text Suede Buffalo LLC to set up your walkthrough today. Access is by appointment, and the
+      property is vacant at closing.
+    </p>
+    <div class="cta-contact">
+      <a href="tel:5206336437">520-633-6437</a>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      <span class="cta-company">Suede Buffalo LLC</span>
+    </div>
+    <p class="cta-fine">
+      Assignment of contract &middot; Deal NC-19 (SFH) &middot; Fayetteville, NC &middot; Cumberland County.
+      Address available upon request.
+    </p>
+  </div>
+</section>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
