@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madison Heights, MI — 40,159 SF Institutional Building | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-2:#efe9dd;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfbf;
+    --accent:#7a5c3a;
+    --accent-deep:#3d2f22;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  h1,h2,h3,.serif{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+  }
+  h1{font-size:clamp(2rem,4.6vw,3.25rem);margin:0 0 14px;}
+  h2{font-size:clamp(1.5rem,2.6vw,2.05rem);margin:0 0 18px;}
+  h3{font-size:1.15rem;margin:0 0 8px;}
+  p{margin:0 0 16px;}
+  a{color:var(--accent-deep);}
+  .eyebrow{
+    font-family:"Inter",sans-serif;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .rule{height:1px;background:var(--rule);border:0;margin:0;}
+
+  /* ---------- Header ---------- */
+  .site-head{
+    border-bottom:1px solid var(--rule);
+    padding-top:22px;
+    padding-bottom:22px;
+  }
+  .head-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 24px;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:"Playfair Display",serif;
+    font-size:1.05rem;
+    letter-spacing:.02em;
+    font-weight:600;
+  }
+  .deal-code{
+    font-size:.74rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:52px;padding-bottom:44px;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    gap:44px;
+    align-items:start;
+  }
+  .lede{
+    font-size:1.06rem;
+    color:var(--ink-soft);
+    max-width:56ch;
+  }
+  .location-line{
+    font-size:.95rem;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .address-note{
+    font-size:.9rem;
+    color:var(--accent-deep);
+    background:var(--paper-2);
+    border-left:3px solid var(--accent);
+    padding:10px 14px;
+    margin:16px 0 0;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:22px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .tags li{
+    font-size:.74rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    border:1px solid var(--rule);
+    padding:6px 11px;
+    color:var(--ink-soft);
+    background:#fbf8f2;
+  }
+
+  /* ---------- Price block ---------- */
+  .price-block{
+    background:#fbf8f2;
+    border:1px solid var(--rule);
+    padding:28px 26px;
+  }
+  .price-label{
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .price{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(2.1rem,4vw,2.7rem);
+    font-weight:700;
+    line-height:1.05;
+    margin:0 0 18px;
+  }
+  .price-facts{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-top:1px solid var(--rule);
+  }
+  .price-facts li{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:10px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:.92rem;
+  }
+  .price-facts li span:first-child{color:var(--ink-soft);}
+  .price-facts li span:last-child{font-weight:600;text-align:right;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-section{padding-top:8px;padding-bottom:52px;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:78vw;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .gallery::-webkit-scrollbar{height:8px;}
+  .gallery::-webkit-scrollbar-thumb{background:var(--rule);}
+
+  /* ---------- Sections ---------- */
+  section{padding-top:52px;padding-bottom:52px;}
+  .band{
+    background:var(--paper-2);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .prose{max-width:74ch;}
+  .prose p{color:var(--ink-soft);}
+
+  /* ---------- Tables ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.94rem;
+  }
+  caption{
+    text-align:left;
+    font-family:"Playfair Display",serif;
+    font-size:1.15rem;
+    font-weight:600;
+    padding-bottom:12px;
+  }
+  th,td{
+    text-align:left;
+    padding:12px 14px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  thead th{
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border-bottom:1px solid var(--accent);
+    font-weight:600;
+  }
+  tbody th{
+    font-weight:500;
+    color:var(--ink-soft);
+    width:42%;
+  }
+  tbody td{font-weight:600;}
+  .table-scroll{overflow-x:auto;}
+
+  /* ---------- Lists ---------- */
+  .checklist{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .checklist li{
+    position:relative;
+    padding:0 0 14px 26px;
+    color:var(--ink-soft);
+  }
+  .checklist li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:.62em;
+    width:9px;
+    height:9px;
+    background:var(--accent);
+  }
+  .checklist li strong{color:var(--ink);}
+
+  /* ---------- Strategy cards ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:#fbf8f2;
+    border:1px solid var(--rule);
+    padding:24px 22px;
+  }
+  .card h3{color:var(--accent-deep);}
+  .card p{color:var(--ink-soft);font-size:.95rem;margin:0;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:var(--accent-deep);
+    color:#f3ece1;
+    padding-top:60px;
+    padding-bottom:60px;
+  }
+  .cta h2{color:#fff;}
+  .cta p{color:#d8ccba;max-width:62ch;}
+  .cta-contacts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+    margin-top:26px;
+    font-family:"Playfair Display",serif;
+    font-size:1.35rem;
+  }
+  .cta-contacts a{
+    color:#fff;
+    text-decoration:none;
+    border-bottom:1px solid rgba(255,255,255,.4);
+    padding-bottom:2px;
+  }
+  .cta-contacts a:hover{border-bottom-color:#fff;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding-top:34px;
+    padding-bottom:44px;
+    font-size:.82rem;
+    color:var(--ink-soft);
+  }
+  footer p{margin:0 0 10px;}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;gap:32px;}
+    .gallery img{height:230px;}
+    section{padding-top:40px;padding-bottom:40px;}
+    .hero{padding-top:36px;padding-bottom:32px;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=4f87e126-044f-4277-bb2b-ad136afd44e0&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F4f87e126-044f-4277-bb2b-ad136afd44e0.html">Request the Address</a></div></noscript>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="brand">Suede Buffalo LLC</div>
+      <div class="deal-code">Deal MI-1 (Comm) &middot; Assignment of Contract</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Commercial &middot; Fix and Flip &middot; Buy and Hold</p>
+          <h1>40,159 SF Institutional Building on 2 Acres</h1>
+          <p class="location-line">Madison Heights, Oakland County, Michigan</p>
+          <p class="address-note">Address available upon request &mdash; the full address is released with proof of funds only. Serious buyers only.</p>
+          <p class="lede" style="margin-top:22px;">A massive value play: 40,159 square feet of purpose-built institutional infrastructure sitting on 2 acres, with a February 2026 as-is appraised value of $6,500,000 &mdash; offered at $5,000,000. That is 77 cents on the dollar against a current appraisal. Not a 2021 appraisal. Not a pre-COVID number. A February 2026 as-is appraisal.</p>
+          <p class="lede">The building operated as a skilled nursing facility through 2024 and ceased operations in 2025. Recent operations mean intact systems, functioning infrastructure, and a significantly faster reactivation timeline for virtually any healthcare, residential, or institutional use you want to pursue. This is not a dark shell you are fighting to bring back to life &mdash; it is an institutionally built and recently operated facility with a $1,500,000 gap between your acquisition price and its current appraised value. Pick your exit strategy and go.</p>
+          <ul class="tags">
+            <li>Assignment of Contract</li>
+            <li>40,159 SF</li>
+            <li>2.016 Acres</li>
+            <li>Built 1970</li>
+            <li>R-MF Zoning</li>
+            <li>Zone X</li>
+          </ul>
+        </div>
+
+        <aside class="price-block">
+          <p class="price-label">Asking Price</p>
+          <p class="price">$5,000,000</p>
+          <ul class="price-facts">
+            <li><span>February 2026 As-Is Appraised Value</span><span>$6,500,000</span></li>
+            <li><span>Buying At</span><span>77% of current appraised value</span></li>
+            <li><span>Immediate Equity at Acquisition</span><span>$1,500,000</span></li>
+            <li><span>Rehab Estimate</span><span>$550,000</span></li>
+            <li><span>Financing Type</span><span>Investment Loan (Hard Money, Bridge, DSCR, New Construction)</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="wrap">
+      <p class="eyebrow">Photo Gallery</p>
+      <div class="gallery">
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/1.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" fetchpriority="high" width="800" height="600"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/2.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="600" height="600"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/3.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="450" height="600"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/4.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="450" height="600"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/5.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/6.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/7.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/8.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/9.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/10.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/11.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="235"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/12.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/13.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/14.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/15.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/16.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/17.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/18.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/19.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/20.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/21.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+        <figure><img src="/deals/4f87e126-044f-4277-bb2b-ad136afd44e0/photos/22.webp" alt="Institutional building exterior in Madison Heights, Michigan" decoding="async" loading="lazy" width="141" height="101"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">The Numbers</p>
+      <h2>Deal Terms</h2>
+      <div class="table-scroll">
+        <table>
+          <caption>Assignment of Contract &mdash; Key Figures</caption>
+          <tbody>
+            <tr><th>Asking Price</th><td>$5,000,000</td></tr>
+            <tr><th>February 2026 As-Is Appraised Value</th><td>$6,500,000</td></tr>
+            <tr><th>Buying At</th><td>77% of current appraised value</td></tr>
+            <tr><th>Immediate Equity at Acquisition</th><td>$1,500,000</td></tr>
+            <tr><th>2026 State Equalized Value</th><td>$2,760,720</td></tr>
+            <tr><th>2026 Taxable Value</th><td>$2,410,030</td></tr>
+            <tr><th>Annual Property Taxes</th><td>Approximately $152,000</td></tr>
+            <tr><th>Prior Sale</th><td>$12,890,000 in 2004</td></tr>
+            <tr><th>EMD</th><td>$100,000 nonrefundable</td></tr>
+            <tr><th>Close of Escrow</th><td>September 8, 2026 &mdash; firm date</td></tr>
+            <tr><th>Delivery</th><td>Delivered free and clear of debt, encumbrances, and operating agreements</td></tr>
+            <tr><th>Transaction Coordination Fee</th><td>Buyer pays $425</td></tr>
+            <tr><th>Rehab Estimate</th><td>$550,000</td></tr>
+            <tr><th>Financing Type</th><td>Investment Loan (Hard Money, Bridge, DSCR, New Construction)</td></tr>
+            <tr><th>Deal Types</th><td>Fix and Flip, Buy and Hold</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Property Snapshot</p>
+      <h2>40,159 SF on 2.016 Acres</h2>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><th>Gross Building Area</th><td>40,159 SF</td></tr>
+            <tr><th>Land</th><td>2.016 Acres | 87,500 SF Lot</td></tr>
+            <tr><th>Licensed Beds</th><td>168 licensed beds &mdash; 84 per floor &mdash; 80 resident rooms</td></tr>
+            <tr><th>Year Built</th><td>1970</td></tr>
+            <tr><th>Stories</th><td>Two story plus full basement</td></tr>
+            <tr><th>Basement Build-Out Potential</th><td>40 additional beds plus offices, therapy rooms, and laundry</td></tr>
+            <tr><th>Kitchen</th><td>Full commercial kitchen on site</td></tr>
+            <tr><th>Parking</th><td>72 free surface parking spaces &mdash; exceeds code requirement of 51</td></tr>
+            <tr><th>Zoning</th><td>R-MF Residential Multi-Family &mdash; grandfathered institutional use plus by-right residential paths</td></tr>
+            <tr><th>Flood Zone</th><td>Not in FEMA Special Flood Hazard Area &mdash; Zone X</td></tr>
+            <tr><th>Location</th><td>Madison Heights | Oakland County | Michigan</td></tr>
+            <tr><th>Address</th><td>Address released upon proof of funds</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Documented Capital Improvements</p>
+      <h2>Intact Infrastructure Throughout</h2>
+      <ul class="checklist">
+        <li><strong>Roof:</strong> Duro-Last TPO &mdash; 20-year no dollar limit warranty confirmed in writing by manufacturer &mdash; in effect through June 2036.</li>
+        <li><strong>Elevators:</strong> Both hydraulic elevators fully modernized in 2017.</li>
+        <li><strong>Generator:</strong> 130-kW natural gas emergency generator on site.</li>
+        <li><strong>Power:</strong> 2,000 amp three-phase power.</li>
+        <li><strong>Systems:</strong> Recently operated facility &mdash; intact infrastructure throughout.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Pick Your Play</p>
+      <h2>Multiple Proven Exits</h2>
+      <p class="prose">This asset supports more viable exit strategies than virtually any other deal in the Michigan market right now at this price point. Choose the one that fits your capital, your team, and your timeline.</p>
+      <div class="cards" style="margin-top:26px;">
+        <div class="card">
+          <h3>Assisted Living or Adult Foster Care</h3>
+          <p>Pro forma at 80 percent occupancy projects $2,500,000 plus in annual NOI. HUD 232 refinance path available. The layout, nursing stations, therapy rooms, and commercial kitchen are already in place. You are not building a healthcare facility &mdash; you are reactivating one.</p>
+        </div>
+        <div class="card">
+          <h3>Behavioral Health, Memory Care, or Substance Abuse Treatment</h3>
+          <p>Purpose-built layout with nursing stations, therapy rooms, and commercial kitchen already in place. Behavioral health and substance abuse treatment are among the highest-demand and highest-reimbursement uses in the current healthcare landscape. This footprint is purpose-built for it.</p>
+        </div>
+        <div class="card">
+          <h3>Multifamily Conversion</h3>
+          <p>80 rooms each with private bathroom access. R-MF zoning is already in place, opening by-right residential paths alongside the grandfathered institutional use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#c9b79c;">Serious Buyers Only</p>
+      <h2>Request the Address and Full Deal Package</h2>
+      <p>This is an assignment of contract offered by Suede Buffalo LLC. The full address is released with proof of funds only. Reach out to Suede Buffalo LLC to discuss terms, the escrow timeline, and next steps.</p>
+      <div class="cta-contacts">
+        <a href="tel:5206336437">520-633-6437</a>
+        <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This offering is an assignment of contract. Suede Buffalo LLC is not the underlying property owner; the transaction is subject to the terms of the underlying purchase contract and the owner&rsquo;s approval of the assignment.</p>
+    <p>Figures, values, and projections shown on this page have not been independently verified by Suede Buffalo LLC and are presented for informational purposes only. Buyers should perform their own due diligence.</p>
+    <p>Suede Buffalo LLC &middot; 520-633-6437 &middot; info@sendmybuyer.com</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
