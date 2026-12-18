@@ -235,6 +235,30 @@ def model_fallback():
 PHONE_RX = re.compile(r"(?<![\w-])(?:\+?1[\s.\-]?)?\(?(\d{3})\)?[\s.\-]?(\d{3})[\s.\-]?(\d{4})(?![\w-])")
 
 
+@rule("LEAK-6")
+def comps_admin_only():
+    code = read("backend/Code.gs")
+    miss = []
+    cols = re.search(r"const DEAL_COLUMNS = \[.*?\];", code, re.S)
+    for c in ("CompsData", "CompsAt"):
+        if not cols or "'" + c + "'" not in cols.group(0):
+            miss.append(c + " is not a Deals column")
+    sec = re.search(r"function applyAddressSecrecy\(.*?\n\}\n", code, re.S)
+    for c in ("CompsData", "CompsAt"):
+        if not sec or "delete copy." + c not in sec.group(0):
+            miss.append("applyAddressSecrecy does not delete " + c)
+    page = re.search(r"function generateDealPageHtml\(.*?\n\}\n", code, re.S)
+    if page and re.search(r"CompsData|CompsAt", page.group(0)):
+        miss.append("generateDealPageHtml reads the comps record")
+    leaked = [f for f in deal_pages() if re.search(r"CompsData|CompsAt|\"comps\":\s*\[|\"ppsf\"", read("deals/" + f), re.I)]
+    if leaked:
+        miss.append("comps data in public deal page(s): " + ", ".join(leaked[:8]))
+    if miss:
+        fail("LEAK-6", "; ".join(miss))
+    else:
+        ok("LEAK-6", "the comps record is stripped for non-admins and absent from the %d public deal pages" % len(deal_pages()))
+
+
 @rule("PHONE-1")
 def only_admin_phone():
     allowed = set(json.load(open(os.path.join(ROOT, "rules", "site_rules.json"))).get("allowed_public_phones", []))

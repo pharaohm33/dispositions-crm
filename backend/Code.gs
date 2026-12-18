@@ -35,7 +35,8 @@
  * otherwise sit in the browser's network tab regardless of what's rendered.
  * getMyPitches (buyer-leads calling list) never includes Address at all --
  * grants are deal-detail-only, not plumbed into the calling-list pitch view.
- * AdminPrivateNotes, SourceLink and BuyerNumbers (the listing's buyer-profit check, copied by the browser agent) on a Deal get the same unconditional
+ * AdminPrivateNotes, SourceLink, BuyerNumbers (the listing's buyer-profit check, copied by the browser agent) and CompsData / CompsAt (the comps behind the
+ * ARV, written by the browser agent: sold date, price per sqft or acre, distance) on a Deal get the same unconditional
  * admin-only treatment as SensitiveDriveLink (no grant path for those).
  *
  * Buyer leads model: a buyer/LLC on the master calling list (BuyerLeads)
@@ -150,7 +151,11 @@ const DEAL_COLUMNS = ['DealID', 'DealCode', 'Address', 'City', 'State', 'Zip', '
   'ContactPhone', 'ContactEmail', 'CompanyName',
   // The marketplace's own buyer-profit check, copied word for word (JSON text, see cleanBuyerNumbers). ADMIN-ONLY like AdminPrivateNotes and
   // SourceLink: applyAddressSecrecy removes it for every other session, so reps and buyers never receive it.
-  'BuyerNumbers'];
+  'BuyerNumbers',
+  // The comps behind this deal's ARV (JSON text, see cleanCompsData): every comp with its date sold, price per square foot or acre and distance from the subject,
+  // the engine that found them, and any adjustment the owner made. CompsAt = when they were pulled. ADMIN-ONLY like BuyerNumbers (rule LEAK-6): applyAddressSecrecy
+  // removes both for every other session and generateDealPageHtml never reads them.
+  'CompsData', 'CompsAt'];
 // Source distinguishes a deliberate, one-deal-at-a-time grant ('manual' --
 // the Access section's "Add Access" dropdown, or "Assign Myself") from one
 // written by the bulk-assign mechanism ('bulk' -- see applyDealAssignMode).
@@ -1519,6 +1524,20 @@ function loadAddressGrantsSet() {
 
 // The admin-only notes the agent copies from the listing (the buyer-profit check, and how long it has been listed or else the import date): accepted only as JSON text (or an object) that has the expected parts, and small
 // enough to sit in one cell. Anything else becomes '' so a bad value can never break a read of the Deals sheet. Admin-only (see DEAL_COLUMNS).
+// The comps record the browser agent keeps (see DEAL_COLUMNS 'CompsData'): JSON text with a comps list, kept whole only if it fits one cell (limit 50,000 characters per cell;
+// 45,000 here). Anything else becomes '' so a bad value can never break a read of the Deals sheet.
+const COMPS_DATA_MAX_CHARS = 45000;
+function cleanCompsData(v) {
+  if (v === undefined || v === null || v === '') return '';
+  let o = v;
+  if (typeof v === 'string') {
+    try { o = JSON.parse(v); } catch (e) { return ''; }
+  }
+  if (!o || typeof o !== 'object' || Array.isArray(o) || !Array.isArray(o.comps)) return '';
+  const text = JSON.stringify(o);
+  return text.length <= COMPS_DATA_MAX_CHARS ? text : '';
+}
+
 const BUYER_NUMBERS_MAX_CHARS = 6000;
 function cleanBuyerNumbers(v) {
   if (v === undefined || v === null || v === '') return '';
@@ -1550,6 +1569,8 @@ function applyAddressSecrecy(deal, session, grants) {
   delete copy.AdminPrivateNotes;
   delete copy.SourceLink;
   delete copy.BuyerNumbers;
+  delete copy.CompsData;
+  delete copy.CompsAt;
   return copy;
 }
 
@@ -1914,7 +1935,7 @@ function adminUpdateDeal(body) {
   // of other fields that don't touch Price at all.
   if (d.Price !== undefined && !d.Price) return { ok: false, error: 'Asking Price is required.' };
   if (d.FinancingType !== undefined && d.FinancingType && FINANCING_TYPES.indexOf(d.FinancingType) === -1) d.FinancingType = '';
-  const editable = ['DealCode', 'Address', 'City', 'State', 'Zip', 'County', 'MatchCities', 'AssetType', 'AssetCategory', 'Price', 'ARV', 'RehabEstimate', 'AsIsValue', 'FinancingType', 'Description', 'GeneralDriveLink', 'SensitiveDriveLink', 'AdminPrivateNotes', 'SourceLink', 'CompanyName', 'ContactPhone', 'ContactEmail'];
+  const editable = ['DealCode', 'Address', 'City', 'State', 'Zip', 'County', 'MatchCities', 'AssetType', 'AssetCategory', 'Price', 'ARV', 'RehabEstimate', 'AsIsValue', 'FinancingType', 'Description', 'GeneralDriveLink', 'SensitiveDriveLink', 'AdminPrivateNotes', 'SourceLink', 'CompanyName', 'ContactPhone', 'ContactEmail', 'CompsData', 'CompsAt'];
   const dealCol = columnLookup(sheet);
   editable.forEach(function (field) {
     if (d[field] === undefined) return;
@@ -1922,7 +1943,8 @@ function adminUpdateDeal(body) {
     const value = field === 'Description' ? scrubSource(d[field])
       : field === 'CompanyName' ? cleanContactField(d[field], 'name')
       : field === 'ContactPhone' ? cleanContactField(d[field], 'phone')
-      : field === 'ContactEmail' ? cleanContactField(d[field], 'email') : d[field];
+      : field === 'ContactEmail' ? cleanContactField(d[field], 'email')
+      : field === 'CompsData' ? cleanCompsData(d[field]) : d[field];
     sheet.getRange(match._row, col).setValue(value);
   });
   // Fix and Flip / Land / Buy and Hold tags -- same BUY_BOX_DEAL_TYPES

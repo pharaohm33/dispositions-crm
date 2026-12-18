@@ -43,6 +43,14 @@
       "where": "backend/Code.gs (DEAL_COLUMNS, applyAddressSecrecy, generateDealPageHtml), deals/*.html"
     },
     {
+      "id": "LEAK-6",
+      "group": "Source privacy",
+      "check": "offline",
+      "title": "The comps record is admin-only",
+      "why": "The comps behind each deal's ARV (every comp's date sold, price per square foot or acre, distance, the engine that found them, and the owner's own adjustments; columns CompsData and CompsAt) are the owner's research and are kept here for record keeping. applyAddressSecrecy removes both columns from every non-admin response, the public deal page builder never reads them, and no public deal page, file or commit in this public repository may carry them. The same rule is in the browser agent's and the Outreach Hub's rulebooks (hub rule H42).",
+      "where": "backend/Code.gs (DEAL_COLUMNS, cleanCompsData, adminUpdateDeal, applyAddressSecrecy, generateDealPageHtml), deals/*.html"
+    },
+    {
       "id": "PHONE-1",
       "group": "Contact numbers",
       "check": "offline",
