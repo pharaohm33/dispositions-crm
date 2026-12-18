@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-18 (Land) — 0.86-Acre Residential Lot in North Scottsdale, AZ | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f3ec;
+    --paper-2:#efe8dc;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d9cfbf;
+    --accent:#8a5a2b;
+    --accent-deep:#6d4520;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  .eyebrow{
+    font-family:"Inter",sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0;
+  }
+  /* ---------- header ---------- */
+  .masthead{
+    border-bottom:1px solid var(--rule);
+    padding-top:22px;
+    padding-bottom:22px;
+  }
+  .masthead-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 24px;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .brand span{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .masthead-contact{
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .masthead-contact a{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--rule);
+  }
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:44px;
+    padding-bottom:8px;
+  }
+  .hero h1{
+    font-size:clamp(30px,5.2vw,50px);
+    margin:14px 0 0;
+  }
+  .hero .subhead{
+    font-size:clamp(16px,2.2vw,19px);
+    color:var(--ink-soft);
+    margin:14px 0 0;
+    max-width:44em;
+  }
+  .loc-line{
+    margin:18px 0 0;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .loc-line strong{color:var(--ink);font-weight:600;}
+  .address-note{
+    margin:10px 0 0;
+    font-size:13.5px;
+    font-style:italic;
+    color:var(--accent-deep);
+  }
+  /* ---------- price block ---------- */
+  .price-block{
+    margin-top:34px;
+    margin-bottom:0;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-left:4px solid var(--accent);
+    padding:26px 28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px 40px;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  .price-label{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .price-figure{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(34px,6vw,52px);
+    font-weight:700;
+    line-height:1;
+    margin:0;
+  }
+  .price-meta{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:10px 0 0;
+  }
+  .price-side{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    max-width:22em;
+  }
+  .price-side strong{color:var(--ink);}
+  /* ---------- gallery ---------- */
+  .gallery-section{
+    padding-top:40px;
+    padding-bottom:0;
+  }
+  .gallery-head{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .gallery-head h2{
+    font-size:22px;
+    margin:0;
+  }
+  .gallery-scroll{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:12px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery-scroll figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+  }
+  .gallery-scroll img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:78vw;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .gallery-scroll figcaption{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  /* ---------- generic section ---------- */
+  .section{
+    padding-top:46px;
+    padding-bottom:0;
+  }
+  .section h2{
+    font-size:clamp(22px,3.2vw,28px);
+    margin:0 0 16px;
+  }
+  .section p{
+    margin:0 0 14px;
+    color:var(--ink-soft);
+    max-width:46em;
+  }
+  .section p strong{color:var(--ink);}
+  .rule{
+    border:0;
+    border-top:1px solid var(--rule);
+    margin:46px 0 0;
+  }
+  /* ---------- terms table ---------- */
+  .terms{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:15px;
+  }
+  .terms caption{
+    text-align:left;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-bottom:10px;
+  }
+  .terms th,
+  .terms td{
+    text-align:left;
+    vertical-align:top;
+    padding:13px 16px 13px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .terms th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink);
+    font-size:13.5px;
+    letter-spacing:0.02em;
+  }
+  .terms td{
+    color:var(--ink-soft);
+  }
+  .terms tr:first-child th,
+  .terms tr:first-child td{
+    border-top:1px solid var(--rule);
+  }
+  /* ---------- notes list ---------- */
+  .notes{
+    margin:6px 0 0;
+    padding-left:20px;
+    color:var(--ink-soft);
+    max-width:46em;
+  }
+  .notes li{margin-bottom:9px;}
+  /* ---------- disclosure ---------- */
+  .disclosure{
+    margin-top:40px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    padding:22px 26px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .disclosure h3{
+    font-size:15px;
+    margin:0 0 10px;
+    letter-spacing:0.02em;
+  }
+  .disclosure p{margin:0 0 10px;max-width:none;}
+  .disclosure p:last-child{margin-bottom:0;}
+  /* ---------- CTA band ---------- */
+  .cta{
+    margin-top:52px;
+    margin-bottom:0;
+    background:var(--ink);
+    color:#f4efe6;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta h2{
+    color:#f8f4ec;
+    font-size:clamp(24px,3.6vw,34px);
+    margin:0 0 12px;
+  }
+  .cta p{
+    color:#cfc6b8;
+    margin:0 0 26px;
+    max-width:42em;
+  }
+  .cta-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px 44px;
+    align-items:flex-start;
+  }
+  .cta-item .k{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#a99b86;
+    margin:0 0 6px;
+  }
+  .cta-item .v{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(20px,3vw,26px);
+    margin:0;
+  }
+  .cta-item .v a{
+    color:#f8f4ec;
+    text-decoration:none;
+    border-bottom:1px solid #6b6152;
+  }
+  .cta-item .v a:hover{border-bottom-color:#f8f4ec;}
+  .cta-fine{
+    margin-top:30px;
+    font-size:12.5px;
+    color:#9d9282;
+    max-width:52em;
+  }
+  footer{
+    background:var(--ink);
+    color:#8d8375;
+    font-size:12px;
+    padding-top:0;
+    padding-bottom:34px;
+  }
+  footer .foot-inner{
+    border-top:1px solid #3a352e;
+    padding-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 24px;
+    justify-content:space-between;
+  }
+  @media (max-width:640px){
+    .gallery-scroll img{height:220px;}
+    .price-block{padding:22px 20px;}
+    .terms th{width:44%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=e9de72d0-1900-4709-94b0-137764050bc2&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fe9de72d0-1900-4709-94b0-137764050bc2.html">Request the Address</a></div></noscript>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="brand">Suede Buffalo LLC<span>Assignment of Contract</span></div>
+    <div class="masthead-contact">
+      <a href="tel:5206336437">520-633-6437</a> &nbsp;·&nbsp; <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap hero">
+    <p class="eyebrow">Deal AZ-18 (Land) &nbsp;·&nbsp; Land</p>
+    <h1>0.86-Acre Residential Lot in North Scottsdale, Arizona</h1>
+    <p class="subhead">A vacant residential parcel in the established Tamarron subdivision of Maricopa County — 0.8588 acres (37,409 sq. ft.) fronting a paved cul-de-sac, offered as a potential custom-home site.</p>
+    <p class="loc-line"><strong>Scottsdale, AZ</strong> &nbsp;·&nbsp; Maricopa County &nbsp;·&nbsp; Tamarron subdivision</p>
+    <p class="address-note">Address available upon request.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="price-block">
+      <div>
+        <p class="price-label">Assignment Price</p>
+        <p class="price-figure">$650,000</p>
+        <p class="price-meta">0.8588 acres &nbsp;·&nbsp; 37,409 sq. ft. &nbsp;·&nbsp; Vacant residential lot</p>
+      </div>
+      <div class="price-side">
+        <strong>Cash buyers preferred.</strong> Quick close available. This is an assignment of contract — reach out for lot photos and more details.
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap gallery-section">
+    <div class="gallery-head">
+      <h2>Lot Photos</h2>
+      <p class="eyebrow">Tamarron · North Scottsdale</p>
+    </div>
+    <div class="gallery-scroll">
+      <figure>
+        <img src="/deals/e9de72d0-1900-4709-94b0-137764050bc2/photos/1.webp" alt="Vacant residential lot in the Tamarron subdivision, North Scottsdale, Arizona" decoding="async" fetchpriority="high" width="600" height="600">
+        <figcaption>Vacant residential lot — Tamarron subdivision</figcaption>
+      </figure>
+      <figure>
+        <img src="/deals/e9de72d0-1900-4709-94b0-137764050bc2/photos/2.webp" alt="Paved cul-de-sac frontage at the Tamarron subdivision lot, North Scottsdale, Arizona" decoding="async" loading="lazy" width="450" height="600">
+        <figcaption>Paved cul-de-sac frontage</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule wrap">
+
+  <section class="wrap section">
+    <h2>The Property</h2>
+    <p>Vacant residential lot in the established <strong>Tamarron subdivision</strong> in Maricopa County. The parcel totals <strong>0.8588 acres (37,409 sq. ft.)</strong> and fronts a <strong>paved cul-de-sac</strong>.</p>
+    <p>Property taxes were <strong>$2,183 in 2025</strong>.</p>
+    <p>A potential custom-home site. Buyers should verify the usable building area, setbacks, drainage and easements, and utility availability and connection costs.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2>Deal Terms</h2>
+    <table class="terms">
+      <caption>Assignment of contract — key figures</caption>
+      <tbody>
+        <tr>
+          <th scope="row">Deal Code</th>
+          <td>AZ-18 (Land)</td>
+        </tr>
+        <tr>
+          <th scope="row">Asset Type</th>
+          <td>Land</td>
+        </tr>
+        <tr>
+          <th scope="row">Deal Type</th>
+          <td>Land</td>
+        </tr>
+        <tr>
+          <th scope="row">Assignment Price</th>
+          <td>$650,000</td>
+        </tr>
+        <tr>
+          <th scope="row">Lot Size</th>
+          <td>0.8588 acres (37,409 sq. ft.)</td>
+        </tr>
+        <tr>
+          <th scope="row">2025 Property Taxes</th>
+          <td>$2,183</td>
+        </tr>
+        <tr>
+          <th scope="row">Financing</th>
+          <td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td>
+        </tr>
+        <tr>
+          <th scope="row">Location</th>
+          <td>Scottsdale, AZ — Maricopa County — Tamarron subdivision</td>
+        </tr>
+        <tr>
+          <th scope="row">Frontage</th>
+          <td>Paved cul-de-sac</td>
+        </tr>
+        <tr>
+          <th scope="row">Buyer Preference</th>
+          <td>Cash buyers preferred; quick close available</td>
+        </tr>
+        <tr>
+          <th scope="row">Address</th>
+          <td>Available upon request</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section">
+    <h2>Buyer Due Diligence</h2>
+    <ul class="notes">
+      <li>Verify the usable building area for a custom-home site.</li>
+      <li>Verify setbacks.</li>
+      <li>Verify drainage and easements.</li>
+      <li>Verify utility availability and connection costs.</li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <div class="disclosure">
+      <h3>Assignment Disclosure</h3>
+      <p>This offering is an <strong>assignment of contract</strong>, not a direct sale by the underlying property owner. Suede Buffalo LLC is assigning its contractual interest in the purchase contract; the underlying owner's contract remains in place and the buyer acquires the property through that contract. Suede Buffalo LLC is not the owner of record and does not represent the owner.</p>
+      <p>Figures, taxes, acreage, and lot details shown on this page have not been independently verified by Suede Buffalo LLC and should be confirmed by the buyer during due diligence. Buyers should verify the usable building area, setbacks, drainage and easements, and utility availability and connection costs.</p>
+    </div>
+  </section>
+
+</main>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Interested in this lot?</h2>
+    <p>Reach out for lot photos, the full address, and more details. Cash buyers preferred — quick close available.</p>
+    <div class="cta-grid">
+      <div class="cta-item">
+        <p class="k">Call</p>
+        <p class="v"><a href="tel:5206336437">520-633-6437</a></p>
+      </div>
+      <div class="cta-item">
+        <p class="k">Email</p>
+        <p class="v"><a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a></p>
+      </div>
+      <div class="cta-item">
+        <p class="k">Company</p>
+        <p class="v">Suede Buffalo LLC</p>
+      </div>
+    </div>
+    <p class="cta-fine">Assignment of contract. Address available upon request. Figures have not been independently verified by Suede Buffalo LLC.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Suede Buffalo LLC &nbsp;·&nbsp; Deal AZ-18 (Land)</span>
+    <span>Scottsdale, AZ &nbsp;·&nbsp; Maricopa County</span>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
