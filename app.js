@@ -3126,21 +3126,6 @@ function renderAdminDeals() {
 
 document.getElementById("add-deal-btn").addEventListener("click", function () { openDealModal(); });
 
-document.getElementById("check-all-deals-live-btn").addEventListener("click", async function () {
-  const btn = this;
-  const resultEl = document.getElementById("check-all-deals-live-result");
-  if (btn.disabled) return;
-  btn.disabled = true;
-  resultEl.textContent = " Checking every deal with a Source Link — this can take a bit…";
-  const res = await api("adminCheckAllDealsLive", {});
-  btn.disabled = false;
-  if (!res.ok) { resultEl.textContent = " " + (res.error || "Could not run the check."); showToast(res.error || "Could not run the check.", true); return; }
-  resultEl.textContent = " Checked " + (res.checkedCount - res.errors.length) + " of " + res.checkedCount + " deal(s), marked " + res.markedDeadCount + " Dead." +
-    (res.errors.length > 0 ? " " + res.errors.length + " couldn't be checked: " + res.errors[0] : "");
-  showToast("Marked " + res.markedDeadCount + " deal(s) Dead.");
-  await loadAdminDeals();
-});
-
 // A bulk sync is now several small round trips instead of one big one, so
 // a large portfolio doesn't time out the browser waiting on a single huge
 // request -- each batch call only has a few deals' worth of Claude/GitHub
@@ -3772,8 +3757,7 @@ function renderAdminDealDetail(deal, allReps, assignedUsernames, buyers, fbReque
       '<div><label class="field-label">Contact Email</label><input type="text" id="deal-contactemail-edit" value="' + esc(deal.ContactEmail || "") + '" placeholder="Uses site default"></div>' +
     '</div>' +
     (deal.SourceLink
-      ? '<div class="nav-row" style="justify-content:flex-start; margin-top:6px;"><button class="btn secondary small" id="check-deal-live-btn">Check If Still Live</button><span class="small-muted" id="check-deal-live-result"></span></div>' +
-        '<p class="small-muted">Fetches the Source Link and looks for the specific "property not found" marker InvestorLift shows on a pulled listing — if it\'s there, this deal\'s Status is set to Dead automatically. Only works for InvestorLift links today, and will need updating if InvestorLift changes that page.</p>' +
+      ? '<div class="small-muted" style="margin-top:6px;">Dead-listing checks must be done in the browser agent (it runs once a day).</div>' +
         '<div class="nav-row" style="justify-content:flex-start; margin-top:6px;"><button class="btn secondary small" id="sync-deal-pricing-btn">Sync Price From Source &amp; Republish Page</button><span class="small-muted" id="sync-deal-pricing-result"></span></div>' +
         '<p class="small-muted">Reads the current asking price off the Source Link. If it doesn\'t match Price below, updates Price here and regenerates + republishes this deal\'s public page at the same sendmybuyer.com link every time — so a link already shared with a buyer keeps showing the current price with nothing to reissue.</p>' +
         (deal.PublicPageUrl
@@ -3901,29 +3885,6 @@ function renderAdminDealDetail(deal, allReps, assignedUsernames, buyers, fbReque
     };
     pageLiveBtn.addEventListener("click", checkPageLive);
     checkPageLive();
-  }
-
-  const checkLiveBtn = document.getElementById("check-deal-live-btn");
-  if (checkLiveBtn) {
-    checkLiveBtn.addEventListener("click", async function () {
-      const btn = this;
-      const resultEl = document.getElementById("check-deal-live-result");
-      btn.disabled = true;
-      resultEl.textContent = " Checking…";
-      const res = await api("adminCheckDealLive", { dealId: deal.DealID });
-      btn.disabled = false;
-      if (!res.ok) { resultEl.textContent = " " + (res.error || "Could not check."); showToast(res.error || "Could not check.", true); return; }
-      if (res.markedDead) {
-        resultEl.textContent = " Marked Dead — listing shows as removed.";
-        showToast("Marked Dead — source listing no longer found.");
-        openAdminDealDetail(deal.DealID);
-      } else if (res.isDead) {
-        resultEl.textContent = " Listing shows as removed (deal already " + deal.Status + ", left as-is).";
-      } else {
-        resultEl.textContent = " Still appears live.";
-        showToast("Still appears live.");
-      }
-    });
   }
 
   const syncPricingBtn = document.getElementById("sync-deal-pricing-btn");
