@@ -36,7 +36,7 @@ A deal is one row in the Deals sheet. The fields that matter to the rules:
 - **Active**: shown and workable. Active deals must equal the source company's live listings (STATUS-1).
 - **Dead**: the listing was pulled or is no longer for sale. The page is replaced with a "no longer available" placeholder. Nothing is ever deleted. A deal that comes back live on the source is set Active again automatically by the sync (it never makes a second active copy), or by hand with the status tool.
 - **Sold**: closed. Same placeholder page. Closed deals are never price-synced (STATUS-2).
-- **Checking the source**: once a day the browser agent opens every Active deal's source listing in a real browser and marks an ended one Dead (read twice first; a page it cannot read changes nothing). The site cannot get past the source's bot challenge, so the admin page has no check button; it says to use the browser agent (STATUS-4).
+- **Checking the source**: once a day the browser agent opens every Active deal's source listing in a real browser and marks an ended one Dead (read twice first; a page it cannot read changes nothing). The site cannot get past the source's bot challenge, so the admin page has no check button; it says to use the browser agent (STATUS-4). For the same reason the admin page has no price sync or regenerate-all buttons: change a price by editing the deal, then rebuild its page with Create Deal Artifact Page.
 
 ## 4. Intake from the source marketplace (the browser agent)
 

@@ -3126,58 +3126,6 @@ function renderAdminDeals() {
 
 document.getElementById("add-deal-btn").addEventListener("click", function () { openDealModal(); });
 
-// A bulk sync is now several small round trips instead of one big one, so
-// a large portfolio doesn't time out the browser waiting on a single huge
-// request -- each batch call only has a few deals' worth of Claude/GitHub
-// work to do. This only ever skips deals based on LastAutoPriceSyncAt (set
-// exclusively by this batch flow), never by a manual single-deal sync or
-// a Create Deal Artifact Page run -- see the comment on
-// getDealsPendingAutoPriceSync in Code.gs.
-const PRICE_SYNC_BATCH_SIZE = 3;
-
-document.getElementById("sync-all-deal-pricing-btn").addEventListener("click", async function () {
-  const btn = this;
-  const resultEl = document.getElementById("sync-all-deal-pricing-result");
-  if (btn.disabled) return;
-  btn.disabled = true;
-
-  resultEl.textContent = " Finding deals due for an auto price check…";
-  const pending = await api("adminGetDealsPendingPriceSync", {});
-  if (!pending.ok) { btn.disabled = false; resultEl.textContent = " " + (pending.error || "Could not start the sync."); showToast(pending.error || "Could not start the sync.", true); return; }
-
-  const dealIds = pending.dealIds;
-  if (dealIds.length === 0) {
-    btn.disabled = false;
-    resultEl.textContent = " Nothing to do — all " + pending.totalEligible + " deal(s) with a Source Link were auto-synced in the last 3 hours.";
-    return;
-  }
-
-  let checkedCount = 0;
-  let changedCount = 0;
-  const errors = [];
-  for (let i = 0; i < dealIds.length; i += PRICE_SYNC_BATCH_SIZE) {
-    const batch = dealIds.slice(i, i + PRICE_SYNC_BATCH_SIZE);
-    resultEl.textContent = " Syncing " + Math.min(i + PRICE_SYNC_BATCH_SIZE, dealIds.length) + " of " + dealIds.length + "…";
-    const res = await api("adminSyncDealPricingBatch", { dealIds: batch });
-    if (!res.ok) { errors.push(res.error || "A batch failed."); continue; }
-    checkedCount += res.checkedCount;
-    changedCount += res.changedCount;
-    errors.push.apply(errors, res.errors);
-  }
-
-  btn.disabled = false;
-  resultEl.textContent = " Checked " + checkedCount + " deal(s), " + changedCount + " price(s) changed and republished." +
-    (pending.skippedRecentCount > 0 ? " Skipped " + pending.skippedRecentCount + " already auto-synced in the last 3 hours." : "") +
-    (errors.length > 0 ? " " + errors.length + " couldn't be synced: " + errors.slice(0, 5).join("; ") + (errors.length > 5 ? " …" : "") : "");
-  showToast(changedCount + " deal price(s) updated.");
-  await loadAdminDeals();
-});
-
-// Full re-pull, no gating at all -- ignores LastAutoPriceSyncAt and
-// whether the price changed, so every active deal's Source Link
-// description gets re-fetched and its page rebuilt under whatever the
-// current generateDealPageHtml prompt says. Meant for catching every deal
-// up after a formatting/prompt change, not routine upkeep.
 document.getElementById("archive-dead-pages-btn").addEventListener("click", async function () {
   const btn = this;
   const resultEl = document.getElementById("archive-dead-pages-result");
@@ -3329,42 +3277,6 @@ document.getElementById("address-history-btn").addEventListener("click", async f
       res.grantsWithoutLog.map(function (g) {
         return '<tr><td>' + esc(dt(g.grantedAt)) + '</td><td>' + esc(g.name || g.username) + '<div class="small-muted">' + esc(g.username) + '</div></td><td>' + esc(g.dealCode) + '</td></tr>';
       }).join("") + '</tbody></table></div></details>' : "");
-});
-
-document.getElementById("regenerate-all-pages-btn").addEventListener("click", async function () {
-  const btn = this;
-  const resultEl = document.getElementById("regenerate-all-pages-result");
-  if (btn.disabled) return;
-  if (!confirm("This re-pulls the source description and rebuilds the public page for every active deal with a Source Link, regardless of price or recent syncs. This can take a while for a large portfolio. Continue?")) return;
-  btn.disabled = true;
-
-  resultEl.textContent = " Finding all active deals with a Source Link…";
-  const all = await api("adminGetAllActiveDealIdsWithSourceLink", {});
-  if (!all.ok) { btn.disabled = false; resultEl.textContent = " " + (all.error || "Could not start."); showToast(all.error || "Could not start.", true); return; }
-
-  const dealIds = all.dealIds;
-  if (dealIds.length === 0) {
-    btn.disabled = false;
-    resultEl.textContent = " No active deals have a Source Link set.";
-    return;
-  }
-
-  let checkedCount = 0;
-  const errors = [];
-  for (let i = 0; i < dealIds.length; i += PRICE_SYNC_BATCH_SIZE) {
-    const batch = dealIds.slice(i, i + PRICE_SYNC_BATCH_SIZE);
-    resultEl.textContent = " Regenerating " + Math.min(i + PRICE_SYNC_BATCH_SIZE, dealIds.length) + " of " + dealIds.length + "…";
-    const res = await api("adminSyncDealPricingBatch", { dealIds: batch, force: true });
-    if (!res.ok) { errors.push(res.error || "A batch failed."); continue; }
-    checkedCount += res.checkedCount;
-    errors.push.apply(errors, res.errors);
-  }
-
-  btn.disabled = false;
-  resultEl.textContent = " Regenerated " + checkedCount + " of " + dealIds.length + " deal page(s)." +
-    (errors.length > 0 ? " " + errors.length + " couldn't be rebuilt: " + errors.slice(0, 5).join("; ") + (errors.length > 5 ? " …" : "") : "");
-  showToast("Regenerated " + checkedCount + " deal page(s).");
-  await loadAdminDeals();
 });
 
 function openDealModal() {
@@ -3758,8 +3670,7 @@ function renderAdminDealDetail(deal, allReps, assignedUsernames, buyers, fbReque
     '</div>' +
     (deal.SourceLink
       ? '<div class="small-muted" style="margin-top:6px;">Dead-listing checks must be done in the browser agent (it runs once a day).</div>' +
-        '<div class="nav-row" style="justify-content:flex-start; margin-top:6px;"><button class="btn secondary small" id="sync-deal-pricing-btn">Sync Price From Source &amp; Republish Page</button><span class="small-muted" id="sync-deal-pricing-result"></span></div>' +
-        '<p class="small-muted">Reads the current asking price off the Source Link. If it doesn\'t match Price below, updates Price here and regenerates + republishes this deal\'s public page at the same sendmybuyer.com link every time — so a link already shared with a buyer keeps showing the current price with nothing to reissue.</p>' +
+        '<div class="small-muted" style="margin-top:6px;">The price can\'t be pulled from the Source Link here. Edit Price and save, then use Create Deal Artifact Page to rebuild the public page.</div>' +
         (deal.PublicPageUrl
           ? '<p class="small-muted">Public page: <a href="' + esc(deal.PublicPageUrl) + '" target="_blank" rel="noopener">' + esc(deal.PublicPageUrl) + '</a>' + (deal.LastPriceSyncAt ? ' &mdash; last synced ' + esc(new Date(deal.LastPriceSyncAt).toLocaleString()) : "") + ' <span id="page-live-chip" class="status-pill"></span> <button class="link-btn" id="page-live-btn" type="button">Check If Live</button></p>'
           : "") +
@@ -3770,7 +3681,7 @@ function renderAdminDealDetail(deal, allReps, assignedUsernames, buyers, fbReque
         '<p class="small-muted">Contact Information: auto-filled from template — +1 520-633-6437, info@sendmybuyer.com. Any contact info found on the source page gets replaced with this everywhere.' +
           (deal.ArtifactPhotoPaths ? ' &mdash; ' + String(deal.ArtifactPhotoPaths).split(',').filter(Boolean).length + ' photo(s) currently published.' : '') + '</p>' +
         '<div class="nav-row" style="justify-content:flex-start; margin-top:6px;"><button class="btn primary small" id="create-deal-artifact-btn">Create Deal Artifact Page</button><span class="small-muted" id="create-deal-artifact-result"></span></div>' +
-        '<p class="small-muted">Pulls the full listing off the Source Link and every photo from the Pictures Link, cleans and reformats all of it into one page without dropping any information, swaps in the contact template above, and publishes it to this deal\'s permanent sendmybuyer.com link. Safe to re-run any time — e.g. after adding more photos to the Drive folder.</p>'
+        '<p class="small-muted">Builds the page from the saved deal details and every photo from the Pictures Link, adds the contact template above, and publishes it to this deal\'s permanent sendmybuyer.com link. It does not pull the listing text, so rebuilding an older page replaces what was on it.</p>'
       : "") +
     '<label class="field-label">Private Notes</label>' +
     '<textarea id="deal-admin-notes-edit">' + esc(deal.AdminPrivateNotes || "") + '</textarea>' +
@@ -3887,33 +3798,6 @@ function renderAdminDealDetail(deal, allReps, assignedUsernames, buyers, fbReque
     checkPageLive();
   }
 
-  const syncPricingBtn = document.getElementById("sync-deal-pricing-btn");
-  if (syncPricingBtn) {
-    syncPricingBtn.addEventListener("click", async function () {
-      const btn = this;
-      const resultEl = document.getElementById("sync-deal-pricing-result");
-      btn.disabled = true;
-      resultEl.textContent = " Checking source price…";
-      const res = await api("adminSyncDealPricing", { dealId: deal.DealID });
-      btn.disabled = false;
-      if (!res.ok) { resultEl.textContent = " " + (res.error || "Could not sync pricing."); showToast(res.error || "Could not sync pricing.", true); return; }
-      if (!res.priceFound) {
-        resultEl.textContent = " Couldn't find a price on the source page — left Price as-is.";
-        showToast("Couldn't find a price on the source page.", true);
-      } else if (!res.priceChanged) {
-        resultEl.textContent = " Already up to date (" + formatAdminMoney(res.newPrice) + ").";
-      } else if (res.pageError) {
-        resultEl.textContent = " Price updated to " + formatAdminMoney(res.newPrice) + ", but the public page failed to publish: " + res.pageError;
-        showToast("Price updated, but page publish failed — see details.", true);
-        openAdminDealDetail(deal.DealID);
-      } else {
-        resultEl.textContent = " Price updated: " + formatAdminMoney(res.oldPrice) + " → " + formatAdminMoney(res.newPrice) + ". Page republished.";
-        showToast("Price synced and page republished.");
-        openAdminDealDetail(deal.DealID);
-      }
-    });
-  }
-
   const createArtifactBtn = document.getElementById("create-deal-artifact-btn");
   if (createArtifactBtn) {
     createArtifactBtn.addEventListener("click", async function () {
@@ -3921,7 +3805,7 @@ function renderAdminDealDetail(deal, allReps, assignedUsernames, buyers, fbReque
       const resultEl = document.getElementById("create-deal-artifact-result");
       const picturesLink = document.getElementById("deal-artifact-pictures-edit").value.trim();
       btn.disabled = true;
-      resultEl.textContent = " Pulling source listing and photos, generating page…";
+      resultEl.textContent = " Reading photos, generating page…";
       const res = await api("adminCreateDealArtifactPage", { dealId: deal.DealID, picturesLink: picturesLink });
       btn.disabled = false;
       if (!res.ok) { resultEl.textContent = " " + (res.error || "Could not create the page."); showToast(res.error || "Could not create the page.", true); return; }

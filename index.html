@@ -1181,18 +1181,8 @@ Put it in a table with the owner name, LLC name (if any), phone, email and maili
       <input type="text" id="admin-deals-filter-state" placeholder="State" style="flex:0 0 auto; max-width:100px;">
       <button class="btn primary" id="add-deal-btn">+ Add Deal</button>
     </div>
-    <div class="nav-row" style="justify-content:flex-start; margin-bottom:10px; flex-wrap:wrap;">
-      <span class="small-muted"><strong>Dead-listing checks must be done in the browser agent.</strong> It checks every Active deal once a day while your Mac is on and marks ended ones Dead. To run it now: <code>./run.sh hub check all</code></span>
-    </div>
-    <div class="nav-row" style="justify-content:flex-start; margin-bottom:10px; flex-wrap:wrap;">
-      <button class="btn secondary small" id="sync-all-deal-pricing-btn">Sync All Pricing From Source Links</button>
-      <span class="small-muted" id="sync-all-deal-pricing-result"></span>
-    </div>
-    <div class="nav-row" style="justify-content:flex-start; margin-bottom:10px; flex-wrap:wrap;">
-      <button class="btn secondary small" id="regenerate-all-pages-btn">Regenerate All Deal Pages From Source</button>
-      <span class="small-muted" id="regenerate-all-pages-result"></span>
-    </div>
-    <p class="small-muted" style="margin-top:-4px; margin-bottom:10px;">Re-pulls every active deal's Source Link description and rebuilds its public page under the current formatting rules, regardless of whether the price changed or it was synced recently. Use this after a prompt/formatting update; routine upkeep should use Sync All Pricing above instead.</p>
+    <p class="small-muted" style="margin-bottom:10px;"><strong>Dead-listing checks must be done in the browser agent.</strong> It checks every Active deal once a day while your Mac is on and marks ended ones Dead. To run it now: <code>./run.sh hub check all</code></p>
+    <p class="small-muted" style="margin-bottom:10px;"><strong>Prices and listing text can't be pulled from Source Links here</strong> (the listing blocks automated requests). To change a price, edit the deal, then use Create Deal Artifact Page on it to rebuild its public page.</p>
     <div class="nav-row" style="justify-content:flex-start; margin-bottom:10px; flex-wrap:wrap;">
       <button class="btn secondary small" id="archive-dead-pages-btn">Archive All Dead/Sold Deal Pages</button>
       <span class="small-muted" id="archive-dead-pages-result"></span>
@@ -2032,6 +2022,6 @@ Put it in a table with the owner name, LLC name (if any), phone, email and maili
 </div>
 
 <script src="config.js?v=cc789c05"></script>
-<script src="app.js?v=ef9ee3fc"></script>
+<script src="app.js?v=cd57b91a"></script>
 </body>
 </html>
