@@ -195,6 +195,14 @@
       "where": "backend/Code.gs checkSourceLinkDead, checkSourceLinkPrice; browser agent plugins/deal_check.py"
     },
     {
+      "id": "PRICE-1",
+      "group": "Pages",
+      "check": "offline",
+      "title": "A price changes on the deal and its public page together",
+      "why": "A rep's fee link adds the fee by finding the deal price in the page text. Changing only the price would show buyers the old price with no fee. A price is changed only when the owner answers, and the page is updated first.",
+      "where": "backend/Code.gs adminApplyPrice; rep-link.js"
+    },
+    {
       "id": "PAGE-1",
       "group": "Pages",
       "check": "offline",

@@ -411,6 +411,10 @@ function handleRequest(e) {
         return jsonOut(withAdminSession(body, adminUpdateDeal));
       case 'adminUpdateDealStatus':
         return jsonOut(withAdminSession(body, adminUpdateDealStatus));
+      case 'adminListRepPages':
+        return jsonOut(withAdminSession(body, adminListRepPages));
+      case 'adminApplyPrice':
+        return jsonOut(withAdminSession(body, adminApplyPrice));
       case 'adminCheckDealLive':
         return jsonOut(withAdminSession(body, adminCheckDealLive));
       case 'adminCheckAllDealsLive':
@@ -2837,6 +2841,86 @@ function publicGetRepPage(body) {
   const out = { ok: true, fee: Number(row['Fee']) || 0, basePrice: basePrice || 0, name: row['Name'] || '', phone: row['Phone'] || '', email: row['Email'] || '', hasAddress: approved, company: deal ? resolveDealContactInfo(deal).company : '' };
   if (approved && body.includeAddress) out.address = String(deal['Address']);
   return out;
+}
+
+// ---------- A deal's price and the fee links on it ----------
+// A rep's fee link (?r=<id>) adds the fee by finding the deal's Price in the page text (rep-link.js), so Price and the page must always change TOGETHER (PRICE-1).
+
+// Every active fee link with its deal, so the owner can be told who added what and whom to reach about a new price.
+function adminListRepPages() {
+  const byId = {};
+  sheetToObjects(getSheet(DEALS_SHEET, DEAL_COLUMNS)).forEach(function (d) { byId[d['DealID']] = d; });
+  const pages = sheetToObjects(getSheet(REP_PAGES_SHEET, REP_PAGE_COLUMNS)).filter(repPageIsActive).map(function (r) {
+    const d = byId[r['DealID']] || {};
+    return { repPageId: r['RepPageID'], dealId: r['DealID'], dealCode: d['DealCode'] || '', price: Number(String(d['Price'] || '').replace(/[^\d.]/g, '')) || 0, username: r['Username'],
+      name: r['Name'] || '', phone: r['Phone'] || '', email: r['Email'] || '', fee: Number(r['Fee']) || 0, url: repPageUrl(d, r['RepPageID']) };
+  });
+  return { ok: true, repPages: pages };
+}
+
+// Every way a price is written on a page, old to new: "$250,000" and the short "$250K" / "$1.4M" / "$1.4 million". Only the exact old amount is touched.
+function swapPriceInText(text, oldPrice, newPrice) {
+  let count = 0;
+  const trimZeros = function (s) { return s.indexOf('.') === -1 ? s : s.replace(/0+$/, '').replace(/\.$/, ''); };
+  text = String(text).replace(/\$\s?(\d+(?:\.\d+)?)(\s?)(MM|M|million|K|k)\b/g, function (m, num, gap, unit) {
+    const mult = /^(MM|M|million)$/.test(unit) ? 1e6 : 1e3;
+    const places = (num.split('.')[1] || '').length;
+    if (Number(num) * mult !== oldPrice) return m;
+    count++;
+    return '$' + trimZeros((newPrice / mult).toFixed(Math.max(places, 3))) + gap + unit;
+  });
+  text = text.replace(/\$\s?\d{1,3}(?:,\d{3})+(?!,?\d)/g, function (m) {
+    if (Number(m.replace(/[$,\s]/g, '')) !== oldPrice) return m;
+    count++;
+    return '$' + String(newPrice).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  });
+  return { text: text, count: count };
+}
+
+// Sets a new asking price on the deal AND on its public page. repFees 'drop' (default) keeps each rep's fee, so their total moves with the price;
+// 'keep' keeps each rep's total, so their fee takes up the difference. expectedPrice guards against acting on a stale question.
+function adminApplyPrice(body) {
+  const newPrice = Math.round(Number(body.newPrice));
+  if (!body.dealId || !(newPrice > 0)) return { ok: false, error: 'Missing dealId or newPrice.' };
+  return withLock(function () {
+    const sheet = getSheet(DEALS_SHEET, DEAL_COLUMNS);
+    const match = sheetToObjects(sheet).find(function (d) { return d['DealID'] === body.dealId; });
+    if (!match) return { ok: false, error: 'Deal not found.' };
+    if (match['Status'] === 'Dead' || match['Status'] === 'Sold') return { ok: false, error: 'This deal is ' + match['Status'] + '; its price was not changed.' };
+    const oldPrice = Number(String(match['Price'] || '').replace(/[^\d.]/g, '')) || 0;
+    if (!oldPrice) return { ok: false, error: 'The deal has no price on file; edit it in the admin panel.' };
+    if (body.expectedPrice && Math.round(Number(body.expectedPrice)) !== Math.round(oldPrice)) return { ok: false, error: 'The price is now $' + oldPrice + ', not what you were asked about. Nothing changed.' };
+
+    let replaced = 0;
+    if (match['PublicPageUrl']) {                                  // the page first: if it cannot be updated, nothing changes
+      const g = githubSettings();
+      const res = UrlFetchApp.fetch('https://api.github.com/repos/' + g.repo + '/contents/deals/' + encodeURIComponent(body.dealId) + '.html?ref=' + encodeURIComponent(g.branch), { headers: g.headers, muteHttpExceptions: true });
+      if (res.getResponseCode() !== 200) return { ok: false, error: 'Could not read the public page (GitHub HTTP ' + res.getResponseCode() + '). Nothing changed.' };
+      const html = Utilities.newBlob(Utilities.base64Decode(JSON.parse(res.getContentText()).content.replace(/\n/g, ''))).getDataAsString();
+      const swapped = swapPriceInText(html, oldPrice, newPrice);
+      if (swapped.count) {
+        publishDealPageToGithub(body.dealId, swapped.text);
+        replaced = swapped.count;
+      } else if (!swapPriceInText(html, newPrice, newPrice).count) {      // a page that already shows the new price only needs the deal updated
+        return { ok: false, error: 'The public page shows neither the old price nor the new one, so nothing was changed. Edit the price in the admin panel and use Create Deal Artifact Page.' };
+      }
+    }
+    const now = new Date().toISOString();
+    sheet.getRange(match._row, getColumnIndex(sheet, 'Price')).setValue(newPrice);
+    sheet.getRange(match._row, getColumnIndex(sheet, 'UpdatedAt')).setValue(now);
+
+    const repSheet = getSheet(REP_PAGES_SHEET, REP_PAGE_COLUMNS);
+    const reps = sheetToObjects(repSheet).filter(function (r) { return r['DealID'] === body.dealId && repPageIsActive(r); }).map(function (r) {
+      const oldFee = Number(r['Fee']) || 0;
+      let fee = oldFee;
+      if (body.repFees === 'keep' && oldFee + oldPrice - newPrice > 0) {      // a price rise bigger than the fee cannot be absorbed: that fee stays
+        fee = Math.round(oldFee + oldPrice - newPrice);
+        repSheet.getRange(r._row, getColumnIndex(repSheet, 'Fee')).setValue(fee);
+      }
+      return { name: r['Name'] || r['Username'], phone: r['Phone'] || '', email: r['Email'] || '', fee: fee, oldTotal: oldPrice + oldFee, newTotal: newPrice + fee, url: repPageUrl(match, r['RepPageID']) };
+    });
+    return { ok: true, oldPrice: oldPrice, newPrice: newPrice, replaced: replaced, reps: reps };
+  });
 }
 
 // ---------- Help chat (DeepSeek) ----------

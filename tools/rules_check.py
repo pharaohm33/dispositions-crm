@@ -208,6 +208,17 @@ def blocked_page_not_live():
         ok("STATUS-4", "a blocked source page is never counted as live")
 
 
+@rule("PRICE-1")
+def price_and_page_together():
+    code = read("backend/Code.gs")
+    m = re.search(r"function adminApplyPrice\(.*?\n\}\n", code, re.S)
+    body = m.group(0) if m else ""
+    if body and 0 < body.find("publishDealPageToGithub(") < body.find("'Price')).setValue("):
+        ok("PRICE-1", "the public page is updated before the price")
+    else:
+        fail("PRICE-1", "adminApplyPrice must publish the page before it writes the price")
+
+
 @rule("PAGE-1")
 def mobile_ready():
     bad = []

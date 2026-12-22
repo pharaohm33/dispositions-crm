@@ -456,4 +456,45 @@ page(200, '<title>House in Ohio</title><script>"deal no longer available"</scrip
 check('those words elsewhere in a live page do not', checkSourceLinkDead('https://x').isDead === false);
 UrlFetchApp.fetch = realFetch;
 
+// PRICE-1: the price and the public page change together, and fee links follow or keep their totals
+var sw = swapPriceInText('Ask $250,000 ($250K) today. ARV $1,250,000. Also $2,500,000.', 250000, 235000);
+check('only the exact old price is replaced, long and short forms', sw.count === 2 && sw.text === 'Ask $235,000 ($235K) today. ARV $1,250,000. Also $2,500,000.', sw);
+var PRICE_DEAL, REP_ROWS, CELLS, PUBLISHED, PAGE;
+var DEALS_SHEET = 'Deals', REP_PAGES_SHEET = 'RepPages', DEAL_COLUMNS = [], REP_PAGE_COLUMNS = [];
+getSheet = function (name) { return { name: name, getRange: function (row, col) { return { setValue: function (v) { CELLS.push([name, row, col, v]); } }; } }; };
+sheetToObjects = function (sh) { return sh.name === 'Deals' ? [PRICE_DEAL] : REP_ROWS; };
+getColumnIndex = function (sh, c) { return c; };
+withLock = function (fn) { return fn(); };
+githubSettings = function () { return { repo: 'o/r', branch: 'main', headers: {} }; };
+Utilities.base64Decode = function (x) { return x; };
+Utilities.newBlob = function (x) { return { getDataAsString: function () { return x; } }; };
+publishDealPageToGithub = function (id, html) { PUBLISHED = html; return 'u'; };
+var fetchBefore = UrlFetchApp.fetch;
+UrlFetchApp.fetch = function () { return { getResponseCode: function () { return 200; }, getContentText: function () { return JSON.stringify({ content: PAGE }); } }; };
+function priceScene() {
+  CELLS = []; PUBLISHED = null; PAGE = '<h1>House $250,000</h1>';
+  PRICE_DEAL = { _row: 2, DealID: 'd1', Status: 'Active', Price: 250000, PublicPageUrl: 'https://sendmybuyer.com/deals/d1.html' };
+  REP_ROWS = [{ _row: 2, RepPageID: 'r1', DealID: 'd1', Username: 'u', Name: 'Sam', Phone: '555-0100', Fee: 10000, Active: true }];
+}
+function cell(sheetName, col) { return CELLS.filter(function (c) { return c[0] === sheetName && c[2] === col; }).map(function (c) { return c[3]; }); }
+priceScene();
+var ap = adminApplyPrice({ dealId: 'd1', newPrice: 235000, expectedPrice: 250000, repFees: 'drop' });
+check('a new price goes onto the page and the deal, and a fee link keeps its fee', ap.ok && PUBLISHED === '<h1>House $235,000</h1>' && cell('Deals', 'Price')[0] === 235000 && cell('RepPages', 'Fee').length === 0 && ap.reps[0].newTotal === 245000 && ap.reps[0].oldTotal === 260000, ap);
+priceScene();
+ap = adminApplyPrice({ dealId: 'd1', newPrice: 235000, expectedPrice: 250000, repFees: 'keep' });
+check('"keep" leaves the fee link total unchanged by raising the fee', ap.ok && cell('RepPages', 'Fee')[0] === 25000 && ap.reps[0].newTotal === 260000, ap);
+priceScene(); PAGE = '<h1>House, call for price</h1>';
+ap = adminApplyPrice({ dealId: 'd1', newPrice: 235000 });
+check('a page that does not show the old price changes nothing at all', ap.ok === false && CELLS.length === 0 && PUBLISHED === null, ap);
+priceScene(); PAGE = '<h1>House $235,000</h1>';
+ap = adminApplyPrice({ dealId: 'd1', newPrice: 235000 });
+check('a page already showing the new price is left alone and only the deal is updated', ap.ok && PUBLISHED === null && cell('Deals', 'Price')[0] === 235000, ap);
+priceScene();
+ap = adminApplyPrice({ dealId: 'd1', newPrice: 235000, expectedPrice: 260000 });
+check('a stale question (the price moved meanwhile) changes nothing', ap.ok === false && CELLS.length === 0, ap);
+priceScene();
+var lp = adminListRepPages({});
+check('every active fee link is listed with its deal price and fee', lp.ok && lp.repPages.length === 1 && lp.repPages[0].fee === 10000 && lp.repPages[0].price === 250000, lp);
+UrlFetchApp.fetch = fetchBefore;
+
 results;
