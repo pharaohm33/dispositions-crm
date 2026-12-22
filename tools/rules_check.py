@@ -198,6 +198,16 @@ def closed_not_synced():
         fail("STATUS-2", "adminSyncDealPricing must refuse Dead and Sold deals")
 
 
+@rule("STATUS-4")
+def blocked_page_not_live():
+    code = read("backend/Code.gs")
+    bad = [n for n in ("checkSourceLinkDead", "checkSourceLinkPrice") if not re.search(r"function %s\(.*?code === 202.*?code !== 200.*?\n\}\n" % n, code, re.S)]
+    if bad:
+        fail("STATUS-4", "%s must treat a blocked (202) or non-200 source page as not checked" % ", ".join(bad))
+    else:
+        ok("STATUS-4", "a blocked source page is never counted as live")
+
+
 @rule("PAGE-1")
 def mobile_ready():
     bad = []

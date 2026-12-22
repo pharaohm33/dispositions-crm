@@ -3135,8 +3135,8 @@ document.getElementById("check-all-deals-live-btn").addEventListener("click", as
   const res = await api("adminCheckAllDealsLive", {});
   btn.disabled = false;
   if (!res.ok) { resultEl.textContent = " " + (res.error || "Could not run the check."); showToast(res.error || "Could not run the check.", true); return; }
-  resultEl.textContent = " Checked " + res.checkedCount + " deal(s), marked " + res.markedDeadCount + " Dead." +
-    (res.errors.length > 0 ? " " + res.errors.length + " couldn't be checked." : "");
+  resultEl.textContent = " Checked " + (res.checkedCount - res.errors.length) + " of " + res.checkedCount + " deal(s), marked " + res.markedDeadCount + " Dead." +
+    (res.errors.length > 0 ? " " + res.errors.length + " couldn't be checked: " + res.errors[0] : "");
   showToast("Marked " + res.markedDeadCount + " deal(s) Dead.");
   await loadAdminDeals();
 });

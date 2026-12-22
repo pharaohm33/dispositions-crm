@@ -1989,7 +1989,9 @@ function adminUpdateDealStatus(body) {
 // InvestorLift's end absolutely could, and this only ever gets updated by
 // hand when that happens; there's no way to detect "the check itself is
 // now unreliable" automatically.
-const DEAD_LISTING_MARKERS = ['dealcontent-propertyisnotfoundtitle', 'the property is not found'];
+const DEAD_LISTING_MARKERS = ['dealcontent-propertyisnotfoundtitle', 'the property is not found', '<title>deal no longer available'];
+// InvestorLift now answers an automated request with HTTP 202 and an empty page (a bot challenge). That is "could not check", never "still live" (STATUS-4).
+const BLOCKED_CHECK_ERROR = 'InvestorLift blocked the check, so this deal was NOT checked. The browser agent checks every live deal once a day.';
 const LIVE_CHECK_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
 // Fetches one deal's Source Link and reports whether it looks pulled --
@@ -2000,8 +2002,10 @@ function checkSourceLinkDead(url) {
   const res = UrlFetchApp.fetch(url, { headers: { 'User-Agent': LIVE_CHECK_USER_AGENT }, muteHttpExceptions: true, followRedirects: true });
   const code = res.getResponseCode();
   if (code === 404) return { ok: true, isDead: true };
-  if (code < 200 || code >= 300) return { ok: false, error: 'Source link returned HTTP ' + code + '.' };
+  if (code === 202) return { ok: false, error: BLOCKED_CHECK_ERROR };
+  if (code !== 200) return { ok: false, error: 'Source link returned HTTP ' + code + '.' };
   const html = res.getContentText().toLowerCase();
+  if (!html.trim()) return { ok: false, error: BLOCKED_CHECK_ERROR };
   const isDead = DEAD_LISTING_MARKERS.some(function (marker) { return html.indexOf(marker) !== -1; });
   return { ok: true, isDead: isDead };
 }
@@ -2170,7 +2174,8 @@ function fetchSourceUrlWithRetry(url) {
 function checkSourceLinkPrice(url) {
   const res = fetchSourceUrlWithRetry(url);
   const code = res.getResponseCode();
-  if (code < 200 || code >= 300) return { ok: false, error: 'Source link returned HTTP ' + code + '.' };
+  if (code === 202) return { ok: false, error: BLOCKED_CHECK_ERROR };
+  if (code !== 200) return { ok: false, error: 'Source link returned HTTP ' + code + '.' };
   const html = res.getContentText();
   for (let i = 0; i < PRICE_MARKER_PATTERNS.length; i++) {
     const m = html.match(PRICE_MARKER_PATTERNS[i]);
@@ -2233,7 +2238,7 @@ function findLongestHtmlString(node) {
 // or if InvestorLift's markup ever changes shape.
 function fetchSourceListingText(url) {
   const res = fetchSourceUrlWithRetry(url);
-  if (res.getResponseCode() < 200 || res.getResponseCode() >= 300) throw new Error('Source link returned HTTP ' + res.getResponseCode() + '.');
+  if (res.getResponseCode() !== 200) throw new Error(res.getResponseCode() === 202 ? BLOCKED_CHECK_ERROR : 'Source link returned HTTP ' + res.getResponseCode() + '.');
   const html = res.getContentText();
 
   const nuxtMatch = html.match(/<script[^>]*\bid="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);

@@ -187,6 +187,14 @@
       "where": "deals/<DealID>.html on sendmybuyer.com"
     },
     {
+      "id": "STATUS-4",
+      "group": "Status",
+      "check": "offline",
+      "title": "A blocked or empty source page is never counted as live",
+      "why": "InvestorLift answers automated requests with an empty 202 page. Counting that as a successful read left ended deals Active. The check says it could not check; the browser agent checks every live deal once a day in a real browser.",
+      "where": "backend/Code.gs checkSourceLinkDead, checkSourceLinkPrice; browser agent plugins/deal_check.py"
+    },
+    {
       "id": "PAGE-1",
       "group": "Pages",
       "check": "offline",

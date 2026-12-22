@@ -36,6 +36,7 @@ A deal is one row in the Deals sheet. The fields that matter to the rules:
 - **Active**: shown and workable. Active deals must equal the source company's live listings (STATUS-1).
 - **Dead**: the listing was pulled or is no longer for sale. The page is replaced with a "no longer available" placeholder. Nothing is ever deleted. A deal that comes back live on the source is set Active again automatically by the sync (it never makes a second active copy), or by hand with the status tool.
 - **Sold**: closed. Same placeholder page. Closed deals are never price-synced (STATUS-2).
+- **Checking the source**: once a day the browser agent opens every Active deal's source listing in a real browser and marks an ended one Dead (read twice first; a page it cannot read changes nothing). The site's own check button cannot get past the source's bot challenge and says it could not check (STATUS-4).
 
 ## 4. Intake from the source marketplace (the browser agent)
 
@@ -113,4 +114,4 @@ No other contact (a seller's, a poster's, another company's) may be in a page or
 
 ## 10. Rule index
 
-The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-5, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-3, PAGE-1 to PAGE-5, SEC-1 to SEC-6, PROC-1 to PROC-7.
+The full table, with reasons and where each rule is enforced, is in the last pages of the PDF and in `rules/site_rules.json`. IDs: LEAK-1 to LEAK-4, PHONE-1 to PHONE-3, CONTACT-1 to CONTACT-3, INTAKE-1 to INTAKE-5, PHOTO-1 to PHOTO-3, STATUS-1 to STATUS-4, PAGE-1 to PAGE-5, SEC-1 to SEC-6, PROC-1 to PROC-7.

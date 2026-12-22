@@ -443,4 +443,17 @@ tm = stepTimer('x'); CLOCK += 5000; tm.done(function () { throw new Error('descr
 check('a describe function that throws never breaks the request', logLines.length === 1 && /x took 5000 ms/.test(logLines[0]), logLines);
 Date.now = realDateNow;
 
+// STATUS-4: a blocked or empty source page is never counted as live
+var realFetch = UrlFetchApp.fetch;
+function page(code, body) { UrlFetchApp.fetch = function () { return { getResponseCode: function () { return code; }, getContentText: function () { return body; } }; }; }
+page(202, '');
+check('a bot-challenge answer (202, empty) is "could not check", not live', checkSourceLinkDead('https://x').ok === false && checkSourceLinkPrice('https://x').ok === false);
+page(200, '   ');
+check('an empty page is "could not check"', checkSourceLinkDead('https://x').ok === false);
+page(200, '<title>Deal No Longer Available</title>');
+check('the current "no longer available" title reads as dead', checkSourceLinkDead('https://x').isDead === true);
+page(200, '<title>House in Ohio</title><script>"deal no longer available"</script>');
+check('those words elsewhere in a live page do not', checkSourceLinkDead('https://x').isDead === false);
+UrlFetchApp.fetch = realFetch;
+
 results;
