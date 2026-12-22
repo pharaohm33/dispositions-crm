@@ -415,6 +415,8 @@ function handleRequest(e) {
         return jsonOut(withAdminSession(body, adminListRepPages));
       case 'adminApplyPrice':
         return jsonOut(withAdminSession(body, adminApplyPrice));
+      case 'adminRepAudience':
+        return jsonOut(withAdminSession(body, adminRepAudience));
       case 'adminCheckDealLive':
         return jsonOut(withAdminSession(body, adminCheckDealLive));
       case 'adminCheckAllDealsLive':
@@ -1354,6 +1356,7 @@ function getDeal(body, session) {
   const rawDeal = sheetToObjects(sheet).find(function (d) { return d['DealID'] === body.dealId; });
   if (!rawDeal) return { ok: false, error: 'Deal not found.' };
   const deal = withComputedFields(rawDeal);
+  if (!session.a) recordDealView(body.dealId, session.u);
   return { ok: true, deal: session.a ? deal : applyAddressSecrecy(deal, session, loadAddressGrantsSet()) };
 }
 
@@ -2921,6 +2924,60 @@ function adminApplyPrice(body) {
     });
     return { ok: true, oldPrice: oldPrice, newPrice: newPrice, replaced: replaced, reps: reps };
   });
+}
+
+// ---------- Who to tell about a deal ----------
+const DEAL_VIEWS_SHEET = 'DealViews';
+const DEAL_VIEW_COLUMNS = ['DealID', 'Username', 'ViewedAt'];
+const VIEWED_WITHIN_DAYS = 7;
+
+// The last time each rep opened each deal in the app, one row per pair. Never allowed to stop the deal from opening.
+function recordDealView(dealId, username) {
+  try {
+    const cache = CacheService.getScriptCache(), key = 'view:' + dealId + ':' + username;
+    if (cache.get(key)) return;                                   // already noted within the hour
+    const sheet = getSheet(DEAL_VIEWS_SHEET, DEAL_VIEW_COLUMNS);
+    const row = sheetToObjects(sheet).find(function (r) { return r['DealID'] === dealId && normUsername(r['Username']) === username; });
+    const now = new Date().toISOString();
+    if (row) sheet.getRange(row._row, getColumnIndex(sheet, 'ViewedAt')).setValue(now);
+    else appendRowByHeaders(sheet, { 'DealID': dealId, 'Username': username, 'ViewedAt': now });
+    cache.put(key, '1', 3600);
+  } catch (e) { /* a view that cannot be noted is simply not counted */ }
+}
+
+// The team members to tell about a deal: 'fee' = put their own fee on top of this deal, 'viewed' = opened it in the last 7 days, 'all' = everyone.
+// Only for an Active deal. Never admins, deactivated accounts or buyer accounts.
+function adminRepAudience(body) {
+  const who = body.who;
+  if (!body.dealId || ['fee', 'viewed', 'all'].indexOf(who) === -1) return { ok: false, error: 'Missing dealId or who.' };
+  const deal = findDealById(body.dealId);
+  if (!deal) return { ok: false, error: 'Deal not found.' };
+  if (!dealIsActive(deal)) return { ok: false, error: 'This deal is no longer Active.' };
+
+  const pagePhones = {};
+  let wanted = null;                                               // null = everyone
+  if (who === 'fee') {
+    wanted = {};
+    sheetToObjects(getSheet(REP_PAGES_SHEET, REP_PAGE_COLUMNS)).forEach(function (r) {
+      if (r['DealID'] !== body.dealId || !repPageIsActive(r) || !(Number(r['Fee']) > 0)) return;
+      const u = normUsername(r['Username']);
+      wanted[u] = true;
+      pagePhones[u] = r['Phone'] || '';
+    });
+  } else if (who === 'viewed') {
+    wanted = {};
+    const since = Date.now() - VIEWED_WITHIN_DAYS * 86400000;
+    sheetToObjects(getSheet(DEAL_VIEWS_SHEET, DEAL_VIEW_COLUMNS)).forEach(function (r) {
+      if (r['DealID'] === body.dealId && new Date(r['ViewedAt']).getTime() >= since) wanted[normUsername(r['Username'])] = true;
+    });
+  }
+  const reps = sheetToObjects(getSheet(REPS_SHEET, REP_COLUMNS)).filter(function (r) {
+    if (isTrue(r['IsAdmin']) || isFalse(r['Active']) || r['PersonType'] === 'Buyer') return false;
+    return !wanted || wanted[normUsername(r['Username'])] === true;
+  }).map(function (r) {
+    return { name: r['Name'] || r['Username'], phone: String(r['Phone'] || pagePhones[normUsername(r['Username'])] || ''), consent: isTrue(r['SmsConsent']) };
+  });
+  return { ok: true, who: who, reps: reps };
 }
 
 // ---------- Help chat (DeepSeek) ----------

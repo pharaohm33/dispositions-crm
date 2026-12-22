@@ -497,4 +497,38 @@ var lp = adminListRepPages({});
 check('every active fee link is listed with its deal price and fee', lp.ok && lp.repPages.length === 1 && lp.repPages[0].fee === 10000 && lp.repPages[0].price === 250000, lp);
 UrlFetchApp.fetch = fetchBefore;
 
+// PRICE-2: who may be told about a deal
+var DEAL_VIEWS_SHEET = 'DealViews', DEAL_VIEW_COLUMNS = [], REPS_SHEET = 'Reps', REP_COLUMNS = [], VIEWED_WITHIN_DAYS = 7;
+var VIEW_ROWS = [], PEOPLE = [], APPENDED = [], CACHE = {};
+sheetToObjects = function (sh) { return sh.name === 'RepPages' ? REP_ROWS : sh.name === 'DealViews' ? VIEW_ROWS : sh.name === 'Reps' ? PEOPLE : [PRICE_DEAL]; };
+findDealById = function () { return PRICE_DEAL; };
+dealIsActive = function (d) { return d.Status === 'Active'; };
+isTrue = function (v) { return v === true || String(v).toUpperCase() === 'TRUE'; };
+isFalse = function (v) { return v === false || String(v).toUpperCase() === 'FALSE'; };
+normUsername = function (u) { return String(u || '').toLowerCase(); };
+repPageIsActive = function (r) { return isTrue(r.Active); };
+priceScene();
+var day = 86400000;
+PEOPLE = [{ Username: 'fee', Name: 'Fee', Phone: '', SmsConsent: true }, { Username: 'look', Name: 'Look', Phone: '555-0101' }, { Username: 'old', Name: 'Old', Phone: '555-0102' },
+  { Username: 'boss', Name: 'Boss', IsAdmin: true }, { Username: 'gone', Name: 'Gone', Active: false }, { Username: 'buyer', Name: 'Buyer', PersonType: 'Buyer' }];
+REP_ROWS = [{ RepPageID: 'r1', DealID: 'd1', Username: 'fee', Phone: '555-0199', Fee: 5000, Active: true }, { RepPageID: 'r2', DealID: 'other', Username: 'look', Fee: 5000, Active: true },
+  { RepPageID: 'r3', DealID: 'd1', Username: 'old', Fee: 5000, Active: false }];
+VIEW_ROWS = [{ DealID: 'd1', Username: 'look', ViewedAt: new Date(Date.now() - 2 * day).toISOString() }, { DealID: 'd1', Username: 'old', ViewedAt: new Date(Date.now() - 8 * day).toISOString() },
+  { DealID: 'd1', Username: 'buyer', ViewedAt: new Date().toISOString() }];
+var names = function (who) { return (adminRepAudience({ dealId: 'd1', who: who }).reps || []).map(function (r) { return r.name; }).join(','); };
+var feeAud = adminRepAudience({ dealId: 'd1', who: 'fee' }).reps;
+check('"fee" is only reps with their own fee on this deal, using the fee page phone when the account has none', names('fee') === 'Fee' && feeAud[0].phone === '555-0199' && feeAud[0].consent === true, feeAud);
+check('"viewed" is who opened this deal within 7 days, never a buyer account', names('viewed') === 'Look', names('viewed'));
+check('"all" is every team member, without admins, deactivated or buyer accounts', names('all') === 'Fee,Look,Old', names('all'));
+PRICE_DEAL.Status = 'Dead';
+check('nobody is listed for a deal that is not Active', adminRepAudience({ dealId: 'd1', who: 'all' }).ok === false);
+CacheService = { getScriptCache: function () { return { get: function (k) { return CACHE[k] || null; }, put: function (k, v) { CACHE[k] = v; } }; } };
+appendRowByHeaders = function (sh, row) { APPENDED.push(row); };
+VIEW_ROWS = []; recordDealView('d1', 'look'); recordDealView('d1', 'look');
+check('opening a deal notes the view once, not on every click', APPENDED.length === 1 && APPENDED[0].Username === 'look', APPENDED);
+getSheet = function () { throw new Error('sheet down'); };
+CACHE = {};
+var threw = false; try { recordDealView('d1', 'look'); } catch (e) { threw = true; }
+check('a view that cannot be saved never stops the deal from opening', threw === false);
+
 results;
