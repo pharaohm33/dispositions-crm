@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL-11 (Land) — Vacant Land in Belleview, FL 34420 | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-2:#efe9dd;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d9d1c2;
+    --accent:#7a5c3e;
+    --accent-deep:#5c432b;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.serif{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+  }
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 24px;
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+    color:var(--ink);
+  }
+  .brand small{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-top:2px;
+  }
+  .topbar .contactline{
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    color:var(--ink-soft);
+  }
+  .topbar .contactline a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule);}
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  h1{
+    font-size:clamp(2rem,5vw,3.1rem);
+    margin:0 0 10px;
+  }
+  .loc{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .addr-note{
+    font-size:0.86rem;
+    font-style:italic;
+    color:var(--accent-deep);
+    margin:0;
+  }
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:28px;
+    margin-bottom:8px;
+    border:1px solid var(--rule);
+    background:#fbf8f2;
+    padding:26px 28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px 40px;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  .price-main .label{
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 6px;
+  }
+  .price-main .amount{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(2.1rem,5vw,2.9rem);
+    line-height:1;
+    margin:0;
+  }
+  .price-main .sub{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    margin:8px 0 0;
+  }
+  .price-side{
+    font-size:0.86rem;
+    color:var(--ink-soft);
+    max-width:340px;
+  }
+  .price-side strong{color:var(--ink);}
+  .assign-tag{
+    display:inline-block;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--accent-deep);
+    padding:5px 10px;
+    margin-bottom:10px;
+  }
+  /* ---------- gallery ---------- */
+  .gallery-section{margin-top:34px;margin-bottom:6px;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:12px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    height:300px;
+    width:auto;
+    max-width:78vw;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .gallery-cap{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin:4px 0 0;
+  }
+  /* ---------- sections ---------- */
+  section{padding-top:38px;padding-bottom:6px;}
+  h2{
+    font-size:clamp(1.4rem,3vw,1.85rem);
+    margin:0 0 16px;
+  }
+  h3{
+    font-size:1.05rem;
+    margin:26px 0 10px;
+  }
+  .rule{
+    border:0;
+    border-top:1px solid var(--rule);
+    margin:0;
+  }
+  p{margin:0 0 14px;}
+  .lede{
+    font-size:1.06rem;
+    color:var(--ink-soft);
+  }
+  /* ---------- terms table ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.94rem;
+  }
+  .terms th,.terms td{
+    text-align:left;
+    vertical-align:top;
+    padding:11px 14px 11px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .terms th{
+    width:34%;
+    font-weight:500;
+    color:var(--accent-deep);
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding-top:14px;
+  }
+  .terms tr:last-child th,.terms tr:last-child td{border-bottom:0;}
+  /* ---------- comps ---------- */
+  .comps{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+    margin-top:6px;
+  }
+  .comps th{
+    text-align:left;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    padding:0 14px 8px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .comps td{
+    padding:12px 14px 12px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  .comps tr:last-child td{border-bottom:0;}
+  .comps .num{white-space:nowrap;}
+  .comp-note{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    background:var(--paper-2);
+    border-left:3px solid var(--accent);
+    padding:14px 18px;
+    margin-top:18px;
+  }
+  /* ---------- bullets ---------- */
+  ul.clean{
+    list-style:none;
+    padding:0;
+    margin:0 0 14px;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:9px;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:7px;
+    height:1px;
+    background:var(--accent);
+  }
+  /* ---------- CTA band ---------- */
+  .cta{
+    margin-top:52px;
+    background:var(--accent-deep);
+    color:#f6f2ea;
+    padding-top:46px;
+    padding-bottom:46px;
+  }
+  .cta h2{color:#fff;margin-bottom:10px;}
+  .cta p{color:#e6dccd;max-width:640px;}
+  .cta .cta-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px 48px;
+    margin-top:26px;
+    align-items:flex-start;
+  }
+  .cta .cta-item .k{
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#c9b79f;
+    margin:0 0 4px;
+  }
+  .cta .cta-item .v{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.35rem;
+    margin:0;
+  }
+  .cta a{
+    color:#fff;
+    text-decoration:none;
+    border-bottom:1px solid rgba(255,255,255,0.45);
+  }
+  /* ---------- footer ---------- */
+  footer{
+    padding-top:30px;
+    padding-bottom:46px;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+  }
+  footer p{margin:0 0 10px;}
+  .disclosure{
+    border-top:1px solid var(--rule);
+    padding-top:18px;
+    margin-top:18px;
+  }
+  @media (max-width:640px){
+    .gallery img{height:220px;}
+    .priceblock{padding:20px;}
+    .terms th{width:42%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=18ec7d59-b38f-4a97-b49e-736e8fa262a3&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F18ec7d59-b38f-4a97-b49e-736e8fa262a3.html">Request the Address</a></div></noscript>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo LLC<small>Wholesale Assignment</small></div>
+    <div class="contactline">
+      <a href="tel:5206336437">520-633-6437</a> &nbsp;·&nbsp; <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <div class="wrap hero">
+    <p class="eyebrow">Deal FL-11 (Land) &nbsp;·&nbsp; Vacant Land</p>
+    <h1>Vacant Land — Lake Weir Shores</h1>
+    <p class="loc">Belleview, FL 34420 &nbsp;·&nbsp; Marion County</p>
+    <p class="addr-note">Address available upon request — reach out and we'll send the full property address.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="priceblock">
+      <div class="price-main">
+        <p class="label">Asking Price</p>
+        <p class="amount">$44,990</p>
+        <p class="sub">$3,000 EMD &nbsp;·&nbsp; Close on or before Jan 16, 2027</p>
+      </div>
+      <div class="price-side">
+        <span class="assign-tag">Assignment of Contract</span>
+        <p style="margin:0;">This is an <strong>assignment of contract</strong> — Suede Buffalo LLC is assigning its purchase contract to a buyer. You are contracting with Suede Buffalo LLC, not directly with the underlying property owner.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap gallery-section">
+    <div class="gallery">
+      <figure><img src="/deals/18ec7d59-b38f-4a97-b49e-736e8fa262a3/photos/1.webp" alt="Vacant land parcel in Lake Weir Shores, Belleview, FL — photo 1" decoding="async" fetchpriority="high" width="797" height="600"></figure>
+      <figure><img src="/deals/18ec7d59-b38f-4a97-b49e-736e8fa262a3/photos/2.webp" alt="Vacant land parcel in Lake Weir Shores, Belleview, FL — photo 2" decoding="async" loading="lazy" width="442" height="600"></figure>
+      <figure><img src="/deals/18ec7d59-b38f-4a97-b49e-736e8fa262a3/photos/3.webp" alt="Vacant land parcel in Lake Weir Shores, Belleview, FL — photo 3" decoding="async" loading="lazy" width="797" height="600"></figure>
+      <figure><img src="/deals/18ec7d59-b38f-4a97-b49e-736e8fa262a3/photos/4.webp" alt="Vacant land parcel in Lake Weir Shores, Belleview, FL — photo 4" decoding="async" loading="lazy" width="452" height="600"></figure>
+    </div>
+    <p class="gallery-cap">Scroll for more photos.</p>
+  </div>
+
+  <section class="wrap">
+    <h2>The Opportunity</h2>
+    <p class="lede">A great buildable residential lot near Ocala, The Villages, and Summerfield — 0.77 acres (33,541 sqft) spanning 10 platted lots in Lake Weir Shores, Block B, Lots 81–90, with paved road frontage on SE 102nd Ct and electric available nearby.</p>
+    <p>Estimated new construction value is $300,000+. Well and septic are required. The parcel is vacant at close, with showings by appointment.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Deal Terms</h2>
+    <table class="terms">
+      <tbody>
+        <tr><th>Deal Type</th><td>Assignment of contract — Land</td></tr>
+        <tr><th>Asset Type</th><td>Land</td></tr>
+        <tr><th>Asking Price</th><td>$44,990</td></tr>
+        <tr><th>Earnest Money Deposit</th><td>$3,000 EMD</td></tr>
+        <tr><th>Closing</th><td>Close on or before Jan 16, 2027</td></tr>
+        <tr><th>Financing</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+        <tr><th>Parcel ID</th><td>4552-002-081</td></tr>
+        <tr><th>Lot Size</th><td>0.77 acres (33,541 sqft) — 10 platted lots (Lake Weir Shores Blk B, Lots 81–90)</td></tr>
+        <tr><th>Zoning</th><td>R1 (Single-Family Residential)</td></tr>
+        <tr><th>Flood Zone</th><td>Zone X (Not in a Flood Zone)</td></tr>
+        <tr><th>Road Access</th><td>Paved road frontage on SE 102nd Ct</td></tr>
+        <tr><th>Utilities</th><td>Electric available nearby; well and septic required</td></tr>
+        <tr><th>Occupancy / Access</th><td>Vacant at close &nbsp;|&nbsp; Showings by appointment</td></tr>
+        <tr><th>Est. New Construction Value</th><td>$300,000+</td></tr>
+        <tr><th>Location</th><td>Belleview, FL 34420 — Marion County (Lake Weir Shores)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap">
+    <h2>Supporting Land Comps</h2>
+    <p>Sales in Lake Weir Shores, Belleview FL 34420:</p>
+    <table class="comps">
+      <thead>
+        <tr>
+          <th>Comp</th>
+          <th>Size</th>
+          <th>Details</th>
+          <th>Sold</th>
+          <th>Per Acre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Best Comp (Same Street)</strong><br>SE 102nd Ct</td>
+          <td class="num">0.31 ac</td>
+          <td>Paved road, electric at lot, Zone X</td>
+          <td class="num">$30,000<br><span style="color:var(--ink-soft);font-size:0.82rem;">7/29/2026</span></td>
+          <td class="num">~$97K/acre</td>
+        </tr>
+        <tr>
+          <td><strong>Supporting Comp</strong><br>0 SE 100th Ave</td>
+          <td class="num">0.48 ac</td>
+          <td>&nbsp;</td>
+          <td class="num">$29,900<br><span style="color:var(--ink-soft);font-size:0.82rem;">8/7/2023</span></td>
+          <td class="num">~$62.3K/acre</td>
+        </tr>
+        <tr>
+          <td><strong>Supporting Comp</strong><br>TBD SE 101st Ave</td>
+          <td class="num">0.24 ac</td>
+          <td>&nbsp;</td>
+          <td class="num">$15,000<br><span style="color:var(--ink-soft);font-size:0.82rem;">8/15/2023</span></td>
+          <td class="num">~$62.5K/acre</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="comp-note">Subject is 2.5x the acreage of the best comp for under 1.5x the price.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Due Diligence</h2>
+    <ul class="clean">
+      <li>Buyer to verify all property details, zoning, and utility/well/septic requirements during due diligence.</li>
+      <li>Well and septic required; electric available nearby.</li>
+      <li>Parcel is vacant at close; showings by appointment.</li>
+      <li>This transaction is an assignment of contract — the underlying purchase contract is held by Suede Buffalo LLC.</li>
+    </ul>
+  </section>
+
+</main>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Ready to Move on This Lot?</h2>
+    <p>Call or text to confirm availability, request the full address, and review the assignment terms. Showings by appointment.</p>
+    <div class="cta-grid">
+      <div class="cta-item">
+        <p class="k">Call or Text</p>
+        <p class="v"><a href="tel:5206336437">520-633-6437</a></p>
+      </div>
+      <div class="cta-item">
+        <p class="k">Email</p>
+        <p class="v"><a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a></p>
+      </div>
+      <div class="cta-item">
+        <p class="k">Company</p>
+        <p class="v">Suede Buffalo LLC</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Suede Buffalo LLC</strong> &nbsp;·&nbsp; <a href="tel:5206336437" style="color:var(--ink-soft);">520-633-6437</a> &nbsp;·&nbsp; <a href="mailto:info@sendmybuyer.com" style="color:var(--ink-soft);">info@sendmybuyer.com</a></p>
+    <p class="disclosure">This is an assignment of contract. Suede Buffalo LLC is assigning its contractual right to purchase the property; the buyer contracts with Suede Buffalo LLC and not directly with the underlying property owner. All figures, comps, and estimates shown have not been independently verified by Suede Buffalo LLC and are provided for informational purposes only. Buyer to verify all property details, zoning, and utility/well/septic requirements during due diligence. Address available upon request.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
