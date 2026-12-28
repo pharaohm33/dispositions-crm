@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32.44 Acres — Goodlettsville, TN 37072 | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-2:#efe9dd;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfbf;
+    --accent:#7a5c34;
+    --accent-deep:#3f3222;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.62;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.serif{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:.005em;
+  }
+  h1{
+    font-size:clamp(2rem,5vw,3.1rem);
+    line-height:1.1;
+    margin:0 0 14px;
+  }
+  h2{
+    font-size:clamp(1.35rem,2.6vw,1.85rem);
+    line-height:1.2;
+    margin:0 0 18px;
+  }
+  h3{
+    font-size:1.05rem;
+    margin:0 0 8px;
+  }
+  p{margin:0 0 14px;}
+  a{color:var(--accent-deep);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .topbar-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 24px;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:14px;
+    padding-bottom:14px;
+    font-size:.82rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .brand{font-family:"Playfair Display",serif;font-size:1rem;letter-spacing:.04em;text-transform:none;color:var(--ink);}
+  .topbar a{text-decoration:none;color:var(--ink-soft);}
+  .topbar a:hover{color:var(--accent);}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:34px;}
+  .eyebrow{
+    font-size:.78rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+    font-weight:600;
+  }
+  .lede{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:62ch;
+  }
+  .locline{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--rule);
+    font-size:.95rem;
+    color:var(--ink-soft);
+  }
+  .locline strong{color:var(--ink);font-weight:600;}
+  .addr-note{
+    display:inline-block;
+    margin-top:8px;
+    font-size:.9rem;
+    color:var(--accent-deep);
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    padding:5px 11px;
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:34px;
+    margin-bottom:6px;
+    background:#fffdf8;
+    border:1px solid var(--rule);
+    border-left:4px solid var(--accent);
+    padding:26px 28px;
+  }
+  .price-label{
+    font-size:.76rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .price{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(2.1rem,5.4vw,3rem);
+    line-height:1;
+    margin:0 0 10px;
+    color:var(--ink);
+  }
+  .price-sub{
+    font-size:.98rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .price-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px 26px;
+    margin-top:22px;
+    padding-top:20px;
+    border-top:1px solid var(--rule);
+  }
+  .price-grid .k{
+    font-size:.74rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 4px;
+  }
+  .price-grid .v{
+    font-family:"Playfair Display",serif;
+    font-size:1.22rem;
+    margin:0;
+    color:var(--ink);
+  }
+  .price-grid .v small{font-family:"Inter",sans-serif;font-size:.82rem;color:var(--ink-soft);display:block;margin-top:2px;}
+
+  /* ---------- gallery ---------- */
+  .gallery-section{padding-top:34px;padding-bottom:10px;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:14px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+    width:min(78vw,460px);
+  }
+  .gallery img{
+    display:block;
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .gallery figcaption{
+    font-size:.78rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-top:8px;
+  }
+
+  /* ---------- generic section ---------- */
+  section{padding-top:40px;padding-bottom:40px;}
+  .rule-top{border-top:1px solid var(--rule);}
+
+  /* ---------- lists ---------- */
+  ul.clean{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:9px;
+    color:var(--ink-soft);
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:.68em;
+    width:7px;
+    height:1px;
+    background:var(--accent);
+  }
+  ul.clean li strong{color:var(--ink);font-weight:600;}
+
+  .cols{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:26px 40px;
+  }
+
+  /* ---------- tables ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.95rem;
+  }
+  caption{
+    text-align:left;
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    padding-bottom:10px;
+  }
+  th,td{
+    text-align:left;
+    padding:11px 12px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  thead th{
+    font-size:.74rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    border-bottom:1px solid var(--ink-soft);
+    white-space:nowrap;
+  }
+  tbody th{
+    font-weight:600;
+    color:var(--ink);
+    width:38%;
+  }
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .table-scroll{overflow-x:auto;}
+
+  /* ---------- callout ---------- */
+  .callout{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    padding:22px 24px;
+    margin-top:26px;
+  }
+  .callout p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    background:var(--accent-deep);
+    color:#f3ece0;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta h2{color:#fdf8ef;}
+  .cta p{color:#d9cfbe;}
+  .cta .contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+    margin-top:22px;
+    padding-top:22px;
+    border-top:1px solid rgba(243,236,224,.28);
+  }
+  .cta .contact a{
+    color:#fdf8ef;
+    text-decoration:none;
+    font-family:"Playfair Display",serif;
+    font-size:1.28rem;
+    border-bottom:1px solid rgba(253,248,239,.45);
+    padding-bottom:2px;
+  }
+  .cta .contact a:hover{border-bottom-color:#fdf8ef;}
+  .cta .contact .lbl{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:.72rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:#b8a98f;
+    margin-bottom:6px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--paper-2);
+    border-top:1px solid var(--rule);
+    padding-top:30px;
+    padding-bottom:38px;
+    font-size:.86rem;
+    color:var(--ink-soft);
+  }
+  footer p{margin-bottom:10px;}
+  footer .fine{font-size:.82rem;}
+
+  @media (max-width:600px){
+    .priceblock{padding:20px;}
+    .gallery img{height:220px;}
+    tbody th{width:46%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=014fcf26-a4f8-4be7-beb6-48e628cf33bf&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F014fcf26-a4f8-4be7-beb6-48e628cf33bf.html">Request the Address</a></div></noscript>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand">Suede Buffalo LLC</span>
+    <span>Contract Assignment &nbsp;·&nbsp; <a href="tel:5206336437">520-633-6437</a> &nbsp;·&nbsp; <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a></span>
+  </div>
+</div>
+
+<header class="wrap hero">
+  <p class="eyebrow">Nashville Area Land Opportunity &nbsp;·&nbsp; Contract Assignment</p>
+  <h1>32.44 Acres Across Two Parcels<br>Goodlettsville, Tennessee</h1>
+  <p class="lede">Rolling, wooded acreage with scenic views and privacy, offered as a combined two-parcel package in the Millersville area of Sumner County — about 20 minutes from downtown Nashville and with convenient access to I-65.</p>
+
+  <div class="locline">
+    <strong>Goodlettsville, TN 37072</strong> &nbsp;·&nbsp; Sumner County &nbsp;·&nbsp; Millersville Area &nbsp;·&nbsp; Pole Hill Rd corridor
+    <br>
+    <span class="addr-note">Address available upon request</span>
+  </div>
+
+  <div class="priceblock">
+    <p class="price-label">Asking Price — Both Parcels Together</p>
+    <p class="price">$485,000</p>
+    <p class="price-sub">About $14,951 per acre &nbsp;·&nbsp; Combined MLS asking price: $699,000 &nbsp;·&nbsp; <strong>$214,000 below combined list price</strong></p>
+
+    <div class="price-grid">
+      <div>
+        <p class="k">Total Acreage</p>
+        <p class="v">32.44 acres<small>Two separate parcels</small></p>
+      </div>
+      <div>
+        <p class="k">Price Per Acre</p>
+        <p class="v">$14,951<small>Under $15,000 per acre</small></p>
+      </div>
+      <div>
+        <p class="k">2025 Property Taxes</p>
+        <p class="v">$129.37<small>Per year, combined</small></p>
+      </div>
+      <div>
+        <p class="k">Flood Zone</p>
+        <p class="v">Zone X<small>Minimal mapped flood risk</small></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap gallery-section">
+  <div class="gallery">
+    <figure>
+      <img src="/deals/014fcf26-a4f8-4be7-beb6-48e628cf33bf/photos/1.webp" alt="Wooded acreage in Goodlettsville, Tennessee — parcel view" decoding="async" fetchpriority="high" width="600" height="600">
+      <figcaption>Goodlettsville, TN — 32.44 acres</figcaption>
+    </figure>
+    <figure>
+      <img src="/deals/014fcf26-a4f8-4be7-beb6-48e628cf33bf/photos/2.webp" alt="Rolling hills and wooded land in Sumner County, Tennessee" decoding="async" loading="lazy" width="600" height="600">
+      <figcaption>Rolling hills &amp; wooded acreage</figcaption>
+    </figure>
+    <figure>
+      <img src="/deals/014fcf26-a4f8-4be7-beb6-48e628cf33bf/photos/3.webp" alt="Scenic view across the Goodlettsville land parcels" decoding="async" loading="lazy" width="600" height="600">
+      <figcaption>Scenic views &amp; privacy</figcaption>
+    </figure>
+    <figure>
+      <img src="/deals/014fcf26-a4f8-4be7-beb6-48e628cf33bf/photos/4.webp" alt="Gravel road frontage on the Goodlettsville, TN acreage" decoding="async" loading="lazy" width="600" height="600">
+      <figcaption>Road frontage — Millersville area</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap rule-top">
+  <h2>Property Details</h2>
+  <div class="cols">
+    <div>
+      <ul class="clean">
+        <li><strong>32.44 acres</strong> across two separate parcels</li>
+        <li><strong>Parcel 121 100.02:</strong> 14.44 acres</li>
+        <li><strong>Parcel 121 097.03:</strong> 18 acres</li>
+        <li><strong>Zoning:</strong> Rural Residential / Estate Residential per available records</li>
+        <li><strong>County road frontage</strong> reported in MLS; exact footage and legal access to be verified</li>
+        <li><strong>Gravel road surface</strong> reported in MLS</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="clean">
+        <li><strong>Public electricity</strong> reported</li>
+        <li><strong>FEMA Flood Zone X:</strong> minimal mapped flood risk</li>
+        <li><strong>Rolling hills, wooded acreage, scenic views, and privacy</strong></li>
+        <li><strong>Currently classified as agricultural land</strong></li>
+        <li><strong>No existing structures</strong></li>
+        <li><strong>Water availability and septic feasibility</strong> to be verified</li>
+        <li><strong>Convenient access to I-65</strong>; about 20 minutes from downtown Nashville</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rule-top">
+  <h2>Low Holding Cost &amp; Area Highlights</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Verified &amp; Reported Figures</caption>
+      <tbody>
+        <tr>
+          <th scope="row">2025 Property Taxes</th>
+          <td>Ultra-low <strong>$129.37/year combined</strong> — $59.33 on Parcel 121 097.03 + $70.04 on Parcel 121 100.02 (agricultural classification)</td>
+        </tr>
+        <tr>
+          <th scope="row">FEMA Flood Zone</th>
+          <td>Verified Flood Zone X — minimal flood hazard, above 500-year flood level (FIRM Panel 47165C0264H, eff. 02/26/2021)</td>
+        </tr>
+        <tr>
+          <th scope="row">Confirmed Zoning</th>
+          <td>Estate Residential (121 100.02) &amp; Estate Residential / Rural Residential RR (121 097.03)</td>
+        </tr>
+        <tr>
+          <th scope="row">Sumner County Schools — Parcel 121 100.02</th>
+          <td>Madison Creek Elementary (2.6 mi), T.W. Hunter Middle (4.0 mi), and Beech Senior High (3.9 mi)</td>
+        </tr>
+        <tr>
+          <th scope="row">Sumner County Schools — Parcel 121 097.03</th>
+          <td>Millersville Elementary (0.9 mi), White House Middle (3.3 mi), and White House High (5.8 mi)</td>
+        </tr>
+        <tr>
+          <th scope="row">County Tax Records</th>
+          <td>List paved road type and no recorded mortgages</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap rule-top">
+  <h2>Potential Exit Strategies</h2>
+  <div class="cols">
+    <div>
+      <ul class="clean">
+        <li>Residential subdivision</li>
+        <li>Luxury estate homes</li>
+        <li>Custom-home development</li>
+        <li>Private family compound</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="clean">
+        <li>Recreational acreage</li>
+        <li>Long-term land investment</li>
+        <li>Potential subdivision into smaller estate lots, subject to approvals</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rule-top">
+  <h2>Supporting Land Comps</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Comparable Acreage Sales &amp; Active Listings</caption>
+      <thead>
+        <tr>
+          <th scope="col">Location</th>
+          <th scope="col" class="num">Acres</th>
+          <th scope="col" class="num">Price</th>
+          <th scope="col">Status / Date</th>
+          <th scope="col" class="num">Per Acre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Crocker Springs Rd, Goodlettsville</td>
+          <td class="num">21.80</td>
+          <td class="num">$407,000</td>
+          <td>Sold — Oct 2026</td>
+          <td class="num">$18,670</td>
+        </tr>
+        <tr>
+          <td>Hitt Ln, Goodlettsville</td>
+          <td class="num">25.32</td>
+          <td class="num">$487,500</td>
+          <td>Sold — Jan 2026</td>
+          <td class="num">$19,254</td>
+        </tr>
+        <tr>
+          <td>Hogans Branch Rd, Hendersonville</td>
+          <td class="num">11.01</td>
+          <td class="num">$240,000</td>
+          <td>Sold — Jul 2026</td>
+          <td class="num">$21,798</td>
+        </tr>
+        <tr>
+          <td>Union Hill Rd, Goodlettsville</td>
+          <td class="num">16.54</td>
+          <td class="num">$435,000</td>
+          <td>Sold — Aug 2024</td>
+          <td class="num">$26,300</td>
+        </tr>
+        <tr>
+          <td>Dry Creek Rd, Goodlettsville</td>
+          <td class="num">18.78</td>
+          <td class="num">$435,000</td>
+          <td>Active</td>
+          <td class="num">$23,163</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap rule-top">
+  <h2>Deal Terms</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Assignment of Contract</caption>
+      <tbody>
+        <tr>
+          <th scope="row">Deal Type</th>
+          <td>Assignment of contract — land</td>
+        </tr>
+        <tr>
+          <th scope="row">Asset Type</th>
+          <td>Land (unimproved acreage, no existing structures)</td>
+        </tr>
+        <tr>
+          <th scope="row">Asking Price</th>
+          <td><strong>$485,000</strong> for both parcels together (about $14,951 per acre)</td>
+        </tr>
+        <tr>
+          <th scope="row">Combined MLS Asking Price</th>
+          <td>$699,000 — a $214,000 discount to combined list price</td>
+        </tr>
+        <tr>
+          <th scope="row">Acreage</th>
+          <td>32.44 acres total — Parcel 121 100.02 (14.44 acres) + Parcel 121 097.03 (18 acres)</td>
+        </tr>
+        <tr>
+          <th scope="row">Financing</th>
+          <td>Investment Loan (e.g., hard money, bridge, DSCR, new construction loan)</td>
+        </tr>
+        <tr>
+          <th scope="row">Location</th>
+          <td>Goodlettsville, TN 37072 — Sumner County, Millersville area</td>
+        </tr>
+        <tr>
+          <th scope="row">Address</th>
+          <td>Address available upon request</td>
+        </tr>
+        <tr>
+          <th scope="row">2025 Taxes</th>
+          <td>$129.37/year combined ($59.33 on Parcel 121 097.03 + $70.04 on Parcel 121 100.02; agricultural classification)</td>
+        </tr>
+        <tr>
+          <th scope="row">Zoning</th>
+          <td>Estate Residential (121 100.02) &amp; Estate Residential / Rural Residential RR (121 097.03)</td>
+        </tr>
+        <tr>
+          <th scope="row">Flood Zone</th>
+          <td>FEMA Zone X — minimal flood hazard, above 500-year flood level (FIRM Panel 47165C0264H, eff. 02/26/2021)</td>
+        </tr>
+        <tr>
+          <th scope="row">Utilities</th>
+          <td>Public electricity reported; water availability and septic feasibility to be verified</td>
+        </tr>
+        <tr>
+          <th scope="row">Access</th>
+          <td>County road frontage reported in MLS; gravel road surface reported; exact footage and legal access to be verified</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>An excellent opportunity for developers, builders, and land investors</strong> looking to secure substantial acreage near Nashville at under $15,000 per acre. Both parcels are offered together at $485,000.</p>
+    <p>Buyer to independently verify zoning, density, road frontage, easements, utilities, soil suitability, and development feasibility.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Interested in This 32.44-Acre Package?</h2>
+    <p>This is an assignment of contract offered by Suede Buffalo LLC. Reach out for the full address, parcel documentation, and next steps — we handle the contract assignment directly with you.</p>
+    <div class="contact">
+      <div>
+        <span class="lbl">Call or Text</span>
+        <a href="tel:5206336437">520-633-6437</a>
+      </div>
+      <div>
+        <span class="lbl">Email</span>
+        <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Suede Buffalo LLC</strong> &nbsp;·&nbsp; <a href="tel:5206336437">520-633-6437</a> &nbsp;·&nbsp; <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a></p>
+    <p class="fine">This offering is an assignment of contract. Suede Buffalo LLC is not the record owner of the subject property and does not represent the underlying seller; all inquiries are handled through Suede Buffalo LLC. Figures, acreage, zoning, tax amounts, flood zone data, school distances, and comparable sales are provided for informational purposes and have not been independently verified by Suede Buffalo LLC. Buyer to independently verify zoning, density, road frontage, easements, utilities, soil suitability, and development feasibility. Address available upon request.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
