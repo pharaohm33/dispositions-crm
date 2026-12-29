@@ -55,7 +55,7 @@
       "group": "Contact numbers",
       "check": "offline",
       "title": "Public pages carry only the admin's phone number",
-      "why": "Every phone number a buyer sees is either the admin's or a rep's own. The admin's number is the default on every public page. A rep's number appears only on that rep's own page for a deal (the ?r=<id> link): the rep adds their own number and their own fee in the app, builds that page, and sends it to their own buyers. Nobody else's number (a seller's, a poster's, another company's) may be in a page.",
+      "why": "Every phone number a buyer sees is either the admin's or a rep's own. The admin's number is the default on every public page. A rep's number appears only on that rep's own page for a deal (the ?r=<id> link): the rep adds their own number and their own fee in the app, builds that page, and sends it to their own buyers. Nobody else's number (a seller's, a poster's, another company's) may be in a page. A number in a page's Parcel ID or APN row is a parcel number, not a phone number, and is not counted.",
       "where": "deals/*.html, index.html, privacy/, terms/ (allowed list: allowed_public_phones)"
     },
     {

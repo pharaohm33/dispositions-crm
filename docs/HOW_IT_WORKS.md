@@ -75,7 +75,7 @@ Rules the agent follows:
 1. **The admin's contact.** Company Suede Buffalo LLC, number 520-633-6437, email info@sendmybuyer.com. It is the default on every public deal page and in every deal description. The agent replaces a source poster's number and email when it imports a deal, and a list of source-poster names (`forbidden_contact_names` in `rules/site_rules.json`) is checked everywhere; add a name there whenever a new source company is imported.
 2. **A rep's own number, on that rep's own page.** A rep adds their own name, number, email and **their own fee** in the app and builds a rep page for a deal (the deal link ending in `?r=<id>`). The rep sends that link to their own buyers. The page raises each price by the rep's fee and swaps in the rep's contact. If the rep deletes the page, visitors see a "no longer active" notice, never the admin's contact.
 
-No other contact (a seller's, a poster's, another company's) may be in a page or a description.
+No other contact (a seller's, a poster's, another company's) may be in a page or a description. The digits in a page's Parcel ID or APN row are a parcel number, not a phone number, so the check skips that row only (PHONE-1).
 
 **In the browser agent:** the SendMyBuyer tab's Settings come pre-filled with the admin's contact info (company, contact person, phone, email) and apply to every deal it adds, in the deal's fields and in the description text. Any box can be changed, and a changed set can be saved as a named **contact template** and picked later; a blank box falls back to the admin's value, and a link can never be saved as contact info. `tools/rules_check.py` fails the push if one is in a public file; `tools/live_check.py` fails if one is on an active deal.
 

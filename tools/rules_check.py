@@ -254,6 +254,8 @@ def model_fallback():
 
 
 PHONE_RX = re.compile(r"(?<![\w-])(?:\+?1[\s.\-]?)?\(?(\d{3})\)?[\s.\-]?(\d{3})[\s.\-]?(\d{4})(?![\w-])")
+# A page's parcel number row is often 10 bare digits: it is not a phone number (PHONE-1).
+PARCEL_ROW_RX = re.compile(r"<th>\s*(?:Parcel ID|APN)\s*</th>\s*<td>[\d.\- ]*</td>")
 
 
 @rule("LEAK-6")
@@ -286,7 +288,7 @@ def only_admin_phone():
     bad = []
     files = ["index.html", "privacy/index.html", "terms/index.html"] + ["deals/" + f for f in deal_pages()]
     for f in files:
-        text = re.sub(r"<script.*?</script>|<style.*?</style>", "", read(f), flags=re.S)
+        text = PARCEL_ROW_RX.sub("", re.sub(r"<script.*?</script>|<style.*?</style>", "", read(f), flags=re.S))
         for m in PHONE_RX.finditer(text):
             digits = "".join(m.groups())
             if digits in allowed or digits[:3] == "555" or digits[3:6] == "555":      # the admin's number, or an obvious placeholder like 555-123-4567
