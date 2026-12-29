@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-19 (Land) — 0.42-Acre Hillside Lot in Ridgeview Estates, Prescott, AZ | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-2:#efe9dd;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfbf;
+    --accent:#7a5c3a;
+    --accent-deep:#3d2f22;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.serif{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:0 0 12px;}
+  h2{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.2;margin:0 0 14px;}
+  h3{font-size:1.05rem;margin:0 0 6px;}
+  p{margin:0 0 14px;}
+  a{color:var(--accent-deep);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 20px;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.05rem;
+    font-weight:700;
+    letter-spacing:0.01em;
+  }
+  .brand span{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.68rem;
+    font-weight:500;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .topbar-contact{
+    font-size:0.85rem;
+    letter-spacing:0.02em;
+    color:var(--ink-soft);
+  }
+  .topbar-contact a{text-decoration:none;border-bottom:1px solid var(--rule);}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:0.72rem;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  .location{
+    font-size:0.95rem;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .address-note{
+    font-size:0.88rem;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin:0 0 26px;
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--rule);
+    padding-top:22px;
+    padding-bottom:22px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px 40px;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  .price{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(2.2rem,6vw,3.2rem);
+    line-height:1;
+    font-weight:700;
+  }
+  .price-label{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.7rem;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .price-meta{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    text-align:right;
+    line-height:1.5;
+  }
+  .price-meta strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- gallery ---------- */
+  .gallery{padding-top:34px;padding-bottom:6px;}
+  .gallery-scroll{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery-scroll img{
+    flex:0 0 auto;
+    width:min(78vw,420px);
+    height:280px;
+    object-fit:cover;
+    border-radius:3px;
+    scroll-snap-align:start;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+  }
+  .gallery-hint{
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding-top:40px;padding-bottom:8px;}
+  .rule{
+    border:0;
+    border-top:1px solid var(--rule);
+    margin:0;
+  }
+  .lede{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- tables ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.94rem;
+  }
+  caption{
+    text-align:left;
+    font-size:0.72rem;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    padding-bottom:10px;
+  }
+  th,td{
+    text-align:left;
+    padding:11px 12px 11px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  th{
+    width:38%;
+    font-weight:600;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  td{color:var(--ink);}
+  tr:last-child th, tr:last-child td{border-bottom:0;}
+
+  /* ---------- plan set list ---------- */
+  .planlist{
+    list-style:none;
+    margin:0;
+    padding:0;
+    counter-reset:sheet;
+  }
+  .planlist li{
+    border-bottom:1px solid var(--rule);
+    padding:14px 0;
+    display:flex;
+    gap:16px;
+    align-items:baseline;
+  }
+  .planlist li:last-child{border-bottom:0;}
+  .planlist .num{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--accent);
+    flex:0 0 34px;
+  }
+  .planlist .body strong{display:block;font-weight:600;margin-bottom:2px;}
+
+  /* ---------- utility / access blocks ---------- */
+  .factlist{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .factlist li{
+    padding:12px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:0.95rem;
+  }
+  .factlist li:last-child{border-bottom:0;}
+  .factlist b{font-weight:600;}
+
+  /* ---------- comps ---------- */
+  .comps th{width:auto;}
+  .comps td, .comps th{white-space:nowrap;}
+  .comps td:first-child{white-space:normal;}
+
+  /* ---------- notes ---------- */
+  .notes{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--accent);
+    padding:22px 24px;
+    border-radius:2px;
+  }
+  .notes p:last-child{margin-bottom:0;}
+  .notes ul{margin:0 0 14px;padding-left:20px;}
+  .notes li{margin-bottom:8px;}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    margin-top:52px;
+    background:var(--accent-deep);
+    color:#f3ece1;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta h2{color:#fff;margin-bottom:10px;}
+  .cta p{color:#d9cdbb;max-width:56ch;}
+  .cta .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+    margin-top:24px;
+    align-items:center;
+  }
+  .cta a{
+    color:#fff;
+    text-decoration:none;
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.35rem;
+    border-bottom:1px solid rgba(255,255,255,0.35);
+    padding-bottom:2px;
+  }
+  .cta .cta-label{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.68rem;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#b9a88f;
+    margin-bottom:6px;
+  }
+  .cta .company{
+    font-family:"Inter",sans-serif;
+    font-size:0.9rem;
+    color:#d9cdbb;
+    margin-top:26px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--paper-2);
+    border-top:1px solid var(--rule);
+    padding-top:30px;
+    padding-bottom:40px;
+    font-size:0.82rem;
+    color:var(--ink-soft);
+  }
+  footer p{margin:0 0 10px;}
+
+  @media (max-width:640px){
+    .price-meta{text-align:left;}
+    .gallery-scroll img{height:220px;}
+    th{width:44%;}
+    .comps td, .comps th{white-space:normal;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=2957a713-671c-458e-8145-09e058b61210&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F2957a713-671c-458e-8145-09e058b61210.html">Request the Address</a></div></noscript>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">Suede Buffalo LLC<span>Wholesale Assignment</span></div>
+    <div class="topbar-contact">
+      Call or text <a href="tel:520-633-6437">520-633-6437</a> &nbsp;·&nbsp;
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <p class="eyebrow">Deal AZ-19 (Land) &nbsp;·&nbsp; Assignment of Contract</p>
+  <h1>0.42-Acre Hillside Lot in Ridgeview Estates</h1>
+  <p class="location">Prescott, Yavapai County, Arizona 86305</p>
+  <p class="address-note">Address available upon request.</p>
+
+  <div class="priceblock">
+    <div>
+      <span class="price-label">Asking Price</span>
+      <div class="price">$39,500</div>
+    </div>
+    <div class="price-meta">
+      <strong>0.42 acres</strong> (approx. 18,295 sq ft)<br>
+      Vacant residential lot &nbsp;·&nbsp; APN 116-27-037<br>
+      Zoning shown on 2021 plans: SF-18
+    </div>
+  </div>
+</header>
+
+<section class="gallery wrap">
+  <div class="gallery-scroll">
+    <img src="/deals/2957a713-671c-458e-8145-09e058b61210/photos/1.webp" alt="Hillside lot in Ridgeview Estates, Prescott, Arizona — photo 1" decoding="async" fetchpriority="high" width="800" height="600">
+    <img src="/deals/2957a713-671c-458e-8145-09e058b61210/photos/2.webp" alt="Hillside lot in Ridgeview Estates, Prescott, Arizona — photo 2" decoding="async" loading="lazy" width="800" height="600">
+    <img src="/deals/2957a713-671c-458e-8145-09e058b61210/photos/3.webp" alt="Hillside lot in Ridgeview Estates, Prescott, Arizona — photo 3" decoding="async" loading="lazy" width="576" height="432">
+    <img src="/deals/2957a713-671c-458e-8145-09e058b61210/photos/4.webp" alt="Hillside lot in Ridgeview Estates, Prescott, Arizona — photo 4" decoding="async" loading="lazy" width="576" height="432">
+    <img src="/deals/2957a713-671c-458e-8145-09e058b61210/photos/5.webp" alt="Hillside lot in Ridgeview Estates, Prescott, Arizona — photo 5" decoding="async" loading="lazy" width="576" height="432">
+    <img src="/deals/2957a713-671c-458e-8145-09e058b61210/photos/6.webp" alt="Hillside lot in Ridgeview Estates, Prescott, Arizona — photo 6" decoding="async" loading="lazy" width="576" height="432">
+  </div>
+  <p class="gallery-hint">Scroll for more photos</p>
+</section>
+
+<section class="wrap">
+  <hr class="rule">
+  <h2 style="margin-top:34px;">About the Property</h2>
+  <p class="lede">Build your custom home or next spec home on this 0.42-acre hillside lot surrounded by native trees, with mountain and valley views in Prescott, Arizona. The lot comes with a five-sheet civil engineering plan set, signed and sealed in November 2021, for a proposed single-family home with an attached garage. These plans give a builder a head start on planning site work, estimating costs, and bidding the project.</p>
+</section>
+
+<section class="wrap">
+  <h2>Deal Terms</h2>
+  <table>
+    <caption>Assignment of Contract — Key Figures</caption>
+    <tbody>
+      <tr><th>Deal Code</th><td>AZ-19 (Land)</td></tr>
+      <tr><th>Asset Type</th><td>Land</td></tr>
+      <tr><th>Deal Type</th><td>Land — assignment of contract</td></tr>
+      <tr><th>Asking Price</th><td>$39,500</td></tr>
+      <tr><th>Lot Size</th><td>0.42 acres (approx. 18,295 sq ft)</td></tr>
+      <tr><th>Location</th><td>Ridgeview Estates, Prescott, Yavapai County, Arizona 86305</td></tr>
+      <tr><th>APN</th><td>116-27-037</td></tr>
+      <tr><th>Legal Description</th><td>Lot 37, Ridgeview Estates, Book 27 of Maps, Page 65</td></tr>
+      <tr><th>Zoning</th><td>SF-18 (as shown on 2021 plans)</td></tr>
+      <tr><th>Financing</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+      <tr><th>Condition</th><td>Sold as-is</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="wrap">
+  <h2>Five-Sheet Engineering Plan Set</h2>
+  <p>Signed and sealed November 2021, for a proposed single-family home with an attached garage.</p>
+  <ol class="planlist">
+    <li>
+      <span class="num">1</span>
+      <span class="body"><strong>Utility Plan / Notes</strong>Utility service layout, site information, construction notes, and excavation quantities.</span>
+    </li>
+    <li>
+      <span class="num">2</span>
+      <span class="body"><strong>Grading Plan</strong>Existing and proposed contours and a designed building pad, set at elevation 5520 with a finished floor elevation of 5521.</span>
+    </li>
+    <li>
+      <span class="num">3</span>
+      <span class="body"><strong>Wall Elevation Profiles</strong>Retaining wall and building stem wall profiles.</span>
+    </li>
+    <li>
+      <span class="num">4</span>
+      <span class="body"><strong>Driveway and Site Sections</strong>Driveway profile and cross-section showing cut, fill, and rock cutting.</span>
+    </li>
+    <li>
+      <span class="num">5</span>
+      <span class="body"><strong>3D Model Views</strong>Four 3D views of the proposed site design.</span>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>Utilities</h2>
+  <ul class="factlist">
+    <li><b>Water:</b> Plans specify a 1/2-inch water service through the City of Prescott.</li>
+    <li><b>Sewer:</b> Plans specify a 4-inch sewer service with two-way cleanouts and backflow prevention. The subdivision has a recorded sewer service agreement with the City of Prescott.</li>
+    <li><b>Electric, gas, cable, and telephone:</b> Utility lines run along the road near the lot; plans specify underground electric, cable, gas, and telephone service.</li>
+    <li><b>Connections:</b> The builder should contact the City of Prescott and applicable utility providers for service connections; confirm current availability and costs.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>Access</h2>
+  <ul class="factlist">
+    <li>Access from Ewin Drive via a shared private driveway serving Lots 37, 38, and 39.</li>
+    <li>Recorded easements across Lots 38 and 39 provide ingress, egress, and utilities.</li>
+    <li>A recorded road maintenance agreement divides repair and maintenance costs equally among the three lots.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>Nearby Prescott Land Sales</h2>
+  <table class="comps">
+    <caption>Comparable Vacant Land Sales</caption>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Size</th>
+        <th>Sold</th>
+        <th>Date</th>
+        <th>Distance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>370 Milky Way</td><td>0.42 ac</td><td>$55,000</td><td>September 2025</td><td>1.14 mi</td></tr>
+      <tr><td>374 Milky Way</td><td>0.53 ac</td><td>$57,500</td><td>September 2025</td><td>1.13 mi</td></tr>
+      <tr><td>377 Trailwood Dr</td><td>0.41 ac</td><td>$57,500</td><td>September 2025</td><td>1.13 mi</td></tr>
+      <tr><td>2265 Sandia Dr</td><td>0.56 ac</td><td>$67,000</td><td>October 2026</td><td>0.93 mi</td></tr>
+      <tr><td>1568 Standing Eagle Dr</td><td>0.63 ac</td><td>$52,500</td><td>April 2026</td><td>1.98 mi</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="wrap">
+  <h2>Buyer Notes</h2>
+  <div class="notes">
+    <ul>
+      <li>The lot is sloping and the 2021 plans call for substantial excavation (1,314 cubic yards of cut) and retaining walls.</li>
+      <li>Plans are provided for reference; they were prepared from an 8th-draft drawing file and do not establish that permits were issued.</li>
+      <li>Verify plans, current approvals, and site costs with the City of Prescott.</li>
+      <li>The subdivision has recorded CC&amp;Rs and the Ridgeview Estates Owners' Association, including architectural review, a minimum home size, and garage requirements.</li>
+      <li>The 2021 grading plan states the property is not in or near a FEMA designated flood hazard area.</li>
+      <li>Sold as-is. Buyer to verify all information, including title, zoning, utilities, and buildability.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Interested in This Lot?</h2>
+    <p>This is an assignment of contract — Suede Buffalo LLC is assigning its purchase contract on this property. Reach out for the full address, the five-sheet plan set, and assignment terms.</p>
+    <div class="contact-row">
+      <div>
+        <span class="cta-label">Call or text</span>
+        <a href="tel:520-633-6437">520-633-6437</a>
+      </div>
+      <div>
+        <span class="cta-label">Email</span>
+        <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+      </div>
+    </div>
+    <p class="company">Suede Buffalo LLC</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>This is an assignment of contract. Suede Buffalo LLC is assigning its contract position on this property; the underlying property owner's contract is credited and remains the basis of the assignment. All figures, plans, and property details are provided for informational purposes and have not been independently verified by Suede Buffalo LLC. Buyer to verify all information, including title, zoning, utilities, and buildability.</p>
+    <p>Suede Buffalo LLC &nbsp;·&nbsp; 520-633-6437 &nbsp;·&nbsp; info@sendmybuyer.com</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
