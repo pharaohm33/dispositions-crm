@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL-12 (SFH) — Bradenton, FL 34205 | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f3ec;
+    --paper-2:#efe8dc;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d8cfc0;
+    --accent:#8a5a2b;
+    --accent-soft:#b98a55;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.serif{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  h1{
+    font-size:clamp(2rem,5vw,3.1rem);
+    line-height:1.08;
+    margin:0 0 10px;
+  }
+  h2{
+    font-size:clamp(1.4rem,2.6vw,1.9rem);
+    line-height:1.2;
+    margin:0 0 18px;
+  }
+  h3{
+    font-size:1.1rem;
+    margin:0 0 8px;
+  }
+  p{margin:0 0 14px;}
+  a{color:var(--accent);}
+
+  /* ---------- header ---------- */
+  .masthead{
+    border-bottom:1px solid var(--rule);
+    padding-top:22px;
+    padding-bottom:22px;
+  }
+  .masthead-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .dealcode{
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:0.76rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  .location{
+    font-size:0.98rem;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .address-note{
+    font-size:0.9rem;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin:0 0 26px;
+  }
+  .lede{
+    font-size:1.06rem;
+    color:var(--ink-soft);
+    max-width:62ch;
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:30px;
+    margin-bottom:8px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    padding:26px 28px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:22px 28px;
+  }
+  .priceblock .cell .label{
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .priceblock .cell .value{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.75rem;
+    line-height:1.1;
+    margin:0;
+  }
+  .priceblock .cell .value.small{
+    font-size:1.25rem;
+  }
+  .priceblock .cell .sub{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    margin:4px 0 0;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-section{padding-top:44px;padding-bottom:8px;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery img{
+    flex:0 0 auto;
+    height:300px;
+    width:auto;
+    max-width:82vw;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    border-radius:2px;
+    scroll-snap-align:start;
+    background:var(--paper-2);
+  }
+  .gallery-hint{
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding-top:46px;}
+  .rule{
+    border:0;
+    border-top:1px solid var(--rule);
+    margin:0;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .section-head h2{margin:0;}
+
+  /* ---------- facts table ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.95rem;
+  }
+  .facts th,
+  .facts td{
+    text-align:left;
+    padding:11px 14px 11px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  .facts th{
+    width:38%;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .facts td{font-weight:500;}
+
+  /* ---------- condition list ---------- */
+  ul.clean{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:10px;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:7px;
+    height:7px;
+    background:var(--accent-soft);
+    border-radius:50%;
+  }
+
+  /* ---------- comps ---------- */
+  .comp-group{margin-bottom:34px;}
+  .comp-group h3{
+    font-size:0.82rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-family:"Inter",sans-serif;
+    font-weight:600;
+    margin:0 0 12px;
+  }
+  .comp{
+    border-top:1px solid var(--rule);
+    padding:16px 0;
+  }
+  .comp:last-child{border-bottom:1px solid var(--rule);}
+  .comp-top{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 16px;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:6px;
+  }
+  .comp-title{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.12rem;
+    font-weight:600;
+  }
+  .comp-price{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.12rem;
+    font-weight:600;
+    color:var(--accent);
+    white-space:nowrap;
+  }
+  .comp-meta{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+  .comp-note{
+    font-size:0.92rem;
+    margin:0;
+  }
+  .tag{
+    display:inline-block;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    border:1px solid var(--accent-soft);
+    color:var(--accent);
+    padding:2px 8px;
+    border-radius:2px;
+    margin-right:8px;
+    vertical-align:middle;
+  }
+  .note-block{
+    background:var(--paper-2);
+    border-left:3px solid var(--accent-soft);
+    padding:16px 20px;
+    font-size:0.95rem;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    margin-top:56px;
+    margin-bottom:0;
+    background:#221e19;
+    color:#f3ece1;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .cta h2{color:#f7f3ec;}
+  .cta p{color:#cfc5b6;}
+  .cta .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px 32px;
+    margin-top:26px;
+  }
+  .cta .contact-item .label{
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#a99b86;
+    margin:0 0 6px;
+  }
+  .cta .contact-item a,
+  .cta .contact-item .plain{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.3rem;
+    color:#f7f3ec;
+    text-decoration:none;
+    border-bottom:1px solid rgba(247,243,236,0.35);
+    padding-bottom:2px;
+  }
+  .cta .contact-item a:hover{border-bottom-color:#f7f3ec;}
+
+  /* ---------- footer ---------- */
+  footer{
+    padding-top:34px;
+    padding-bottom:52px;
+    font-size:0.84rem;
+    color:var(--ink-soft);
+  }
+  footer p{margin:0 0 10px;}
+  footer .disclaimer{
+    border-top:1px solid var(--rule);
+    padding-top:18px;
+    margin-top:18px;
+  }
+
+  @media (max-width:600px){
+    .gallery img{height:220px;}
+    .priceblock{padding:20px;}
+    .facts th{width:44%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=35993ba1-117a-46b7-80a5-428c8cbfc3a6&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2F35993ba1-117a-46b7-80a5-428c8cbfc3a6.html">Request the Address</a></div></noscript>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="brand">Suede Buffalo LLC</div>
+    <div class="dealcode">Deal FL-12 (SFH) &middot; Assignment of Contract</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Fix and Flip &middot; Buy and Hold</p>
+      <h1>Poinciana Park Fixer-Upper<br>Bradenton, Florida</h1>
+      <p class="location">Bradenton, FL 34205 &middot; Poinciana Park &middot; Manatee County</p>
+      <p class="address-note">Address available upon request.</p>
+      <p class="lede">A single-story wood-frame home in Poinciana Park with 2 bedrooms, a bonus room previously used as a bedroom, and 1 bathroom. The home has a carport with an attached laundry room and sits on a 9,165 sqft lot near Manatee High School, shopping, dining, and medical facilities. An opportunity to renovate and flip or hold as a rental.</p>
+
+      <div class="priceblock">
+        <div class="cell">
+          <p class="label">Asking Price</p>
+          <p class="value">$169,990</p>
+        </div>
+        <div class="cell">
+          <p class="label">ARV</p>
+          <p class="value">$290,000</p>
+        </div>
+        <div class="cell">
+          <p class="label">Rehab Estimate</p>
+          <p class="value">$30,000</p>
+        </div>
+        <div class="cell">
+          <p class="label">Deal Type</p>
+          <p class="value small">Assignment of Contract</p>
+          <p class="sub">Fix and Flip &middot; Buy and Hold</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Photo Gallery</h2>
+      </div>
+      <div class="gallery">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/1.webp" alt="Exterior view of the single-family home in Poinciana Park, Bradenton, FL" decoding="async" fetchpriority="high" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/2.webp" alt="Front elevation and carport of the Bradenton home" decoding="async" loading="lazy" width="800" height="600">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/3.webp" alt="Living area interior with walls in need of repair and paint" decoding="async" loading="lazy" width="450" height="600">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/4.webp" alt="Interior room of the 1,140 sqft home" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/5.webp" alt="Bedroom interior in the Bradenton property" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/6.webp" alt="Bonus room previously used as a bedroom" decoding="async" loading="lazy" width="450" height="600">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/7.webp" alt="Older bathroom in the home" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/8.webp" alt="Kitchen area of the fixer-upper" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/9.webp" alt="Attached laundry room off the carport" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/10.webp" alt="Interior hallway and doorway" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/11.webp" alt="Second bedroom interior" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/12.webp" alt="Interior detail showing condition of walls" decoding="async" loading="lazy" width="450" height="600">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/13.webp" alt="Backyard with tree debris and cleanup needed" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/14.webp" alt="Rear yard view of the 9,165 sqft lot" decoding="async" loading="lazy" width="450" height="600">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/15.webp" alt="Side yard and mature trees on the property" decoding="async" loading="lazy" width="450" height="600">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/16.webp" alt="Carport and driveway area" decoding="async" loading="lazy" width="576" height="576">
+        <img src="/deals/35993ba1-117a-46b7-80a5-428c8cbfc3a6/photos/17.webp" alt="Additional exterior view of the Bradenton home" decoding="async" loading="lazy" width="450" height="600">
+      </div>
+      <p class="gallery-hint">Scroll horizontally to view all photos.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head" style="margin-top:34px;">
+        <h2>Property Facts</h2>
+      </div>
+      <table class="facts">
+        <tbody>
+          <tr><th>Asset Type</th><td>Single Family</td></tr>
+          <tr><th>Bedrooms</th><td>2 bed + bonus room (previously used as a bedroom)</td></tr>
+          <tr><th>Bathrooms</th><td>1 bath</td></tr>
+          <tr><th>Living Area</th><td>1,140 sqft</td></tr>
+          <tr><th>Year Built</th><td>1953</td></tr>
+          <tr><th>Construction</th><td>Wood frame</td></tr>
+          <tr><th>Parking</th><td>Carport</td></tr>
+          <tr><th>Lot Size</th><td>9,165 sqft (approx. 0.21 acre)</td></tr>
+          <tr><th>Neighborhood</th><td>Poinciana Park</td></tr>
+          <tr><th>County</th><td>Manatee County</td></tr>
+          <tr><th>Parcel ID</th><td>4180400006</td></tr>
+          <tr><th>Zoning</th><td>Single-family residential (R-1)</td></tr>
+          <tr><th>Flood Zone</th><td>Flood Zone X</td></tr>
+          <tr><th>Occupancy</th><td>Currently owner-occupied; vacant at close</td></tr>
+          <tr><th>Financing</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head" style="margin-top:34px;">
+        <h2>Condition &amp; Major Items</h2>
+      </div>
+      <ul class="clean">
+        <li><strong>Roof:</strong> 2019, shingle</li>
+        <li><strong>HVAC:</strong> newer unit installed recently; central air</li>
+        <li><strong>Electrical and plumbing:</strong> reported in good condition</li>
+        <li><strong>Photos show:</strong> interior walls in need of repair and paint, an older bathroom, and tree debris and cleanup needed in the backyard</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head" style="margin-top:34px;">
+        <h2>Access &amp; Closing</h2>
+      </div>
+      <table class="facts">
+        <tbody>
+          <tr><th>Access</th><td>By appointment only</td></tr>
+          <tr><th>Possession</th><td>Delivered vacant at close</td></tr>
+          <tr><th>Closing Deadline</th><td>Close on or before January 25, 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head" style="margin-top:34px;">
+        <h2>Supporting ARV Comps</h2>
+      </div>
+      <p>All comps below are in Bradenton, FL 34205, were built within 10 years of the subject (1943&ndash;1963), and are within 250 sqft of its living area (890&ndash;1,390 sqft). Distances are approximate.</p>
+
+      <div class="comp-group">
+        <h3>Best Comps</h3>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title"><span class="tag">Best</span>Renovated &middot; 16th Ave W</div>
+            <div class="comp-price">Sold $299,999</div>
+          </div>
+          <p class="comp-meta">Sold 04/24/2026 &middot; 3 bed / 1 bath &middot; 1,038 sqft &middot; built 1954 &middot; wood frame &middot; 0.04 mi</p>
+          <p class="comp-note">Same street and same lot size; new flooring throughout, modern kitchen, renovated bath.</p>
+        </div>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title"><span class="tag">Best</span>Renovated &middot; 28th St W</div>
+            <div class="comp-price">Sold $315,000</div>
+          </div>
+          <p class="comp-meta">Sold 04/20/2026 &middot; 3 bed / 1 bath &middot; 1,114 sqft &middot; built 1951 &middot; 0.17 mi</p>
+          <p class="comp-note">Completely renovated; custom kitchen cabinets, quartz countertops, renovated bath, designer flooring, 2022 roof.</p>
+        </div>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title"><span class="tag">Best</span>Renovated &middot; 27th St W</div>
+            <div class="comp-price">Sold $308,000</div>
+          </div>
+          <p class="comp-meta">Sold 05/20/2026 &middot; 3 bed / 1 bath &middot; 1,042 sqft &middot; built 1958 &middot; 0.35 mi</p>
+          <p class="comp-note">Remodeled kitchen, refreshed bath, upgraded flooring, 2020 roof, 2023 HVAC.</p>
+        </div>
+      </div>
+
+      <div class="comp-group">
+        <h3>Supporting Comps</h3>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title"><span class="tag">Supporting</span>Renovated &middot; 21st Ave Dr W</div>
+            <div class="comp-price">Sold $335,000</div>
+          </div>
+          <p class="comp-meta">Sold 04/10/2026 &middot; 3 bed / 2 bath &middot; 1,184 sqft &middot; built 1959 &middot; 0.33 mi</p>
+          <p class="comp-note">Renovated kitchen, both bathrooms remodeled, 2024 roof.</p>
+        </div>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title"><span class="tag">Supporting</span>Renovated &middot; 20th Ave W</div>
+            <div class="comp-price">Sold $320,000</div>
+          </div>
+          <p class="comp-meta">Sold 02/02/2026 &middot; 3 bed / 2 bath &middot; 1,149 sqft &middot; built 1958 &middot; 0.32 mi</p>
+          <p class="comp-note">Many updates, repainted inside and out, ceramic tile throughout, 2019 roof.</p>
+        </div>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title"><span class="tag">Supporting</span>As-is &middot; 28th St W</div>
+            <div class="comp-price">Sold $305,000</div>
+          </div>
+          <p class="comp-meta">Sold 08/03/2026 &middot; 2 bed / 1 bath &middot; 1,360 sqft &middot; built 1955 &middot; 0.14 mi</p>
+          <p class="comp-note">Sold with original features and a vintage bathroom; 2020 roof, detached two-car garage.</p>
+        </div>
+      </div>
+
+      <div class="note-block">
+        <p style="margin:0 0 10px;">The $290,000 ARV is below each of the sales above, reflecting the subject&rsquo;s original 2-bedroom layout and wood-frame construction. Buyer to verify all details, measurements, and condition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head" style="margin-top:34px;">
+        <h2>Rental Comps</h2>
+      </div>
+      <p>All rental comps below are single-family houses in Bradenton, FL 34205, within 1 mile of the subject. Rents are advertised monthly base rents, excluding additional fees. Distances are approximate.</p>
+
+      <div class="comp-group">
+        <h3>Renovated SFRs in 34205</h3>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title">Updated &middot; 18th Ave W</div>
+            <div class="comp-price">$2,300/mo</div>
+          </div>
+          <p class="comp-meta">Active &middot; 3 bed / 2 bath &middot; 1,193 sqft &middot; 0.28 mi</p>
+          <p class="comp-note">New luxury vinyl plank flooring and refreshed kitchen.</p>
+        </div>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title">Fully renovated &middot; 7th Ave W</div>
+            <div class="comp-price">$2,200/mo</div>
+          </div>
+          <p class="comp-meta">Advertised November 2026; no longer available &middot; 3 bed / 1 bath &middot; 1,000 sqft &middot; 0.71 mi</p>
+        </div>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title">Fully renovated &middot; 21st St W</div>
+            <div class="comp-price">$2,195/mo</div>
+          </div>
+          <p class="comp-meta">Pending &middot; 3 bed / 2 bath &middot; 947 sqft &middot; 0.88 mi</p>
+          <p class="comp-note">Full interior renovation with quartz countertops and remodeled bathrooms.</p>
+        </div>
+
+        <div class="comp">
+          <div class="comp-top">
+            <div class="comp-title">Updated &middot; 23rd Ave W</div>
+            <div class="comp-price">$1,900/mo</div>
+          </div>
+          <p class="comp-meta">Active &middot; 2 bed / 1 bath &middot; 1,091 sqft &middot; 0.55 mi</p>
+          <p class="comp-note">New luxury vinyl plank flooring, fresh paint, and new stainless steel appliances.</p>
+        </div>
+      </div>
+
+      <div class="note-block">
+        <p style="margin:0;">The subject&rsquo;s bonus room, previously used as a bedroom, gives easy 3-bed rental upside.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Interested in this assignment?</h2>
+      <p>This is an assignment of contract offered by Suede Buffalo LLC. Reach out to request the full address, schedule access by appointment, and review the assignment terms. All contact goes through Suede Buffalo LLC.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <p class="label">Call or Text</p>
+          <a href="tel:5206336437">520-633-6437</a>
+        </div>
+        <div class="contact-item">
+          <p class="label">Email</p>
+          <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+        </div>
+        <div class="contact-item">
+          <p class="label">Company</p>
+          <span class="plain">Suede Buffalo LLC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Suede Buffalo LLC</strong> &middot; Deal FL-12 (SFH) &middot; Bradenton, FL 34205 &middot; Manatee County</p>
+    <p>This offering is an assignment of contract. Suede Buffalo LLC is not the owner of record; the transaction is subject to the terms of the underlying purchase contract with the property owner.</p>
+    <p class="disclaimer">All figures, comps, measurements, and condition details presented on this page have not been independently verified by Suede Buffalo LLC. Buyer to verify all details, measurements, and condition. Address available upon request.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
