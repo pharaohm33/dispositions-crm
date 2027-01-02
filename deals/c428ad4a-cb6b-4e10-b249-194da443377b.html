@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL-13 (SFH) — St. Augustine, FL | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f3ec;
+    --paper-2:#efe9df;
+    --ink:#1f1c18;
+    --ink-soft:#4a443c;
+    --rule:#d9d0c2;
+    --accent:#8a5a2b;
+    --accent-deep:#5f3d1c;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    font-size:16px;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  h1,h2,h3,.display{
+    font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  h1{font-size:clamp(2rem,5vw,3.1rem);margin:0 0 10px;}
+  h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 14px;}
+  h3{font-size:1.05rem;margin:0 0 8px;font-weight:600;}
+  p{margin:0 0 14px;}
+  a{color:var(--accent-deep);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .topbar .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    align-items:baseline;
+    justify-content:space-between;
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  .brand{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+  .brand small{
+    display:block;
+    font-family:"Inter",sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .topbar .contactline{
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    color:var(--ink-soft);
+  }
+  .topbar .contactline a{text-decoration:none;border-bottom:1px solid var(--rule);}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:44px;padding-bottom:8px;}
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+    font-weight:500;
+  }
+  .lede{
+    font-size:1.06rem;
+    color:var(--ink-soft);
+    max-width:62ch;
+  }
+  .locline{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .addrnote{
+    display:inline-block;
+    margin-top:12px;
+    padding:7px 14px;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+    font-size:0.82rem;
+    letter-spacing:0.03em;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- price block ---------- */
+  .priceblock{
+    margin-top:30px;
+    margin-bottom:34px;
+    border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--rule);
+    padding:22px 0 20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:18px 26px;
+  }
+  .pcell .plabel{
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .pcell .pval{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.55rem;
+    line-height:1.1;
+  }
+  .pcell .pval.big{font-size:2.15rem;color:var(--accent-deep);}
+  .pcell .psub{font-size:0.78rem;color:var(--ink-soft);margin-top:3px;}
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    margin-top:8px;
+    margin-bottom:12px;
+  }
+  .galhead{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .galhead h2{margin:0;font-size:1.25rem;}
+  .morelink{
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border-bottom:1px solid var(--accent);
+    color:var(--accent-deep);
+    padding-bottom:2px;
+  }
+  .strip{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .strip img{
+    height:250px;
+    width:auto;
+    flex:0 0 auto;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+    scroll-snap-align:start;
+  }
+  .strip::-webkit-scrollbar{height:8px;}
+  .strip::-webkit-scrollbar-thumb{background:var(--rule);border-radius:4px;}
+
+  /* ---------- sections ---------- */
+  section.block{
+    padding-top:38px;
+    padding-bottom:6px;
+    border-top:1px solid var(--rule);
+    margin-top:34px;
+  }
+  section.block:first-of-type{border-top:none;}
+
+  /* ---------- terms table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.94rem;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:11px 12px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:38%;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    background:var(--paper-2);
+  }
+  table.terms tr:last-child th,
+  table.terms tr:last-child td{border-bottom:none;}
+
+  /* ---------- comps table ---------- */
+  .tablewrap{overflow-x:auto;}
+  table.comps{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.88rem;
+    min-width:620px;
+  }
+  table.comps th{
+    text-align:left;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:500;
+    padding:8px 10px;
+    border-bottom:1px solid var(--ink);
+  }
+  table.comps td{
+    padding:9px 10px;
+    border-bottom:1px solid var(--rule);
+  }
+  table.comps td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  table.comps tr:last-child td{border-bottom:none;}
+
+  /* ---------- lists ---------- */
+  ul.clean{
+    list-style:none;
+    padding:0;
+    margin:0 0 14px;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:8px;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.62em;
+    width:7px;
+    height:1px;
+    background:var(--accent);
+  }
+
+  .note{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    background:var(--paper-2);
+    border-left:2px solid var(--accent);
+    padding:14px 16px;
+    margin:18px 0 0;
+  }
+
+  .metrics{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:16px 24px;
+    margin:18px 0 6px;
+    padding:18px 0;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .metrics .m .mlabel{
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .metrics .m .mval{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.35rem;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    margin-top:48px;
+    background:var(--ink);
+    color:#f3ede3;
+    padding:52px 0 56px;
+  }
+  .cta h2{color:#f7f3ec;margin-bottom:10px;}
+  .cta p{color:#cfc6b8;max-width:60ch;}
+  .cta .ctacontact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+    margin-top:22px;
+    align-items:baseline;
+  }
+  .cta a{
+    color:#f7f3ec;
+    text-decoration:none;
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:1.35rem;
+    border-bottom:1px solid rgba(247,243,236,0.4);
+    padding-bottom:3px;
+  }
+  .cta .ctanote{
+    font-size:0.8rem;
+    color:#a89e8f;
+    margin-top:26px;
+    max-width:70ch;
+  }
+
+  footer.foot{
+    background:var(--paper-2);
+    border-top:1px solid var(--rule);
+    padding:26px 0 34px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+  footer.foot p{margin:0 0 8px;}
+
+  @media (max-width:640px){
+    .strip img{height:190px;}
+    table.terms th{width:44%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=c428ad4a-cb6b-4e10-b249-194da443377b&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Fc428ad4a-cb6b-4e10-b249-194da443377b.html">Request the Address</a></div></noscript>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      Suede Buffalo LLC
+      <small>Contract Assignment</small>
+    </div>
+    <div class="contactline">
+      Call or text <a href="tel:5206336437">520-633-6437</a> &nbsp;·&nbsp; <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <p class="eyebrow">Deal FL-13 (SFH) &nbsp;·&nbsp; Buy and Hold</p>
+  <h1>4-Bedroom Block Fixer-Upper in St. Augustine Shores</h1>
+  <p class="lede">Cute and cozy 4-bedroom block home in the sought-after St. Augustine Shores community — previously rented for $2,000/month, so it works as a flip or a rental.</p>
+  <p class="locline">St. Augustine, FL 32086 &nbsp;·&nbsp; St. Augustine Shores &nbsp;·&nbsp; St. Johns County &nbsp;·&nbsp; Flood Zone X</p>
+  <p class="addrnote">Address available upon request</p>
+
+  <div class="priceblock">
+    <div class="pcell">
+      <div class="plabel">Asking Price</div>
+      <div class="pval big">$204,990</div>
+    </div>
+    <div class="pcell">
+      <div class="plabel">ARV</div>
+      <div class="pval">$350,000</div>
+    </div>
+    <div class="pcell">
+      <div class="plabel">Rehab Estimate</div>
+      <div class="pval">$30,000</div>
+    </div>
+    <div class="pcell">
+      <div class="plabel">Asset Type</div>
+      <div class="pval" style="font-size:1.2rem;">Single Family</div>
+      <div class="psub">Buy and Hold</div>
+    </div>
+  </div>
+</header>
+
+<div class="gallery wrap">
+  <div class="galhead">
+    <h2>Photo Gallery</h2>
+    <a class="morelink" href="https://drive.google.com/drive/folders/1LlBmVVNOxFj8CWc6xMB3ZE217XynTd7t" target="_blank" rel="noopener">View full photo set</a>
+  </div>
+  <div class="strip">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/1.webp" alt="Exterior view of the St. Augustine Shores block home" decoding="async" fetchpriority="high" width="640" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/2.webp" alt="Front elevation and carport of the property" decoding="async" loading="lazy" width="800" height="599">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/3.webp" alt="Living area interior" decoding="async" loading="lazy" width="680" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/4.webp" alt="Interior room with existing flooring" decoding="async" loading="lazy" width="450" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/5.webp" alt="Kitchen area" decoding="async" loading="lazy" width="450" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/6.webp" alt="Bedroom interior" decoding="async" loading="lazy" width="800" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/7.webp" alt="Side bedroom with attached shower" decoding="async" loading="lazy" width="680" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/8.webp" alt="Full bathroom" decoding="async" loading="lazy" width="800" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/9.webp" alt="Half bathroom" decoding="async" loading="lazy" width="680" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/10.webp" alt="Hallway and interior doors" decoding="async" loading="lazy" width="680" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/11.webp" alt="Interior detail showing tile" decoding="async" loading="lazy" width="450" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/12.webp" alt="Utility and laundry area" decoding="async" loading="lazy" width="680" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/13.webp" alt="Backyard view" decoding="async" loading="lazy" width="640" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/14.webp" alt="Fenced backyard" decoding="async" loading="lazy" width="680" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/15.webp" alt="Fruit trees in the yard" decoding="async" loading="lazy" width="450" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/16.webp" alt="Side yard and fence line" decoding="async" loading="lazy" width="680" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/17.webp" alt="Carport and driveway" decoding="async" loading="lazy" width="640" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/18.webp" alt="Roof and exterior detail" decoding="async" loading="lazy" width="640" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/19.webp" alt="Front yard and street view" decoding="async" loading="lazy" width="450" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/20.webp" alt="Neighborhood setting" decoding="async" loading="lazy" width="680" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/21.webp" alt="Exterior corner view" decoding="async" loading="lazy" width="450" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/22.webp" alt="Rear exterior" decoding="async" loading="lazy" width="640" height="480">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/23.webp" alt="Interior room detail" decoding="async" loading="lazy" width="600" height="600">
+    <img src="/deals/c428ad4a-cb6b-4e10-b249-194da443377b/photos/24.webp" alt="Additional interior view" decoding="async" loading="lazy" width="450" height="600">
+  </div>
+</div>
+
+<section class="block wrap">
+  <h2>About the Property</h2>
+  <p>Cute and cozy 4-bedroom block home in the sought-after St. Augustine Shores community. The layout has 4 bedrooms, 2 full bathrooms, plus 2 half bathrooms with showers off the side bedrooms. Spacious backyard, fenced on 3 sides, with fruit trees. Close to the beaches, Publix, shopping, and the local hospital, with A-rated schools nearby. Previously rented for $2,000/month, so it works as a flip or a rental.</p>
+</section>
+
+<section class="block wrap">
+  <h2>Deal Terms</h2>
+  <table class="terms">
+    <tr><th>Deal Type</th><td>Assignment of contract — Buy and Hold</td></tr>
+    <tr><th>Asking Price</th><td>$204,990</td></tr>
+    <tr><th>ARV</th><td>$350,000</td></tr>
+    <tr><th>Rehab Estimate</th><td>$30,000</td></tr>
+    <tr><th>Asset Type</th><td>Single Family</td></tr>
+    <tr><th>Bedrooms / Bathrooms</th><td>4 bed / 2 full + 2 half baths</td></tr>
+    <tr><th>Living Area</th><td>1,252 sqft</td></tr>
+    <tr><th>Year Built</th><td>1972</td></tr>
+    <tr><th>Construction</th><td>Block construction</td></tr>
+    <tr><th>Parking</th><td>Carport</td></tr>
+    <tr><th>Lot Size</th><td>0.14 acre lot (6,098 sqft)</td></tr>
+    <tr><th>Community</th><td>St. Augustine Shores</td></tr>
+    <tr><th>County</th><td>St. Johns County</td></tr>
+    <tr><th>Flood Zone</th><td>Flood Zone X</td></tr>
+    <tr><th>Occupancy</th><td>Vacant — vacant at close</td></tr>
+    <tr><th>Financing</th><td>Investment Loan (Ex: Hard Money, Bridge, DSCR, New Construction Loan)</td></tr>
+    <tr><th>HOA</th><td>$35/month (community pool, golf course, park, tennis courts)</td></tr>
+    <tr><th>Access</th><td>Access by appointment only</td></tr>
+    <tr><th>Closing</th><td>Close on or before January 19, 2027</td></tr>
+  </table>
+</section>
+
+<section class="block wrap">
+  <h2>Condition &amp; Major Items</h2>
+  <p>Needs cosmetic repairs: flooring updates, the side bedrooms, some cracked tile (such as in a bathroom), and cleaning.</p>
+  <ul class="clean">
+    <li>Roof: metal, 2017</li>
+    <li>HVAC: AC 2017, air handler 2022</li>
+    <li>Electrical and plumbing reported in good condition</li>
+    <li>Termite bond in place</li>
+    <li>HOA: $35/month (community pool, golf course, park, tennis courts)</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Access &amp; Closing</h2>
+  <ul class="clean">
+    <li>Access by appointment only</li>
+    <li>Delivered vacant at close</li>
+    <li>Close on or before January 19, 2027</li>
+  </ul>
+</section>
+
+<section class="block wrap">
+  <h2>Supporting ARV Comps</h2>
+  <p><strong>BEST</strong> = built within 10 years of the subject and within 250 sqft of its living area.</p>
+  <p><strong>BEST COMPS</strong> (condition not verified; supporting renovated ARV)</p>
+  <div class="tablewrap">
+    <table class="comps">
+      <thead>
+        <tr>
+          <th>Comp (St. Augustine, FL 32086)</th>
+          <th>Sold</th>
+          <th>Beds / Baths</th>
+          <th>Sqft</th>
+          <th>Built</th>
+          <th>Distance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Espinado Ave</td><td class="num">$420,000 (06/30/2026)</td><td>3 bed / 2 bath</td><td class="num">1,500</td><td class="num">1981</td><td class="num">1.1 mi</td></tr>
+        <tr><td>Alcala Dr</td><td class="num">$397,000 (04/09/2024)</td><td>2 bed / 2 bath</td><td class="num">1,315</td><td class="num">1980</td><td class="num">1.3 mi</td></tr>
+        <tr><td>Altara Dr</td><td class="num">$388,000 (07/20/2026)</td><td>3 bed / 2 bath</td><td class="num">1,490</td><td class="num">1981</td><td class="num">0.8 mi</td></tr>
+        <tr><td>Viscaya Blvd</td><td class="num">$375,000 (06/22/2026)</td><td>3 bed / 2 bath</td><td class="num">1,356</td><td class="num">1979</td><td class="num">0.5 mi</td></tr>
+        <tr><td>San Remo Rd</td><td class="num">$375,000 (03/24/2026)</td><td>3 bed / 2 bath</td><td class="num">1,447</td><td class="num">1980</td><td class="num">1.3 mi</td></tr>
+        <tr><td>Trillo St</td><td class="num">$370,500 (05/19/2026)</td><td>3 bed / 2 bath</td><td class="num">1,452</td><td class="num">1977</td><td class="num">0.6 mi</td></tr>
+        <tr><td>Deltona Blvd</td><td class="num">$370,000 (03/07/2025)</td><td>4 bed / 2.5 bath</td><td class="num">1,316</td><td class="num">1973</td><td class="num">0.2 mi</td></tr>
+        <tr><td>San Bruno St</td><td class="num">$367,500 (08/19/2026)</td><td>2 bed / 2 bath</td><td class="num">1,289</td><td class="num">1981</td><td class="num">1.2 mi</td></tr>
+        <tr><td>Espinado Ave</td><td class="num">$356,000 (06/18/2026)</td><td>3 bed / 2 bath</td><td class="num">1,447</td><td class="num">1980</td><td class="num">1.1 mi</td></tr>
+        <tr><td>Diosa Ct</td><td class="num">$351,000 (10/02/2026)</td><td>3 bed / 2 bath</td><td class="num">1,447</td><td class="num">1981</td><td class="num">0.9 mi</td></tr>
+        <tr><td>Madruga Ave</td><td class="num">$348,000 (11/13/2026)</td><td>2 bed / 2 bath</td><td class="num">1,237</td><td class="num">1980</td><td class="num">1.0 mi</td></tr>
+        <tr><td>Deltona Blvd</td><td class="num">$336,500 (08/08/2025)</td><td>2 bed / 2 bath</td><td class="num">1,128</td><td class="num">1973</td><td class="num">0.3 mi</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">All comps above sold between $336,500 and $420,000 (median about $370,000). ARV of $350,000 is set conservatively below that median.</p>
+</section>
+
+<section class="block wrap">
+  <h2>Rental &amp; Return Snapshot</h2>
+  <p>Previously rented for $2,000/month.</p>
+  <div class="metrics">
+    <div class="m"><div class="mlabel">NOI</div><div class="mval">$1,496/month</div></div>
+    <div class="m"><div class="mlabel">Monthly Cash Flow</div><div class="mval">$405</div></div>
+    <div class="m"><div class="mlabel">Cap Rate</div><div class="mval">8.8%</div></div>
+    <div class="m"><div class="mlabel">Cash-on-Cash</div><div class="mval">11.8%</div></div>
+    <div class="m"><div class="mlabel">DSCR</div><div class="mval">1.4</div></div>
+    <div class="m"><div class="mlabel">GRM</div><div class="mval">6.6</div></div>
+  </div>
+  <p class="note">Cash-on-cash is 11.8% on $41,000 down. This assumes 20% down, 7% interest, a 30-year term, 20% operating expenses and 8% vacancy. The cash-on-cash figure is on the down payment only and doesn't include rehab.</p>
+</section>
+
+<section class="block wrap">
+  <h2>Disclosures</h2>
+  <p>This is an assignment of contract offered by Suede Buffalo LLC. The underlying purchase contract with the property owner is assigned to the buyer; the owner is not contacted directly through this page.</p>
+  <p>Buyer to verify all details, measurements, and condition. Figures presented here have not been independently verified by Suede Buffalo LLC.</p>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Interested in FL-13 (SFH)?</h2>
+    <p>Reach out for the full address, access arrangements, and assignment paperwork. Access is by appointment only, and the deal closes on or before January 19, 2027.</p>
+    <div class="ctacontact">
+      <a href="tel:5206336437">520-633-6437</a>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+    <p class="ctanote">Suede Buffalo LLC — call or text 520-633-6437. Address available upon request.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Suede Buffalo LLC &nbsp;·&nbsp; 520-633-6437 &nbsp;·&nbsp; info@sendmybuyer.com</p>
+    <p>Assignment of contract. Buyer to verify all details, measurements, and condition. Figures have not been independently verified by Suede Buffalo LLC.</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
