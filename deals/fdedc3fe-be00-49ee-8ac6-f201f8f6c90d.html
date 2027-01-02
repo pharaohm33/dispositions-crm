@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West Nashville Infill Development Opportunity — Vacant Land, Nashville, TN 37209 | Suede Buffalo LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f4ee;
+    --paper-2:#efeae1;
+    --ink:#1e1c19;
+    --ink-soft:#4a453d;
+    --rule:#d8d1c4;
+    --accent:#7a5c3e;
+    --accent-deep:#5d452c;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    font-weight:400;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  h1,h2,h3{
+    font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+    font-weight:600;
+    line-height:1.18;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  h1{font-size:clamp(30px,5vw,46px);}
+  h2{font-size:clamp(22px,3.2vw,30px);}
+  h3{font-size:19px;}
+  p{margin:0 0 16px;}
+  a{color:var(--accent-deep);}
+
+  /* ---------- Header ---------- */
+  .site-head{
+    border-bottom:1px solid var(--rule);
+    padding-top:26px;
+    padding-bottom:26px;
+  }
+  .site-head .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:.01em;
+  }
+  .brand span{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:10.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:500;
+    margin-top:4px;
+  }
+  .head-contact{
+    font-size:13px;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+  .head-contact a{text-decoration:none;font-weight:500;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:52px;padding-bottom:8px;}
+  .hero h1{max-width:20ch;}
+  .hero .loc{
+    margin-top:18px;
+    font-size:15px;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+  }
+  .hero .loc strong{color:var(--ink);font-weight:600;}
+  .address-note{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--accent-deep);
+    font-weight:500;
+  }
+  .lede{
+    margin-top:26px;
+    font-size:17.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:64ch;
+  }
+
+  /* ---------- Price block ---------- */
+  .price-band{
+    margin-top:38px;
+    margin-bottom:0;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-left:4px solid var(--accent);
+    padding:28px 30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:26px 48px;
+    align-items:flex-end;
+  }
+  .price-main .label{
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    display:block;
+    margin-bottom:6px;
+  }
+  .price-main .amount{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:clamp(34px,6vw,50px);
+    font-weight:700;
+    line-height:1;
+    letter-spacing:-0.02em;
+  }
+  .price-side{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px 40px;
+  }
+  .price-side .cell .label{
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    display:block;
+    margin-bottom:4px;
+  }
+  .price-side .cell .val{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:21px;
+    font-weight:600;
+  }
+  .price-side .cell .val small{
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:400;
+    color:var(--ink-soft);
+    display:block;
+    letter-spacing:.01em;
+    margin-top:2px;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-section{padding-top:44px;padding-bottom:0;}
+  .gallery{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery figure{
+    margin:0;
+    flex:0 0 auto;
+    width:min(78vw,520px);
+    scroll-snap-align:start;
+  }
+  .gallery img{
+    display:block;
+    width:100%;
+    height:340px;
+    object-fit:cover;
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+  }
+  .gallery figcaption{
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:9px;
+  }
+
+  /* ---------- Sections ---------- */
+  section.block{padding-top:52px;padding-bottom:0;}
+  .rule{
+    border:0;
+    border-top:1px solid var(--rule);
+    margin:0;
+  }
+  .section-head{margin-bottom:22px;}
+  .section-head h2{margin-bottom:8px;}
+  .section-head p{color:var(--ink-soft);font-size:15px;margin:0;}
+
+  /* ---------- Terms table ---------- */
+  table.terms{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15px;
+  }
+  table.terms th,
+  table.terms td{
+    text-align:left;
+    padding:13px 14px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  table.terms th{
+    width:38%;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:13px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    background:rgba(239,234,225,.55);
+  }
+  table.terms td{font-weight:500;}
+  table.terms tr:first-child th,
+  table.terms tr:first-child td{border-top:1px solid var(--rule);}
+  table.terms td .sub{
+    display:block;
+    font-weight:400;
+    color:var(--ink-soft);
+    font-size:13.5px;
+    margin-top:3px;
+  }
+
+  /* ---------- Bullet lists ---------- */
+  ul.clean{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.clean li{
+    position:relative;
+    padding-left:22px;
+    margin-bottom:11px;
+    font-size:15.5px;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:10px;
+    width:8px;
+    height:1px;
+    background:var(--accent);
+  }
+  ul.clean li strong{font-weight:600;}
+
+  /* ---------- Comps ---------- */
+  .comps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:14px;
+    margin-top:6px;
+  }
+  .comp{
+    border:1px solid var(--rule);
+    background:var(--paper-2);
+    padding:18px 20px;
+  }
+  .comp .addr{
+    font-size:13px;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .comp .amt{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:26px;
+    font-weight:700;
+    line-height:1;
+  }
+  .comps-note{
+    margin-top:20px;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .comps-note strong{color:var(--ink);}
+
+  /* ---------- Two-column detail ---------- */
+  .cols{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:34px 48px;
+  }
+  .cols h3{margin-bottom:12px;}
+
+  /* ---------- Callout ---------- */
+  .callout{
+    margin-top:26px;
+    border:1px solid var(--rule);
+    border-left:4px solid var(--accent);
+    background:var(--paper-2);
+    padding:22px 26px;
+    font-size:15.5px;
+  }
+  .callout p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    margin-top:64px;
+    margin-bottom:0;
+    background:var(--ink);
+    color:#f4f0e8;
+    padding:56px 0 60px;
+  }
+  .cta h2{color:#f7f4ee;}
+  .cta p{color:#cfc7ba;font-size:16px;max-width:58ch;}
+  .cta .contact-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px 46px;
+    margin-top:28px;
+    align-items:flex-start;
+  }
+  .cta .contact-item .label{
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#a99e8d;
+    font-weight:600;
+    display:block;
+    margin-bottom:6px;
+  }
+  .cta .contact-item a{
+    color:#f7f4ee;
+    text-decoration:none;
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:24px;
+    font-weight:600;
+    border-bottom:1px solid rgba(247,244,238,.35);
+    padding-bottom:2px;
+  }
+  .cta .contact-item a:hover{border-bottom-color:#f7f4ee;}
+  .cta .company-line{
+    margin-top:34px;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#a99e8d;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--paper-2);
+    border-top:1px solid var(--rule);
+    padding-top:34px;
+    padding-bottom:44px;
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  footer p{margin-bottom:12px;}
+  footer p:last-child{margin-bottom:0;}
+  footer strong{color:var(--ink);}
+
+  @media (max-width:640px){
+    .gallery img{height:250px;}
+    .price-band{padding:22px 20px;}
+    .site-head .wrap{flex-direction:column;align-items:flex-start;}
+    .head-contact{text-align:left;}
+    table.terms th{width:44%;}
+  }
+</style>
+<style data-img-fix>:where(img[width][height]){height:auto}</style></head>
+<body><noscript><div style="padding:10px;text-align:center;font-family:Arial,sans-serif;"><a href="https://sendmybuyer.com/?requestAddress=fdedc3fe-be00-49ee-8ac6-f201f8f6c90d&amp;returnTo=https%3A%2F%2Fsendmybuyer.com%2Fdeals%2Ffdedc3fe-be00-49ee-8ac6-f201f8f6c90d.html">Request the Address</a></div></noscript>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      Suede Buffalo LLC
+      <span>Wholesale &amp; Assignment Deals</span>
+    </div>
+    <div class="head-contact">
+      <a href="tel:5206336437">520-633-6437</a><br>
+      <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Assignment of Contract &middot; TN-4 (Land)</p>
+      <h1>West Nashville Infill Development Opportunity</h1>
+      <p class="loc"><strong>Nashville, TN 37209</strong> &middot; Davidson County &middot; Near The Nations, Charlotte Avenue &amp; Sylvan Park</p>
+      <p class="address-note">Address available upon request.</p>
+      <p class="lede">Excellent opportunity for builders and developers near The Nations, Charlotte Avenue and Sylvan Park. A cleared, level vacant lot with potential two-unit residential development, subject to Metro approval.</p>
+
+      <div class="price-band">
+        <div class="price-main">
+          <span class="label">Asking Price</span>
+          <span class="amount">$215,000</span>
+        </div>
+        <div class="price-side">
+          <div class="cell">
+            <span class="label">Buyer EMD</span>
+            <span class="val">$5,000<small>Non-refundable</small></span>
+          </div>
+          <div class="cell">
+            <span class="label">MLS Asking Price</span>
+            <span class="val">$325,000</span>
+          </div>
+          <div class="cell">
+            <span class="label">Lot Size</span>
+            <span class="val">4,792 SF<small>0.11 acres</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="gallery">
+        <figure>
+          <img src="/deals/fdedc3fe-be00-49ee-8ac6-f201f8f6c90d/photos/1.webp" alt="Vacant infill lot in West Nashville, TN 37209 — photo 1" decoding="async" fetchpriority="high" width="800" height="571">
+          <figcaption>Photo 1</figcaption>
+        </figure>
+        <figure>
+          <img src="/deals/fdedc3fe-be00-49ee-8ac6-f201f8f6c90d/photos/2.webp" alt="Vacant infill lot in West Nashville, TN 37209 — photo 2" decoding="async" loading="lazy" width="800" height="484">
+          <figcaption>Photo 2</figcaption>
+        </figure>
+        <figure>
+          <img src="/deals/fdedc3fe-be00-49ee-8ac6-f201f8f6c90d/photos/3.webp" alt="Vacant infill lot in West Nashville, TN 37209 — photo 3" decoding="async" loading="lazy" width="800" height="571">
+          <figcaption>Photo 3</figcaption>
+        </figure>
+        <figure>
+          <img src="/deals/fdedc3fe-be00-49ee-8ac6-f201f8f6c90d/photos/4.webp" alt="Vacant infill lot in West Nashville, TN 37209 — photo 4" decoding="async" loading="lazy" width="800" height="571">
+          <figcaption>Photo 4</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEAL TERMS -->
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Deal Terms</h2>
+        <p>This is an assignment of contract — Suede Buffalo LLC is assigning its contract position, not selling the property directly.</p>
+      </div>
+      <table class="terms">
+        <tbody>
+          <tr>
+            <th>Deal Type</th>
+            <td>Assignment of Contract<span class="sub">Land</span></td>
+          </tr>
+          <tr>
+            <th>Asset Type</th>
+            <td>Land</td>
+          </tr>
+          <tr>
+            <th>Asking Price</th>
+            <td>$215,000</td>
+          </tr>
+          <tr>
+            <th>Buyer EMD</th>
+            <td>$5,000 non-refundable</td>
+          </tr>
+          <tr>
+            <th>MLS Asking Price</th>
+            <td>$325,000</td>
+          </tr>
+          <tr>
+            <th>Financing</th>
+            <td>Investment Loan<span class="sub">Ex: Hard Money, Bridge, DSCR, New Construction Loan</span></td>
+          </tr>
+          <tr>
+            <th>Closing</th>
+            <td>Proposed double closing through Rudy Title, subject to contract and development feasibility</td>
+          </tr>
+          <tr>
+            <th>Buyer Preference</th>
+            <td>Cash or private money buyers preferred</td>
+          </tr>
+          <tr>
+            <th>Location</th>
+            <td>Nashville, TN 37209<span class="sub">Davidson County</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PROPERTY DETAILS -->
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Property Details</h2>
+        <p>Parcel-level facts for the subject lot.</p>
+      </div>
+      <table class="terms">
+        <tbody>
+          <tr>
+            <th>Parcel ID</th>
+            <td>09112023500</td>
+          </tr>
+          <tr>
+            <th>Zoning</th>
+            <td>OR20 – Office/Residential<span class="sub">Office Residential 20 Units An Acre</span></td>
+          </tr>
+          <tr>
+            <th>Lot Size</th>
+            <td>4,792 SF / 0.11 acres<span class="sub">Approximately 4,792 sq ft</span></td>
+          </tr>
+          <tr>
+            <th>County-Listed Dimensions</th>
+            <td>50 ft front by 100 ft side<span class="sub">Regular-shaped lot</span></td>
+          </tr>
+          <tr>
+            <th>Land Use</th>
+            <td>Vacant commercial land</td>
+          </tr>
+          <tr>
+            <th>Buildings</th>
+            <td>No structure on parcel; no building footprint shown within the parcel</td>
+          </tr>
+          <tr>
+            <th>Site Condition</th>
+            <td>Cleared, level vacant land</td>
+          </tr>
+          <tr>
+            <th>Access</th>
+            <td>Rear alley access behind 606 41st Ave N; legal access and buildability to be verified</td>
+          </tr>
+          <tr>
+            <th>Location</th>
+            <td>East side of 41st Ave N, north of Delaware Ave<span class="sub">Council District 21</span></td>
+          </tr>
+          <tr>
+            <th>Federal Qualified Opportunity Zone</th>
+            <td>Yes<span class="sub">Potential capital gains tax benefits</span></td>
+          </tr>
+          <tr>
+            <th>Census 2020 Tract</th>
+            <td>47037013600</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DEVELOPMENT POTENTIAL -->
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Development Potential</h2>
+      </div>
+      <div class="cols">
+        <div>
+          <h3>What the Lot Supports</h3>
+          <ul class="clean">
+            <li>Cleared, level vacant land</li>
+            <li>Potential two-unit residential development, subject to Metro approval</li>
+            <li>Rear alley access behind 606 41st Ave N; legal access and buildability to be verified</li>
+            <li>Zoned OR20 – Office/Residential (Office Residential 20 Units An Acre)</li>
+            <li>Federal Qualified Opportunity Zone — potential capital gains tax benefits</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Location Context</h3>
+          <ul class="clean">
+            <li>Near The Nations, Charlotte Avenue and Sylvan Park</li>
+            <li>East side of 41st Ave N, north of Delaware Ave</li>
+            <li>Council District 21</li>
+            <li>Davidson County, Nashville, TN 37209</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPS -->
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Nearby Closed Sales</h2>
+        <p>New-construction resale comps, supporting.</p>
+      </div>
+      <div class="comps">
+        <div class="comp">
+          <div class="addr">600 40th Ave N</div>
+          <div class="amt">$519,000</div>
+        </div>
+        <div class="comp">
+          <div class="addr">718 41st Ave N</div>
+          <div class="amt">$597,000</div>
+        </div>
+        <div class="comp">
+          <div class="addr">601 40th Ave N</div>
+          <div class="amt">$625,000</div>
+        </div>
+      </div>
+      <p class="comps-note"><strong>Potential combined new-construction resale: $1M–$1.1M</strong>, assuming two units can be developed.</p>
+
+      <div class="callout">
+        <p>Cash or private money buyers preferred. Proposed double closing through Rudy Title, subject to contract and development feasibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#a99e8d;">Interested Builders &amp; Developers</p>
+      <h2>Call or text for more information</h2>
+      <p>Reach out to Suede Buffalo LLC to discuss this assignment, request the full address, and review the contract terms.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="label">Phone</span>
+          <a href="tel:5206336437">520-633-6437</a>
+        </div>
+        <div class="contact-item">
+          <span class="label">Email</span>
+          <a href="mailto:info@sendmybuyer.com">info@sendmybuyer.com</a>
+        </div>
+      </div>
+      <p class="company-line">Suede Buffalo LLC &middot; Deal TN-4 (Land)</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Assignment of contract disclosure.</strong> This offering is an assignment of Suede Buffalo LLC's contract position with the underlying property owner. Suede Buffalo LLC is not the owner of record and does not represent the underlying seller. All figures, dimensions, zoning, parcel data, comparable sales, and development assumptions are provided for informational purposes only and have not been independently verified by Suede Buffalo LLC. Buyers are responsible for their own due diligence, including verification of legal access, buildability, zoning, Metro approval, and development feasibility.</p>
+    <p>Address available upon request. Suede Buffalo LLC &middot; 520-633-6437 &middot; info@sendmybuyer.com</p>
+  </div>
+</footer>
+
+<script src="/rep-link.js" defer></script></body>
+</html>
